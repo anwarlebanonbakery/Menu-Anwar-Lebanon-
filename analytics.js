@@ -85,6 +85,16 @@
     return s ? s.slice(0, max || 60) : '';
   }
 
+  /* فايرستور بيقبل أسماء الحقول الإنجليزية بس من غير علامات؛ الأسماء العربية
+     (اسم القسم/الصنف/كلمة البحث) لازم تتحط بين علامتين `...` وإلا الطلب كله بيترفض. */
+  function fsSeg(path) {
+    var i = path.indexOf('.');
+    if (i < 0) return path;
+    var head = path.slice(0, i), name = path.slice(i + 1);
+    if (/^[A-Za-z_][A-Za-z_0-9]*$/.test(name)) return head + '.' + name;
+    return head + '.`' + String(name).replace(/`/g, '') + '`';
+  }
+
   function bump(path) {
     if (!path) return;
     pending[path] = (pending[path] || 0) + 1;
@@ -98,7 +108,7 @@
     var keys = Object.keys(pending);
     if (!keys.length) return;
     var transforms = keys.map(function (p) {
-      return { fieldPath: SITE + '.' + p, increment: { integerValue: String(pending[p]) } };
+      return { fieldPath: SITE + '.' + fsSeg(p), increment: { integerValue: String(pending[p]) } };
     });
     pending = Object.create(null);
     pendingCount = 0;
