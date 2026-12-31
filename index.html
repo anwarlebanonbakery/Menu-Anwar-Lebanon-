@@ -3698,6 +3698,7 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
      حد يفتح الصفحة. بنشوف الحالة بـMutationObserver فمفيش اعتماد على ترتيب السكربتات. -->
 <script id="anwarLazy20261231">
 (function(){
+  function init(){
   var adminLoaded=false;
   function loadAdmin(){
     if(adminLoaded) return; adminLoaded=true;
@@ -3723,6 +3724,9 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
     new MutationObserver(function(){ if(cat.classList.contains('active')) loadFrame(); })
       .observe(cat,{attributes:true,attributeFilter:['class']});
   }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+  else init();
 })();
 </script>
 
