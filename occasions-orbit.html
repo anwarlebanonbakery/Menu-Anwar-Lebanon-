@@ -1088,7 +1088,9 @@ body.focus.sideview .p-shots.posters .p-shot img{bottom:26px;height:calc(100% - 
 function img(u, w){
   if (!u) return "";
   if (u.indexOf("res.cloudinary.com") > -1){
-    return u.replace("/image/upload/", "/image/upload/f_auto,q_auto,w_" + w + ",c_limit/");
+    var i = u.indexOf("/image/upload/"), head = u.slice(0, i + 14), rest = u.slice(i + 14);
+    if (/^[a-z]{1,4}_/.test(rest)) rest = rest.slice(rest.indexOf("/") + 1); /* شيل أي تحويل قديم قبل ما نحط الجديد */
+    return head + "f_auto,q_auto,w_" + w + ",c_limit/" + rest;
   }
   return u;
 }
@@ -1211,8 +1213,8 @@ var BOOKS = [
     cover:"cv-ar-08.webp", coverEn:"cv-en-08.webp",
     c:["#123a30","#0c2a22","#f6ead2"],
     shots:[{s:"https://res.cloudinary.com/equ8tj7v/image/upload/v1796663470/fhgfcq6jwlintohufvrv.jpg",t:"الفرع الرئيسي - دبا"},
-           {s:"https://res.cloudinary.com/equ8tj7v/image/upload/v1796663549/xmtrmktryeouothxybux.png",t:"فرع مربح"},
-           {s:"https://res.cloudinary.com/equ8tj7v/image/upload/v1796663497/n1biamrzanbwowjgpjpx.png",t:"فرع الرفاعة"}],
+           {s:"https://res.cloudinary.com/equ8tj7v/image/upload/f_auto,q_auto,w_1600,c_limit/v1796663549/xmtrmktryeouothxybux.png",t:"فرع مربح"},
+           {s:"https://res.cloudinary.com/equ8tj7v/image/upload/f_auto,q_auto,w_1600,c_limit/v1796663497/n1biamrzanbwowjgpjpx.png",t:"فرع الرفاعة"}],
     rows:[{a:"الفرع الرئيسي - دبا",b:"0507082056",phone:true},
           {a:"فرع مربح",b:"0527440118",phone:true},
           {a:"فرع الرفاعة",b:"0526808029",phone:true}],
