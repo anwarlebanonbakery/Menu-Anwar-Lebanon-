@@ -1254,13 +1254,30 @@ function buildBooks(){
       (b.desc || !b.rows ? '' : '<div class="pl">' + b.rows.slice(0,3).map(function(r){ return r.a; }).join(" · ") + '</div>') +
       '<div class="pa">أنوار لبنان · المناسبات</div>');
     var front = el("div","face front");
+    /* 31 Dec (Moo): the steps belong inside the book itself, not only under it. */
+    if (b.steps && b.steps.length){
+      var NUMS = ["١","٢","٣","٤","٥","٦"];
+      function stepRows(from, to, withClosing){
+        var out = '<div class="psteps">';
+        for (var si = from; si < to && si < b.steps.length; si++){
+          out += '<div class="pst"><b>' + (NUMS[si] || (si + 1)) + '</b><span>' + b.steps[si] + '</span></div>';
+        }
+        if (withClosing && b.closing) out += '<div class="pclose">' + b.closing + '</div>';
+        out += '</div>';
+        return out;
+      }
+      p1.innerHTML = stepRows(0, 3, false);
+      b.__stepRows = stepRows;
+    }
     var cv = el("div","cv");
     cv.style.backgroundImage = "url(" + img(document.documentElement.lang === "en" ? (b.coverEn || b.cover) : b.cover, 900) + ")"; /* PREVIEW: غلاف اللغة الحالية من أول رسم */
     cv.style.backgroundSize = "cover";
     cv.style.backgroundPosition = "center";
     cv.appendChild(el("div","cov",'<span class="ck">' + b.kicker + '</span><span class="ct">' + b.title + '</span>'));
     front.appendChild(cv);
-    front.appendChild(el("div","inside",'<div class="imk"><span class="ibrand">أنوار لبنان</span><span class="isub">المناسبات</span><span class="iname">' + b.title + '</span></div>'));
+    var insideEl = el("div","inside",'<div class="imk"><span class="ibrand">أنوار لبنان</span><span class="isub">المناسبات</span><span class="iname">' + b.title + '</span></div>');
+    if (b.steps && b.steps.length) insideEl.innerHTML = b.__stepRows(3, 6, true);
+    front.appendChild(insideEl);
     b3d.appendChild(p1);
     b3d.appendChild(front);
     b3d.appendChild(el("div","face back"));
@@ -2790,6 +2807,19 @@ html[lang="en"] .p-rows li.step{direction:ltr}
 .p-rows li.step > span{flex:1 1 auto}
 .p-rows li.step-close{margin-top:10px;padding-top:12px;border-top:1px solid var(--ds-line-soft);
   font-size:.86em;line-height:1.7;color:var(--ds-muted)}
+/* steps printed inside the book pages */
+.page1 .psteps{display:flex;flex-direction:column;gap:calc(var(--w) * .05);text-align:right;padding-top:calc(var(--w) * .06)}
+.page1 .pst,.inside .pst{display:flex;gap:calc(var(--w) * .028);align-items:flex-start;
+  font-family:"El Messiri",serif;font-weight:600;font-size:calc(var(--w) * .062);line-height:1.42;color:#2a2721}
+.page1 .pst > b,.inside .pst > b{flex:0 0 auto;font-weight:700;color:#8c0f14;font-size:calc(var(--w) * .07)}
+.inside .psteps{position:absolute;inset:0;padding:calc(var(--w) * .10) calc(var(--w) * .085);
+  display:flex;flex-direction:column;justify-content:center;gap:calc(var(--w) * .038)}
+.inside .pst{font-size:calc(var(--w) * .052);line-height:1.38}
+.inside .pst > b{font-size:calc(var(--w) * .058)}
+.inside .pclose{margin-top:calc(var(--w) * .045);padding-top:calc(var(--w) * .03);
+  border-top:1px solid rgba(168,112,63,.42);font-size:calc(var(--w) * .042);line-height:1.5;color:#7d6a4a;
+  font-family:"El Messiri",serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji"}
+html[lang="en"] .page1 .psteps,html[lang="en"] .inside .psteps,html[lang="en"] .page1 .pst,html[lang="en"] .inside .pst{text-align:left}
 #occDrawer{position:fixed;inset:0;z-index:300;display:none}
 #occDrawer.on{display:block}
 #occDrawer .od-back{position:absolute;inset:0;background:rgba(13,18,16,.45)}
@@ -2818,7 +2848,7 @@ html.embed #occDrawer{display:none!important}
     <nav class="od-list" aria-label="التنقل">
       <a href="./?v=20261231b">الرئيسية</a>
       <a href="./?v=20261231b#branches">الفروع</a>
-      <a class="on" href="./occasions-orbit.html?v=20261231p">المناسبات</a>
+      <a class="on" href="./occasions-orbit.html?v=20261231q">المناسبات</a>
       <a href="./?v=20261231b#social">تابعنا</a>
       <button class="od-fs" id="odFs" type="button"><span id="odFsLbl">ملء الشاشة</span></button>
     </nav>
