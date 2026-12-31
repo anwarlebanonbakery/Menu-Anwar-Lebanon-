@@ -832,7 +832,14 @@ let __staticMenu;                       // undefined = لسه مجربناهوش
 async function __getStaticMenu() {
   if (__staticMenu !== undefined) return __staticMenu;
   try {
-    const res = await fetch("./menu.json", { cache: "no-cache" });
+    /* طلب واحد مشترك: أكتر من جزء في الصفحة بيقرا نفس الملف في نفس اللحظة،
+       فبنشارك نفس الـpromise بدل ما نعمل ٢–٣ طلبات لنفس الملف (٣١ ديسمبر). */
+    if (!window.__menuJsonPromise) {
+      window.__menuJsonPromise = fetch("./menu.json", { cache: "no-cache" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; });
+    }
+    const res = { ok: true, json: function () { return window.__menuJsonPromise; } };
     if (!res.ok) { __staticMenu = null; return null; }
     const data = await res.json();
     __staticMenu = (menuDocShapeOk(data) && typeof data.v === "number") ? data : null;

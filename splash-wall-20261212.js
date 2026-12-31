@@ -79,7 +79,8 @@ window.__ksWallMode = true;
   function build() {
     var ov = document.getElementById('kioskStartOverlay');
     if (!ov || document.getElementById('ksWall')) return;
-    fetch('./menu.json', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+    (window.__menuJsonPromise || (window.__menuJsonPromise = fetch('./menu.json', { cache: 'force-cache' }).then(function (r) { return r.ok ? r.json() : null; }))).then(function (d) {
+      if (!d) return;
       /* الأقسام اللي عندها صور Cloudinary (الباقي مش بنقدر نصغّره) */
       var groups = [], seenAll = {};
       Object.keys(d.products || {}).forEach(function (key) {
