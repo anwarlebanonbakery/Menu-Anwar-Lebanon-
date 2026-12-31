@@ -1224,10 +1224,10 @@ html.hash-branches .conn-status-dot{display:none!important}
    آخر محتوى في أي صفحة. بس لما الشريط ظاهر فعلًا (مش في المناسبات ولا وقت
    شيت الصنف، لأن الشريط نفسه مخفي هناك). (١ يناير) ── */
 body:has(#appInstallWrap.is-on):not(:has(#view-catering.active)):not(.sheet-open){
-  padding-bottom:calc(var(--app-install-height,40px) + var(--app-install-bottom,20px) + 14px);
+  padding-bottom:calc(var(--app-install-height,40px) + var(--app-install-bottom,20px) + 14px) !important;
 }
 /* الصفحات اللي بتسكرول جوّه نفسها (الرئيسية/الفروع/السوشيال): الحاوية نفسها
    هي اللي بتاخد المساحة، مش body. */
 body:has(#appInstallWrap.is-on):not(:has(#view-catering.active)):not(.sheet-open) .menu-view.active{
-  padding-bottom:calc(var(--app-install-height,40px) + var(--app-install-bottom,20px) + 14px);
+  padding-bottom:calc(var(--app-install-height,40px) + var(--app-install-bottom,20px) + 14px) !important;
 }
