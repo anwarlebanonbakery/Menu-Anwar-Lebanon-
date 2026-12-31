@@ -1598,20 +1598,14 @@ function hsStart() {
   hsState.timer = setInterval(() => {
     if (hsState.paused || document.hidden) return;
     const v = document.getElementById('view-home');
-    if (!v || !v.classList.contains('active')) { brandTick(); return; }  // مش في الرئيسية: الاسم بس يكمل بنفس الإيقاع
+    if (!v || !v.classList.contains('active')) return;             // don't rotate while another view is open
     hsGo(hsState.idx + 1, false);
   }, ms);
-}
-/* اسم البراند بيتبدّل مع كل تغيير في الهيرو — نفس اللحظة، من غير مؤقّت تاني */
-function brandTick() {
-  const h = document.documentElement;
-  h.classList.toggle('brand-en-on');
 }
 function hsGo(i, user) {
   const r = hsState.root;
   if (!r || !hsState.n) return;
   hsState.idx = (i + hsState.n) % hsState.n;
-  brandTick();
   r.querySelectorAll('.hs-slide').forEach((el, k) => {
     const on = k === hsState.idx;
     el.classList.toggle('is-active', on);

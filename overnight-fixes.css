@@ -1168,23 +1168,19 @@ picture.pic-avif{display:contents}
 
 
 
-/* ── اسم البراند يتبدّل مع هيرو الرئيسية في نفس اللحظة (٣١ ديسمبر، مومو) ──
-   «الاسم يتبدّل عربي/إنجليزي مع كل تغيير في هيرو الرئيسية، نفس التوقيت بالظبط،
-   بنفس نعومة الهيرو (fade ٠.٥ ث)، من غير أي قفزة في المقاس».
-   الاسمين قاعدين فوق بعض في نفس الخلية (grid-area:1/1) فمفيش أي إزاحة،
-   والتبديل بيتحكم فيه JS من نفس دالة تغيير حالة الهيرو (hsGo) — مش مؤقّت تاني.
-   كلاس brand-en-on على <html> = الحالة الإنجليزية ظاهرة. */
+/* ── اسم البراند يتبدّل مع هيرو الرئيسية (٣١ ديسمبر، مومو) ──
+   «الاسم يتبدّل عربي/إنجليزي مع كل تغيير في الهيرو، نفس التوقيت بالظبط».
+   الهيرو نفسه ٤ حالات × ٧.٥ ث = أنيميشن CSS مدته ٣٠ ثانية، فاسم البراند بياخد
+   نفس المدة ونفس النسب بالظبط (وبيتصفّر معاه في kioskSoftReset)، فالتبديل بيحصل
+   في نفس اللحظة من غير أي مؤقّت منفصل. الاسمين في نفس الخلية فمفيش إزاحة. */
 .site-header .brand .bt b.bt-name > .bn{
-  grid-area:1/1; display:block!important; white-space:nowrap;
-  transform:none!important; animation:none!important;
-  transition:opacity .5s ease;
+  grid-area:1/1;display:block;font-style:normal;white-space:nowrap;
+  opacity:0;transform:translateY(6px);
+  animation-duration:30s;animation-timing-function:linear;
+  animation-iteration-count:infinite;animation-fill-mode:both;
 }
-html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-ar{opacity:1}
-html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-en{opacity:0}
-html[lang="ar"].brand-en-on .site-header .brand .bt b.bt-name > .bn-ar{opacity:0}
-html[lang="ar"].brand-en-on .site-header .brand .bt b.bt-name > .bn-en{opacity:1}
-html[lang="en"] .site-header .brand .bt b.bt-name > .bn-en{opacity:1}
-html[lang="en"] .site-header .brand .bt b.bt-name > .bn-ar{opacity:0}
-html[lang="en"].brand-en-on .site-header .brand .bt b.bt-name > .bn-en{opacity:0}
-html[lang="en"].brand-en-on .site-header .brand .bt b.bt-name > .bn-ar{opacity:1}
+html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-ar{animation-name:brandFadeAr,brandRiseAr}
+html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-en{animation-name:brandFadeEn,brandRiseEn}
+html[lang="en"] .site-header .brand .bt b.bt-name > .bn-ar{display:none}
+html[lang="en"] .site-header .brand .bt b.bt-name > .bn-en{opacity:1;transform:none;animation:none}
 
