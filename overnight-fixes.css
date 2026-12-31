@@ -1144,3 +1144,18 @@ html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-ar{
 html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-en{
   opacity:0!important; display:none!important;
 }
+
+/* ── هيرو تابعنا بنفس مقاس هيرو المناسبات (٣١ ديسمبر) ──
+   مومو: «عايزين في هيرو صفحة تابعنا الطولي نفس المقاس بتاع الهيرو الطولي في المناسبات».
+   المناسبات: طولي (700–1200px) height:clamp(200px,20vh,240px) — يعني ٢٣٦ على 1180
+   و٢٤٠ على 1366، وعرضي 16vh (١٣١ على 820، ١٦٤ على 1024).
+   تابعنا كان بياخد ارتفاع الصورة بنسبتها (٢.٣٥:١) فكان ٣٤٢ و٤٢٩. بنثبّت نفس المقاس
+   وبنخلّي الصورة تغطي الإطار (cover) بدل ما تطول. الموبايل مالوش دعوة. */
+@media (min-width:700px) and (max-width:1200px) and (orientation:portrait){
+  #pgSocial .pg-hero{ height:clamp(200px,20vh,240px)!important; }
+  #pgSocial .pg-hero > img{ width:100%!important; height:100%!important; object-fit:cover!important; object-position:center!important; }
+}
+@media (min-width:761px) and (orientation:landscape){
+  #pgSocial .pg-hero{ height:16vh!important; min-height:104px!important; }
+  #pgSocial .pg-hero > img{ width:100%!important; height:100%!important; object-fit:cover!important; object-position:center!important; }
+}
