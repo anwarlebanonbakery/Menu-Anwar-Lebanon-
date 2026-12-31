@@ -3,6 +3,11 @@
      القايمة بتتبني بـinnerHTML في kiosk-app.js، فالزر بيرجع يتزرع لوحده بعد أي rebuild.
    • على المتصفحات اللي مش بتدعم الـAPI الزر ما بيتعملش خالص.
    • Fullscreen API بيتنادى على <html> بكليك حقيقي (المتصفح بيرفض النداء من غير لمسة مستخدم).
+   • ملء الشاشة بيفضل شغال وانت بتتنقل بين الصفحات والأقسام (Moo, 31 Dec):
+     المتصفح بيطلّع المستند من ملء الشاشة أول ما المستند نفسه يتغيّر (لينك بيحمّل
+     صفحة تانية، أو ريلود)، ومش بيبعت fullscreenchange في الحالة دي — فالحالة
+     بتتحفظ في sessionStorage، وأول لمسة بعد التحميل بترجّعها (المتصفح بيرفض
+     النداء من غير لمسة). الإلغاء بيحصل بس لما المستخدم يقفلها بنفسه (الزرار أو Esc).
    • Wake Lock بيتاخد لما الصفحة تبقى ظاهرة، وبيرجع تاني بعد ما المستخدم يرجع للتاب. */
 (function () {
   'use strict';
@@ -32,7 +37,7 @@
   function toggle() {
     try {
       if (fsEl()) { if (exitFs) exitFs.call(document); }
-      else { req.call(root); }
+      else { var p = req.call(root); if (p && typeof p.catch === 'function') p.catch(function () {}); }
     } catch (e) {}
   }
 
@@ -41,6 +46,47 @@
     en: { off: 'Full screen', on: 'Show system bars' }
   };
   function lang() { return (document.documentElement.lang || 'ar').slice(0, 2) === 'en' ? 'en' : 'ar'; }
+
+  /* ── الحالة محفوظة: ملء الشاشة بيفضل شغال مع التنقل بين الصفحات ──
+     مفتاح واحد في sessionStorage. بيتكتب لما ملء الشاشة يتفتح (بالزرار أو من شاشة
+     البداية)، وبيتشال بس لما المستخدم يقفلها بنفسه. أي تحميل صفحة جديدة بيلاقيه
+     مكتوب ويرجّع الشاشة عند أول لمسة. */
+  var INTENT = 'anwarFsIntent';
+  function intentOn() { try { return sessionStorage.getItem(INTENT) === '1'; } catch (e) { return false; } }
+  function setIntent(v) { try { if (v) sessionStorage.setItem(INTENT, '1'); else sessionStorage.removeItem(INTENT); } catch (e) {} }
+
+  var GESTURES = ['pointerdown', 'touchstart', 'keydown', 'click'];
+  var armed = false, tries = 0;
+
+  function requestFs() {
+    if (!req) return null;
+    try { return req.call(root); } catch (e) { return null; }
+  }
+  function disarm() {
+    if (!armed) return;
+    armed = false;
+    for (var i = 0; i < GESTURES.length; i++) document.removeEventListener(GESTURES[i], onGesture, true);
+  }
+  function onGesture() {
+    if (!armed) return;
+    if (fsEl() || !intentOn()) { disarm(); return; }
+    if (tries >= 5) { disarm(); return; }          /* مش بنلفّ في حلقة لو المتصفح رفض */
+    tries++;
+    var p = requestFs();
+    if (p && typeof p.then === 'function') p.then(disarm, function () {}); else disarm();
+  }
+  function armRestore() {
+    if (armed || !req || !document.fullscreenEnabled) return;
+    if (window.top !== window.self) return;        /* جوه أيفريم المناسبات: الشاشة شغل الصفحة الأم */
+    if (fsEl() || !intentOn()) return;
+    armed = true; tries = 0;
+    for (var i = 0; i < GESTURES.length; i++) document.addEventListener(GESTURES[i], onGesture, true);
+  }
+  function onFsChange() {
+    setIntent(!!fsEl());                           /* المستخدم هو اللي فتحها أو قفلها — مش تنقّل */
+    if (fsEl()) disarm();
+    sync();
+  }
 
   function build() {
     var list = document.getElementById('navDrawerList');
@@ -69,9 +115,9 @@
     }).observe(list, { childList: true });
   }
 
-  document.addEventListener('fullscreenchange', sync);
-  document.addEventListener('webkitfullscreenchange', sync);
-  document.addEventListener('MSFullscreenChange', sync);
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+  document.addEventListener('MSFullscreenChange', onFsChange);
   if (window.MutationObserver) new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
   /* ── منع سكون الشاشة (تابلت المحل) ── */
@@ -96,7 +142,7 @@
   window.addEventListener('pointerdown', lock, { passive: true });
   window.addEventListener('click', lock, { passive: true });
 
-  function boot() { build(); watch(); lock(); }
+  function boot() { build(); watch(); lock(); armRestore(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

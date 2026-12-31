@@ -1598,14 +1598,20 @@ function hsStart() {
   hsState.timer = setInterval(() => {
     if (hsState.paused || document.hidden) return;
     const v = document.getElementById('view-home');
-    if (!v || !v.classList.contains('active')) return;             // don't rotate while another view is open
+    if (!v || !v.classList.contains('active')) { brandTick(); return; }  // مش في الرئيسية: الاسم بس يكمل بنفس الإيقاع
     hsGo(hsState.idx + 1, false);
   }, ms);
+}
+/* اسم البراند بيتبدّل مع كل تغيير في الهيرو — نفس اللحظة، من غير مؤقّت تاني */
+function brandTick() {
+  const h = document.documentElement;
+  h.classList.toggle('brand-en-on');
 }
 function hsGo(i, user) {
   const r = hsState.root;
   if (!r || !hsState.n) return;
   hsState.idx = (i + hsState.n) % hsState.n;
+  brandTick();
   r.querySelectorAll('.hs-slide').forEach((el, k) => {
     const on = k === hsState.idx;
     el.classList.toggle('is-active', on);
@@ -3017,7 +3023,9 @@ function showSitePage(name, force) {
     const a = e.target.closest ? e.target.closest('a[data-v]') : null;
     if (!a) return;
     e.preventDefault();
-    if (a.dataset.v === 'catering') { location.href = './occasions-orbit.html?v=20261232k' + (document.documentElement.lang === 'en' ? '&lang=en' : ''); return; } /* المناسبات بقت صفحة الكتب */
+    /* المناسبات بتفتح جوه الموقع (#view-catering) زي أي صفحة تانية. قبل كده كانت
+       بتعمل تحميل صفحة جديدة (occasions-orbit.html)، والتحميل ده كان بيطلّع الموقع
+       من ملء الشاشة مع كل تنقّل. (٣١ ديسمبر، Moo) */
     if (a.dataset.v === 'home') safeInvoke(goHome); else showSitePage(a.dataset.v);
   });
 })();
@@ -3095,7 +3103,7 @@ function closeNavDrawer() {
     if (!act) { closeNavDrawer(); return; }                          // external link (location / call / WhatsApp)
     drawerLastFocus = null; closeNavDrawer();
     setTimeout(() => {
-      if (act === 'catering') { location.href = './occasions-orbit.html?v=20261232k' + (document.documentElement.lang === 'en' ? '&lang=en' : ''); return; }
+      /* catering بقى بيفتح جوه الموقع زي branches/social — من غير تحميل صفحة جديدة */
       if (act === 'home') safeInvoke(goHome);
       else if (SITE_PAGE_DEFAULTS[act]) showSitePage(act);
       else if (act === 'categories') { safeInvoke(goHome); const g = document.getElementById('homeGrid'); if (g) g.scrollIntoView({ behavior: reducedMotionMQ.matches ? 'auto' : 'smooth', block: 'start' }); }
@@ -3594,3 +3602,12 @@ try { new MutationObserver(syncSearchPlaceholder).observe(document.documentEleme
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(go, 0));
   else setTimeout(go, 0);
 })();
+
+/* سهم الرجوع جوه إطار المناسبات: يرجّع للرئيسية من غير تحميل صفحة جديدة
+   (التحميل الجديد كان بيطلّع الموقع من ملء الشاشة). (٣١ ديسمبر، Moo) */
+window.addEventListener('message', (e) => {
+  if (!e || e.origin !== location.origin || !e.data || e.data.type !== 'anwar:gohome') return;
+  const frame = document.getElementById('occasionsFrame');
+  if (!frame || e.source !== frame.contentWindow) return;
+  safeInvoke(goHome);
+});
