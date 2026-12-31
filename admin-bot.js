@@ -489,12 +489,12 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
         if (!strong) pImg = null;
       }
       if (!pImg) return { kind: 'ask', text: 'مش لاقي الصنف ده بالاسم. اكتب اسمه زي ما هو في المنيو، مثال: «بدّل صورة المعمول». ولو المقصود صورة فرع اكتب «بدّل صورة فرع مربح».' };
-      if (!ctx.file) return { kind: 'needFile', text: 'عايز صورة. اضغط زرار الصورة، اختار الصورة، وبعدها اكتب الأمر تاني.' };
+      if (!ctx.file) return { kind: 'needFile', text: 'تحتاج صورة. اضغط زر الصورة، اختر الصورة، ثم اكتب الأمر مرة أخرى.' };
       return {
         kind: 'confirm',
         op: { type: 'product.image', id: pImg.id, name: pImg.name, file: ctx.file },
         title: 'تغيير صورة: ' + (pImg.name || ''),
-        lines: ['الصورة الجديدة: ' + ctx.file.name, 'الصورة القديمة هتفضل محفوظة على كلاوديناري، مش بتتمسح.']
+        lines: ['الصورة الجديدة: ' + ctx.file.name, 'ستبقى الصورة القديمة محفوظة على كلاوديناري، ولا تُحذف.']
       };
     }
 
@@ -577,7 +577,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
         };
       }
       if (pickN.cands.length) return askPick(pickN, nameCardP, 'مفيش صنف بالاسم ده بالظبط. أنهي واحد؟');
-      return { kind: 'ask', text: 'مش لاقي الاسم القديم. مثال: «غيّر اسم البقلاوة لـ بقلاوة بالفستق».' };
+      return { kind: 'ask', text: 'لم أجد الاسم القديم. مثال: «غيّر اسم البقلاوة إلى بقلاوة بالفستق».' };
     }
 
     /* إخفاء / إظهار */
@@ -598,7 +598,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       var pVis = pickV.hit;
       var cVis = pVis ? null : closest(cats, nq, function (c) { return c.name; });
       var visTarget = pVis ? { kind: 'product', obj: pVis } : (cVis ? { kind: 'category', obj: cVis } : null);
-      if (!visTarget) return { kind: 'ask', text: 'مش لاقي اللي عايز تخفيه. اكتب اسم الصنف أو القسم.' };
+      if (!visTarget) return { kind: 'ask', text: 'لم أجد ما تريد إخفاءه. اكتب اسم الصنف أو القسم.' };
       return {
         kind: 'confirm',
         op: visTarget.kind === 'product'
@@ -707,7 +707,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
 
   /* ── تنفيذ الأمر بعد التأكيد ───────────────────────────────── */
   function apply(op, api, st) {
-    if (DRY) return Promise.resolve('تجربة: مفيش أي حفظ حصل.');
+    if (DRY) return Promise.resolve('تجربة: لم يتم أي حفظ.');
 
     if (op.type === 'backup') {
       return api.exportSiteBackup().then(function () { return 'تم تنزيل نسخة احتياطية كاملة.'; });
@@ -821,7 +821,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     panel.innerHTML =
       '<div class="anwar-abot-head">' +
         '<strong>بوت الأدمن</strong>' +
-        '<span class="anwar-abot-hint">مش بيحفظ غير بعد تأكيدك</span>' +
+        '<span class="anwar-abot-hint">لا يحفظ إلا بعد تأكيدك</span>' +
         '<button type="button" class="anwar-abot-close" aria-label="اقفل">×</button>' +
       '</div>' +
       '<div class="anwar-abot-usage"><span class="abot-usage-dot"></span><span class="abot-usage-txt">—</span><span class="abot-usage-bar"><i></i></span></div>' +
@@ -920,7 +920,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
          فالصورة كانت بتتحسب جزء من الأمر اللي بعده. */
       pendingFile = null;
       try { els.fileInput.value = ''; els.attach.hidden = true; } catch (e) {}
-      msg('اتلغى. مفيش أي حاجة اتغيرت.', 'note');
+      msg('أُلغي. لم يتغير أي شيء.', 'note');
     });
     ok.addEventListener('click', function () {
       ok.disabled = true; no.disabled = true;
@@ -1089,7 +1089,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
         return;
       }
       if (r.limited === 'minute') {
-        msg('على السريع كده: الحد ' + LIMITS.rpm + ' سؤال في الدقيقة. استنى نص دقيقة وجرّب تاني.', 'note');
+        msg('على السريع كده: الحد ' + LIMITS.rpm + ' سؤال في الدقيقة. انتظر نصف دقيقة وحاول مرة أخرى.', 'note');
         return;
       }
       if (r.limited === 'quota') {
@@ -1104,7 +1104,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     }).catch(function (e) {
       box.remove();
       log(e);
-      msg('مش قادر أوصل لجيميني دلوقتي. أوامر التعديل شغالة عادي.', 'err');
+      msg('لا أستطيع الوصول إلى جيميني الآن. أوامر التعديل تعمل عادةً.', 'err');
     });
   }
 
@@ -1284,7 +1284,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     if (a === 'answer' || a === 'ask' || a === 'unknown') {
       return { say: plan.reply || 'مش فاهم الأمر. جرّب صيغة أوضح.' };
     }
-    if (a === 'backup') return { title: 'نسخة احتياطية', lines: ['هينزل ملف JSON فيه الأقسام والمنتجات والعروض والإعدادات.'], op: { type: 'backup' } };
+    if (a === 'backup') return { title: 'نسخة احتياطية', lines: ['سيُنزّل ملف JSON يحتوي الأقسام والمنتجات والعروض والإعدادات.'], op: { type: 'backup' } };
     if (a === 'hero.image') {
       if (!pendingFile) return { say: 'ارفع الصورة الأول (زرار الصورة جنب الكتابة) وبعدها اكتب الأمر تاني.' };
       return { title: 'تغيير صورة الهيرو', lines: ['الصورة: ' + pendingFile.name], op: { type: 'hero.image', file: pendingFile } };
@@ -1571,14 +1571,14 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       if (plan.kind === 'needFile' || plan.kind === 'ask') { msg(plan.text, 'note'); return; }
       if (plan.kind === 'info') { msg(plan.text); return; }
       if (plan.kind === 'backup') {
-        confirmCard({ title: 'نسخة احتياطية', lines: ['هينزل ملف JSON فيه الأقسام والمنتجات والعروض والإعدادات.'], op: { type: 'backup' } });
+        confirmCard({ title: 'نسخة احتياطية', lines: ['سيُنزّل ملف JSON يحتوي الأقسام والمنتجات والعروض والإعدادات.'], op: { type: 'backup' } });
         return;
       }
       if (text && String(text).trim().length > 2) { askAI(String(text).trim()); return; }
       msg('أقدر أعمل كده:\n• غيّر سعر <صنف> لـ <رقم>\n• غيّر اسم <صنف> لـ <اسم جديد>\n• غيّر وصف <صنف> لـ <الوصف>\n• ضيف صنف <اسم> بسعر <رقم> في قسم <قسم>\n• امسح صنف <اسم>\n• ضيف قسم <اسم> / امسح قسم <اسم>\n• خفي/ظهر <صنف أو قسم>\n• بدّل صورة <صنف> أو صورة الفرع أو صورة الهيرو (مع رفع الصورة)\n• غيّر تليفون/عنوان/مواعيد/خريطة فرع <اسم الفرع>\n• اعمل نسخة احتياطية\n\nواسألني أي سؤال عن اللوحة أو بيانات الموقع: «فين أغيّر سعر صنف؟» • «ليه صنف بيطلع بـ —؟» • «الفروع إيه؟»\n\nوكل حاجة بتتوري قبل الحفظ وبتستنى تأكيدك.');
     }).catch(function (err) {
       log(err);
-      msg('مش قادر أوصل لداتا الموقع: ' + ((err && err.message) || err), 'err');
+      msg('لا أستطيع الوصول إلى بيانات الموقع: ' + ((err && err.message) || err), 'err');
     });
   }
 
@@ -1589,7 +1589,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     els.panel.classList.add('is-open');
     els.btn.classList.add('is-open');
     if (!els.log.childElementCount) {
-      msg('أهلاً. اكتب الأمر وأنا أوريك اللي هيتغير قبل ما أحفظ.', 'bot');
+      msg('أهلاً. اكتب الأمر وسأُريك ما سيتغير قبل الحفظ.', 'bot');
     }
     setTimeout(function () { try { els.input.focus({ preventScroll: true }); } catch (e) {} }, 120);
   }

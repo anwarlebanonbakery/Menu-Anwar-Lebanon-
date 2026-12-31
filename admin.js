@@ -45,7 +45,7 @@ $('#loginBtn').onclick = async () => {
   const err = $('#loginErr');
   if (!email || !password) { err.textContent = 'حط الإيميل والباسورد'; return; }
   if (Date.now() < loginLockedUntil) {
-    err.textContent = 'محاولات كتير غلط — استنى ' + Math.ceil((loginLockedUntil - Date.now()) / 1000) + ' ثانية';
+    err.textContent = 'محاولات كثيرة خاطئة — انتظر ' + Math.ceil((loginLockedUntil - Date.now()) / 1000) + ' ثانية';
     return;
   }
   err.textContent = '';
@@ -62,9 +62,9 @@ $('#loginBtn').onclick = async () => {
       'auth/user-not-found': 'الإيميل أو الباسورد غلط',
       'auth/wrong-password': 'الإيميل أو الباسورد غلط',
       'auth/invalid-credential': 'الإيميل أو الباسورد غلط',
-      'auth/too-many-requests': 'محاولات كتير غلط — استنى شوية وجرب تاني',
+      'auth/too-many-requests': 'محاولات كثيرة خاطئة — انتظر قليلًا وحاول مرة أخرى',
       'auth/unauthorized-domain': 'الدومين ده مش مسموح له يسجل دخول (لازم يتضاف في Firebase Console)',
-      'auth/network-request-failed': 'مفيش اتصال بالإنترنت',
+      'auth/network-request-failed': 'لا يوجد اتصال بالإنترنت',
     };
     err.textContent = map[e.code] || ('حصل خطأ: ' + (e.code || e.message));
   }
@@ -112,7 +112,7 @@ setCallbacks({
     } else {
       $('#appRoot').classList.remove('show');
       $('#loginScreen').style.display = 'flex';
-      if (info && info.denied) $('#loginErr').textContent = 'الحساب ده مش مسموح له بدخول لوحة التحكم' + (window.__adminCheck ? ' [' + window.__adminCheck + ']' : '');
+      if (info && info.denied) $('#loginErr').textContent = 'هذا الحساب غير مسموح له بالدخول إلى لوحة التحكم' + (window.__adminCheck ? ' [' + window.__adminCheck + ']' : '');
       else if (info && info.uncertain) $('#loginErr').textContent = 'مش قادرين نتأكد من صلاحية الحساب دلوقتي (النت) — استنى لحظة وجرب تدخل تاني';
     }
   }
@@ -352,7 +352,7 @@ function renderSiteSettings() {
         <button class="settings-card" data-settings-section="promo"><span class="sc-icon green">🏷</span><h3>البانر الترويجي للرئيسية</h3><p>صورة البانر العريضة تحت الأقسام: رفع، استبدال، تفعيل أو إخفاء، ورابط اختياري.</p><span class="sc-arrow">فتح الإعدادات ${dshIc('arrowL')}</span></button>
         <button class="settings-card" data-settings-section="homegrid"><span class="sc-icon green">▦</span><h3>شبكة الرئيسية</h3><p>شريط الأقسام (Chips) والبحث، شكل الكروت، والصنف الظاهر داخل كل قسم.</p><span class="sc-arrow">فتح الإعدادات ${dshIc('arrowL')}</span></button>
         <button class="settings-card" data-settings-section="drawer"><span class="sc-icon purple">☰</span><h3>روابط القائمة الجانبية</h3><p>واتساب، رقم الاتصال، ورابط الموقع الظاهرة في قائمة الهامبرجر.</p><span class="sc-arrow">فتح الإعدادات ${dshIc('arrowL')}</span></button>
-        <button class="settings-card" data-settings-section="pages"><span class="sc-icon blue">📄</span><h3>صفحات الموقع</h3><p>الفروع والكيترنج وتابعنا: المحتوى والصور والترتيب، وتظهر بس لما تتفعّل.</p><span class="sc-arrow">فتح الإعدادات ${dshIc('arrowL')}</span></button>
+        <button class="settings-card" data-settings-section="pages"><span class="sc-icon blue">📄</span><h3>صفحات الموقع</h3><p>الفروع والكيترنج وتابعنا: المحتوى والصور والترتيب، وتظهر فقط عند تفعيلها.</p><span class="sc-arrow">فتح الإعدادات ${dshIc('arrowL')}</span></button>
         <button class="settings-card" data-settings-section="seo"><span class="sc-icon purple">${dshIc('seo')}</span><h3>SEO وبيانات الموقع</h3><p>اسم الموقع، العنوان، الوصف، الكلمات المفتاحية، صورة المشاركة ولون المتصفح.</p><span class="sc-arrow">فتح الإعدادات ${dshIc('arrowL')}</span></button>
         <button class="settings-card" data-settings-section="backup"><span class="sc-icon green">${dshIc('backup')}</span><h3>النسخ الاحتياطي</h3><p>تصدير نسخة من بيانات الموقع واستعادتها بأمان عند الحاجة.</p><span class="sc-arrow">فتح الإعدادات ${dshIc('arrowL')}</span></button>
       </div>`;
@@ -455,7 +455,7 @@ function renderWesternGalleryAdmin() {
             </div>
           </div>`).join('') || `<div class="western-admin-empty">مفيش صور في المعرض لسه.<br><span style="font-size:12px;">استخدمي زر «إضافة صور» للبدء.</span></div>`}
       </div>
-      <div class="drag-hint">🖐 اسحب أي صورة لتغيير ترتيبها — الترتيب ده هو ترتيب المعرض عند العميل.</div>
+      <div class="drag-hint">🖐 اسحب أي صورة لتغيير ترتيبها — هذا الترتيب هو ترتيب المعرض عند العميل.</div>
     </div>`;
 }
 
@@ -698,7 +698,7 @@ function renderOffersTable() {
         <img class="cell-thumb" src="${escAttr(offersCat.imageUrl || '')}" alt="" style="background:var(--green-pale);"/>
         <div>
           <div style="font-weight:800; font-size:13.5px;">قسم "عروضنا" في المنيو الرئيسي</div>
-          <div style="font-size:11.5px; color:var(--text-mid); margin-top:2px;">صورة القسم واسمه بيتعدّلوا من "الأقسام" العادية — هنا بس بتتحكمي في ظهوره.</div>
+          <div style="font-size:11.5px; color:var(--text-mid); margin-top:2px;">صورة القسم واسمه يُعدَّلان من «الأقسام» العادية — هنا فقط تتحكم في ظهوره.</div>
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:10px;">
@@ -743,7 +743,7 @@ function renderOffersTable() {
         </tbody>
       </table>
       </div>
-      ${canDrag ? `<div class="drag-hint">🖐 اسحب ⠿ لإعادة ترتيب العروض — الترتيب ده بيتحكم في الكاروسيل في المنيو</div>` : `<div class="drag-hint">امسحي البحث الأول عشان ترتّبي</div>`}
+      ${canDrag ? `<div class="drag-hint">🖐 اسحب ⠿ لإعادة ترتيب العروض — هذا الترتيب يتحكم في الكاروسيل في المنيو</div>` : `<div class="drag-hint">امسحي البحث الأول عشان ترتّبي</div>`}
     </div>`;
 }
 
@@ -752,7 +752,7 @@ function openOfferDrawer(id) {
   const offer = id ? liveState.offers.find(o => String(o.id) === id) : null;
   if (id && !offer) {
     console.error('Offer edit failed: offer id not found in liveState', id, liveState.offers);
-    showToast('⚠️ العرض ده مش موجود في البيانات الحالية. حدّث الصفحة وحاول تاني.');
+    showToast('⚠️ هذا العرض غير موجود في البيانات الحالية. حدّث الصفحة وحاول مرة أخرى.');
     return;
   }
   pendingImageFile = null;
@@ -850,7 +850,7 @@ function openOfferDrawer(id) {
     const endAtVal = $('#dEndAt').value;
 
     if (countdownChecked && !endAtVal) {
-      showToast('⚠️ العداد التنازلي محتاج تاريخ نهاية');
+      showToast('⚠️ العداد التنازلي يحتاج تاريخ نهاية');
       return;
     }
 
@@ -1011,7 +1011,7 @@ function toLocalInputValue(isoStr) {
 
 async function handleDeleteOffer(id) {
   if (!id) { showToast('⚠️ معرف العرض غير موجود'); return; }
-  if (!confirm('تأكيد حذف العرض ده؟')) return;
+  if (!confirm('تأكيد حذف هذا العرض؟')) return;
   try {
     await deleteOffer(id);
     showToast('🗑 اتحذف العرض');
@@ -1273,7 +1273,7 @@ function renderHeroSettings() {
           <div class="hs-body">
             <div class="hs-field" style="margin-bottom:16px"><label>Hero Image</label>
               <div class="hs-upload"><img class="hs-upload-thumb" id="heroImageThumb" src="${escAttr(heroDraftImageUrl)}" alt=""/><div class="hs-upload-actions"><label class="btn ghost sm hero-file-label" for="heroImageInput">📷 اختيار / استبدال الصورة</label><button type="button" class="btn ghost sm" id="heroResetImage">↩️ إعادة المحفوظة</button><button type="button" class="btn danger sm" id="heroRemoveImage">🗑 إزالة</button></div><input type="file" id="heroImageInput" accept="image/png,image/jpeg,image/webp,image/gif" class="hero-native-file-input"/></div>
-              <div class="hs-help" id="heroImageStatus">${heroDraftImageUrl ? `الصورة الحالية محفوظة — ${heroSizeLabel(heroDraftImageSize)}.` : 'مفيش صورة — هيظهر لون الخلفية الافتراضي.'}</div>
+              <div class="hs-help" id="heroImageStatus">${heroDraftImageUrl ? `الصورة الحالية محفوظة — ${heroSizeLabel(heroDraftImageSize)}.` : 'لا توجد صورة — سيظهر لون الخلفية الافتراضي.'}</div>
               <div class="hs-field" style="margin-top:14px"><label>مقاس الصورة</label><select id="hsImageSize">${Object.entries(HERO_IMAGE_SIZE_PRESETS).map(([key,item]) => `<option value="${key}" ${heroDraftImageSize.preset===key?'selected':''}>${item.label}</option>`).join('')}</select><div class="hs-help">ChatGPT Images يدعم أي نسبة أبعاد؛ اختر مقاسًا جاهزًا أو Custom. الاختيار هنا يطبّق قصًا متجاوبًا عبر Cloudinary على الصورة المرفوعة.</div></div>
               <div class="hs-control-grid" id="hsImageCustomSize" style="margin-top:12px;display:${heroDraftImageSize.preset==='custom'?'grid':'none'}"><div class="hs-field"><label>العرض (px)</label><input id="hsImageWidth" type="number" min="64" max="4096" value="${heroDraftImageSize.width || 1536}"/></div><div class="hs-field"><label>الارتفاع (px)</label><input id="hsImageHeight" type="number" min="64" max="4096" value="${heroDraftImageSize.height || 864}"/></div></div>
             </div>
@@ -1728,7 +1728,7 @@ function wireContentEvents() {
     resetHomeDrafts();
     renderContentOnly();
     if (liveState.heroLoaded) showToast('✅ الإعدادات وصلت');
-    else showToast('⚠️ الإعدادات لسه ما وصلتش — جرّب تحديث الصفحة');
+    else showToast('⚠️ لم تصل الإعدادات بعد — جرّب تحديث الصفحة');
   });
   $('#refreshMediaBtn')?.addEventListener('click', () => renderContentOnly());
   $$('.media-copy').forEach(btn => btn.addEventListener('click', async () => { try { await navigator.clipboard.writeText(btn.dataset.url || ''); showToast('✅ اتنسخ رابط الصورة'); } catch { showToast('⚠️ المتصفح منع النسخ التلقائي'); } }));
@@ -1808,7 +1808,7 @@ function wireContentEvents() {
     const images = Array.isArray(cat?.galleryImages) ? [...cat.galleryImages] : [];
     const index = Number(btn.dataset.index);
     if (!images[index]) return;
-    if (!confirm('تأكيد حذف الصورة دي من المعرض؟')) return;
+    if (!confirm('تأكيد حذف هذه الصورة من المعرض؟')) return;
     images.splice(index, 1);
     try {
       await updateCategory(cat.id, { galleryImages: images });
@@ -1835,7 +1835,7 @@ async function refreshAndRerender() {
 
 /* ── delete handlers ── */
 async function handleDeleteCategory(id) {
-  if (!confirm('تأكيد حذف القسم ده وكل أصنافه؟')) return;
+  if (!confirm('تأكيد حذف هذا القسم وكل أصنافه؟')) return;
   const items = liveState.products[id] || [];
   for (const it of items) await deleteProduct(it.id);
   await deleteCategory(id);
@@ -2016,7 +2016,7 @@ function openProductDrawer(id) {
       <div class="field"><label>القسم</label><select id="dCat" style="width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font-size:13.5px;background:#FBFAF7;">${catOptions}</select></div>
       <div class="field" id="dSectionWrap" style="display:none;"><label>القسم الفرعي</label><select id="dSection" style="width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font-size:13.5px;background:#FBFAF7;"></select></div>
     </div>
-    <div class="field"><label>اسم الصنف (اختياري لو مفعّلة "صورة بس" تحت)</label><input id="dName" value="${escAttr(item?.name || '')}"/></div>
+    <div class="field"><label>اسم الصنف (اختياري لو مفعّلة "صورة فقط" تحت)</label><input id="dName" value="${escAttr(item?.name || '')}"/></div>
     <div class="field"><label>Item name (English)</label><input id="dNameEn" dir="ltr" value="${escAttr(item?.nameEn || '')}"/></div>
     <div class="field-row">
       <div class="field"><label>السعر (AED) — سيبه فاضي لو هتستخدمي أحجام وأسعار تحت</label><input id="dPrice" type="number" value="${item && !(item.sizePrices && item.sizePrices.length) ? (item.price ?? '') : ''}"/></div>
@@ -2056,7 +2056,7 @@ function openProductDrawer(id) {
       <div class="toggle-field field"><span style="font-size:13px;font-weight:700;color:var(--text-mid);">عرض طويل (tall)</span><label class="toggle"><input type="checkbox" id="dTall" ${item?.tall ? 'checked' : ''}/><span class="track"></span></label></div>
     </div>
     <div class="toggle-field field">
-      <span style="font-size:13px;font-weight:700;color:var(--text-mid);">صورة بس (من غير اسم أو سعر يظهر للعميل)</span>
+      <span style="font-size:13px;font-weight:700;color:var(--text-mid);">صورة فقط (من غير اسم أو سعر يظهر للعميل)</span>
       <label class="toggle"><input type="checkbox" id="dHideInfo" ${item?.hideInfo ? 'checked' : ''}/><span class="track"></span></label>
     </div>
     <div class="field-hint" style="margin-top:-10px;">ممكن تسيب الاسم فاضي، وهتتعرف عليه في الجدول بالصورة المصغّرة بس — العميل مش هيشوف غير الصورة.</div>
@@ -2179,7 +2179,7 @@ function openBulkImageDrawer() {
   const catOptions = liveState.categories.map(c => `<option value="${escAttr(c.id)}">${escAttr(c.name)}</option>`).join('');
   openDrawer('إضافة أصناف بالصور (دفعة واحدة)');
   $('#drawerBody').innerHTML = `
-    <div class="field-hint" style="margin-bottom:6px;">هيتضاف صنف "صورة بس" لكل صورة — من غير اسم أو سعر. تقدري تعدّلي أي صنف بعدين لو حبيتي.</div>
+    <div class="field-hint" style="margin-bottom:6px;">هيتضاف صنف "صورة فقط" لكل صورة — من غير اسم أو سعر. تقدري تعدّلي أي صنف بعدين لو حبيتي.</div>
     <div class="field-row">
       <div class="field"><label>القسم</label><select id="bCat" style="width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font-size:13.5px;background:#FBFAF7;">${catOptions}</select></div>
       <div class="field" id="bSectionWrap" style="display:none;"><label>القسم الفرعي</label><select id="bSection" style="width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font-size:13.5px;background:#FBFAF7;"></select></div>
@@ -2412,7 +2412,7 @@ function wireSliderSettings() {
     const b = e.target.closest('[data-act]'); if (!b) return;
     const i = find(b); if (i < 0) return;
     const a = b.dataset.act, arr = hsDraft.slides;
-    if (a === 'del') { if (!confirm('حذف الصورة دي من السلايدر؟')) return; arr.splice(i, 1); }
+    if (a === 'del') { if (!confirm('حذف هذه الصورة من السلايدر؟')) return; arr.splice(i, 1); }
     else if (a === 'up' && i > 0) [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
     else if (a === 'down' && i < arr.length - 1) [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]];
     hs2RenderList();
@@ -2473,13 +2473,13 @@ function wirePromoSettings() {
       const r = await uploadMenuImage(f);
       if (!r?.url) throw new Error('رفع الصورة فشل');
       promoDraft.imageUrl = r.url; promoDraft.imagePublicId = r.publicId || '';
-      if (st) st.textContent = '✅ تم رفع الصورة — لسه ما اتنشرتش، اضغط «حفظ ونشر».';
+      if (st) st.textContent = '✅ تم رفع الصورة — لم تُنشر بعد، اضغط «حفظ ونشر».';
       pm2RenderPreview();
     } catch (err) { console.error('promo upload', err); showToast('⚠️ ' + (err?.message || 'فشل رفع الصورة')); if (st) st.textContent = ''; }
     if (bar) { bar.firstElementChild.style.width = '100%'; setTimeout(() => { bar.hidden = true; bar.firstElementChild.style.width = '0'; }, 500); }
   });
   $('#pm2Remove')?.addEventListener('click', () => {
-    if (!promoDraft.imageUrl) { showToast('مفيش بانر لإزالته'); return; }
+    if (!promoDraft.imageUrl) { showToast('لا يوجد بانر لإزالته'); return; }
     if (!confirm('إزالة البانر؟ (هتحتاج «حفظ ونشر» عشان يتشال من الموقع)')) return;
     promoDraft.imageUrl = ''; promoDraft.imagePublicId = ''; promoDraft.enabled = false;
     const t = $('#pm2Enabled'); if (t) t.checked = false;
@@ -2517,7 +2517,7 @@ function renderHomeGridSettings() {
   const sw = (id, on, title, sub) => `<div class="hs-head" style="padding:0 0 12px"><div><h3 style="font-size:14px">${title}</h3><p>${sub}</p></div>${homeSwitch(id, on)}</div>`;
   return `<div class="hero-settings-stack hs2">
     <div class="hero-settings-card"><div class="hs-head"><div><h3>شريط الأكثر مبيعًا</h3><p>الأقسام بتظهر فوق زي الأول. تحتها شريط بيتحرك أفقيًا فيه صنف واحد من كل قسم (الأكثر مبيعًا).</p></div></div><div class="hs-body">
-      ${sw('hgShowChips', d.showChips, 'إظهار شريط الأكثر مبيعًا', 'لو اتقفل، بيفضل قسم الأقسام بس.')}
+      ${sw('hgShowChips', d.showChips, 'إظهار شريط الأكثر مبيعًا', 'إذا أُغلق، يبقى قسم الأقسام فقط.')}
       ${sw('hgShowSearch', d.showSearch, 'زر البحث', 'أيقونة البحث فوق الأقسام.')}
       ${sw('hgShowTag', d.showCategoryTag, 'إظهار اسم القسم على الكارت', 'شارة صغيرة جنب السعر بتوضح الصنف تابع لأنهي قسم.')}
       <div class="hs-control-grid"><div class="hs-field"><label>عنوان الشريط</label><input type="text" id="hgAllLabel" maxlength="24" placeholder="الأكثر مبيعًا" value="${escAttr(d.allLabel)}"/></div></div>
@@ -2564,7 +2564,7 @@ function wireDrawerSettings() {
   $('#dl2Reset')?.addEventListener('click', () => { dlDraft = null; renderContentOnly(); showToast('↩️ تم التراجع'); });
   $('#dl2Save')?.addEventListener('click', async () => {
     const wa = ($('#dl2Wa').value || '').replace(/[^\d]/g, ''), ph = ($('#dl2Phone').value || '').replace(/[^\d+]/g, ''), loc = ($('#dl2Loc').value || '').trim();
-    if (wa && (wa.length < 8 || wa.length > 15)) { showToast('⚠️ رقم الواتساب لازم يكون من 8 إلى 15 رقم بالصيغة الدولية'); return; }
+    if (wa && (wa.length < 8 || wa.length > 15)) { showToast('⚠️ رقم الواتساب يجب أن يكون من 8 إلى 15 رقمًا بالصيغة الدولية'); return; }
     if (ph && !/^\+?\d{6,19}$/.test(ph)) { showToast('⚠️ رقم الاتصال غير صالح'); return; }
     if (!homeUrlOk(loc, false)) { showToast('⚠️ رابط الموقع لازم يبدأ بـ https://'); return; }
     const btn = $('#dl2Save'); btn.disabled = true; btn.textContent = '⏳ جاري الحفظ…';
@@ -2663,7 +2663,7 @@ function wirePagesSettings() {
     const b = e.target.closest('[data-act]'); if (!b) return;
     const d = pagesDraft[pagesTab], L = PAGES_CFG[pagesTab].lists.find(x => x.key === b.dataset.list), arr = d[b.dataset.list] = d[b.dataset.list] || [], i = Number(b.dataset.i);
     if (b.dataset.act === 'add' && arr.length < L.max) arr.push(Object.assign({ id: homeNewId() }, L.key === 'packages' ? { hot: false } : {}));
-    else if (b.dataset.act === 'del') { if (!confirm('حذف العنصر ده؟')) return; arr.splice(i, 1); }
+    else if (b.dataset.act === 'del') { if (!confirm('حذف هذا العنصر؟')) return; arr.splice(i, 1); }
     else if (b.dataset.act === 'up' && i > 0) [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
     else if (b.dataset.act === 'down' && i < arr.length - 1) [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]];
     pgRenderPanel();

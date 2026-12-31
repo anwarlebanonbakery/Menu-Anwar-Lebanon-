@@ -393,13 +393,13 @@ function renderHero() {
 
 function countLabelHtml(cat){ const l = countLabel(cat); return l.charAt(0) === String.fromCharCode(60) ? l : escapeHtml(l); }
 function countLabel(cat) {
-  if (cat.displayType === 'image') return '<svg class="hg-ic" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg> دوس تشوف المنيو';
+  if (cat.displayType === 'image') return '<svg class="hg-ic" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg> اضغط لعرض المنيو';
   if (cat.displayType === 'gallery') return '<svg class="hg-ic" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.6" cy="9.8" r="1.5"/><path d="M21 15.2l-4.6-4.6-5.6 5.6"/></svg> معرض الصور';
   if (cat.displayType === 'offers') return '<svg class="hg-ic" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M2 8h20v3.6H2zM12 11.6V21"/><path d="M12 8S8.6 7 8.6 5.3A1.85 1.85 0 0 1 12 4a1.85 1.85 0 0 1 3.4 1.3C15.4 7 12 8 12 8z"/></svg> عروضنا';
   const n = (liveState.products[cat.id] || []).length;
-  /* العدد بالعربي: صنف واحد / صنفين / 3–10 أصناف / 11 وطالع صنف */
+  /* العدد بالعربي: صنف واحد / صنفان / 3–10 أصناف / 11 وطالع صنف */
   if (n === 1) return 'صنف واحد';
-  if (n === 2) return 'صنفين';
+  if (n === 2) return 'صنفان';
   return n + (n >= 3 && n <= 10 ? ' أصناف' : ' صنف');
 }
 
@@ -552,7 +552,7 @@ function renderHomeGrid() {
   const grid = document.getElementById('homeGrid');
   if (!grid) return;
   renderHomeChips();
-  grid.innerHTML = liveState.categories.map((cat, idx) => hgCategoryCard(cat, idx, idx)).join('') || '<div class="hg-empty">مفيش أقسام لسه — استنى لحظة وجرب تاني</div>';
+  grid.innerHTML = liveState.categories.map((cat, idx) => hgCategoryCard(cat, idx, idx)).join('') || '<div class="hg-empty">لا توجد أقسام بعد — انتظر لحظة وحاول مرة أخرى</div>';
   grid.querySelectorAll('.hg-img').forEach(img => setupImageLoading(img, CAT_FALLBACK));
   renderPromoBanner();
   runHomeSearch();
@@ -650,7 +650,7 @@ function buildProductCard(item, eager = false) {
   // secondary controls (button / link / [data-no-nav]) never trigger card navigation
   card.onclick = (e) => { if (e && e.target && e.target.closest && e.target.closest('button,a,input,[data-no-nav]')) return; if (window.PRODUCT_PAGE !== false && document.getElementById('view-product') && findProductById(item.id)) { safeInvoke(openItemSheet, item.id); return; } safeInvoke(openImageMenu, cldOptimize(item.imageUrl, 1200), item.name); };
 
-  /* ── صنف "صورة بس" (بدون اسم أو سعر) — بيعرض الصورة لوحدها من غير أي نص ── */
+  /* ── صنف "صورة فقط" (بدون اسم أو سعر) — بيعرض الصورة لوحدها من غير أي نص ── */
   if (item.hideInfo) {
     card.innerHTML = `
       <div class="prod-img-wrap photo-only-wrap">
@@ -847,7 +847,7 @@ function renderGalleryView(wrap, images, options = {}) {
   const galleryEl = wrap.querySelector('#galleryView');
 
   if (!safeImages.length) {
-    galleryEl.innerHTML = `<div class="gallery-empty">لسه مفيش صور مضافة هنا.</div>`;
+    galleryEl.innerHTML = `<div class="gallery-empty">لا توجد صور مضافة هنا بعد.</div>`;
     return;
   }
 
@@ -942,7 +942,7 @@ function openCategory(catId) {
   if (!cat) {
     // ده بالظبط اللي كان بيخلي الزرار "ميت" من غير أي رسالة قبل كده.
     // دلوقتي بيبان في بانر تحت، وبيحاول يجيب البيانات تاني تلقائيًا.
-    showKioskError('القسم ده مش لاقيه في البيانات الحالية (id: ' + catId + ') — بحاول أحدّث البيانات...');
+    showKioskError('هذا القسم غير موجود في البيانات الحالية (id: ' + catId + ') — أحاول تحديث البيانات...');
     fetchMenuData();
     return;
   }
@@ -2223,7 +2223,7 @@ function runHomeSearch() {
     if (items.length < 4) {
       const near = arNearItems(q, 6).filter(x => !items.some(it => it.id === x.p.id));
       if (near.length) {
-        res.appendChild(nearHead(L2('More close matches', 'أقرب حاجة كمان')));
+        res.appendChild(nearHead(L2('More close matches', 'أقرب نتيجة أخرى')));
         const w2 = document.createElement('div');
         w2.className = 'products-grid home-search-grid';
         fillProductsGrid(w2, near.map(x => x.p), 4);
@@ -2233,7 +2233,7 @@ function runHomeSearch() {
   } else {
     const near = arNearItems(q, 8);
     if (near.length) {
-      res.appendChild(nearHead(L2('Nothing exact for «' + raw.trim() + '» — here is the closest', 'ملقيناش «' + raw.trim() + '» بالظبط — دي أقرب حاجة')));
+      res.appendChild(nearHead(L2('Nothing exact for «' + raw.trim() + '» — here is the closest', 'لم نجد «' + raw.trim() + '» بالضبط — هذه أقرب نتيجة')));
       res.appendChild(renderSuggestChips(near.slice(0, 4).map(x => nameFor(x.p)).filter(Boolean), pick));
       const wrap = document.createElement('div');
       wrap.className = 'products-grid home-search-grid';
@@ -2242,7 +2242,7 @@ function runHomeSearch() {
     } else if (!catHits) {
       const empty = document.createElement('div');
       empty.className = 'home-search-empty';
-      empty.innerHTML = '<div class="hse-ic">🔎</div><div class="hse-t">' + L2('No dish with that name', 'ما لقينا أي صنف بهذا الاسم') + '</div><div class="hse-s">' + L2('Try another word, or clear the search to see all categories', 'جرّب كلمة ثانية أو امسح البحث لعرض كل الأقسام') + '</div>';
+      empty.innerHTML = '<div class="hse-ic">🔎</div><div class="hse-t">' + L2('No dish with that name', 'لم نجد أي صنف بهذا الاسم') + '</div><div class="hse-s">' + L2('Try another word, or clear the search to see all categories', 'جرّب كلمة أخرى أو امسح البحث لعرض جميع الأقسام') + '</div>';
       res.appendChild(empty);
       const cats = (liveState.categories || []).map(c => c.name).filter(Boolean).slice(0, 4);
       if (cats.length) res.appendChild(renderSuggestChips(cats, pick));
@@ -2513,7 +2513,7 @@ const PG_MAP_ART = '<svg class="pg-mapart" viewBox="0 0 400 300" preserveAspectR
 function pgBottom(p) {
   const img = p.bottomImage || p.heroImage || '';
   return `<section class="pg-bottom${img ? ' has-img' : ''}">${img ? `<img src="${escapeHtml(cldOptimize(img, 1600))}" alt="" loading="lazy" decoding="async"/>` : ''}
-    <div class="pg-copy"><h2>${L2('Can’t visit us today?', 'مش هتقدر تزورنا النهاردة؟')}</h2><p>${L2('Get our fresh baked goods and sweets delivered straight to your door.', 'اطلب منتجاتنا الطازجة والحلويات وتوصلك لحد باب البيت.')}</p></div></section>`;
+    <div class="pg-copy"><h2>${L2('Can’t visit us today?', 'لا تستطيع زيارتنا اليوم؟')}</h2><p>${L2('Get our fresh baked goods and sweets delivered straight to your door.', 'اطلب منتجاتنا الطازجة والحلويات لتصل إلى باب المنزل.')}</p></div></section>`;
 }
 /* ── خريطة الفرع ────────────────────────────────────────────────────────
    الأدمن بيحط «رابط الاتجاهات» لكل فرع، وهو رابط مختصر (maps.app.goo.gl)
@@ -2813,7 +2813,7 @@ const TINT_A = {"facebook": "26%", "instagram": "26%", "tiktok": "30%", "snapcha
    وبعده فيسبوك → إنستغرام → تيك توك → سناب شات → ثريدز. */
 const SOCIAL_FAN = [
   { kind: 'talabat', ar: 'طلبات', en: 'Talabat', hd: 'متوفر على طلبات', hdEn: 'Available on Talabat',
-    lineAr: 'اطلب من طلبات والتوصيل لحد باب البيت.',
+    lineAr: 'اطلب من طلبات والتوصيل إلى باب المنزل.',
     lineEn: 'Order on Talabat and get it delivered to your door.' },
   { kind: 'facebook', ar: 'فيسبوك', en: 'Facebook', hd: 'مخبز وحلويات أنوار لبنان', hdEn: 'Anwar Lebanon Bakery' },
   { kind: 'instagram', ar: 'إنستغرام', en: 'Instagram', hd: 'anwarlebanon_bakery',
