@@ -547,7 +547,12 @@ html,body{width:100%!important;max-width:100%!important;overflow-x:clip!importan
    هتطلع بره السطر). نفس ٣٠ ثانية ونفس النسب 0/25/50/75%، من غير timer،
    و transform مش بيأثر على ارتفاع الهيدر ولا بيحرّك اللوجو.
    بالعربي بس: في الإنجليزي الاسم بيفضل إنجليزي ثابت عشان مايتعارضش مع اختيار اللغة. */
-.site-header .brand .bt b.bt-name{display:grid;place-items:center}
+.site-header .brand .bt b.bt-name{display:grid;place-items:center stretch}
+/* (٣١ ديسمبر، Moo) الاسم العربي كان بيتوسّط الخلية فيسيب ~٣٠px فراغ قبل اللوجو،
+   وخطه كان Cairo ٦٠٠ (أرفع من Playfair الإنجليزي). بقى El Messiri ٧٠٠ — نفس
+   عيلة خط عناوين الموقع — وبيبدأ من جنب اللوجو بمسافة الـgap نفسها (١٢px). */
+.site-header .brand .bt b.bt-name > .bn{text-align:right}
+.site-header .brand .bt b.bt-name > .bn-ar{font-family:'El Messiri','Cairo',sans-serif;font-weight:700}
 .site-header .brand .bt b.bt-name > .bn{
   grid-area:1/1;display:block;font-style:normal;white-space:nowrap;
   opacity:0;transform:translateY(6px);
@@ -1080,3 +1085,32 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
    اللفة ماتغيّرش التخطيط: الصور absolute جوه الهيرو، وكروت الأقسام زي ما هي. */
 #menuHero picture.hero-pic{display:contents}
 picture.pic-avif{display:contents}
+
+/* ═══ صفحة تابعنا على الآيباد: تاخد الشاشة كلها (٣١ ديسمبر ٢٠٢٦، Moo) ═══
+   الطولي: كان فيه ~٣٠٠px فراغ أبيض تحت الكروت. الصفحة بقت عمود بيملا الشاشة —
+   الكلام فوق والكروت تحته، والكارت بيكبر لآخر ارتفاع متاح.
+   العرض: الكروت والكلام كانوا واطيين وآخر كارت بيتقص تحت — اترفعوا لحد تحت
+   الهيرو على طول والكارت كبر شوية، فبقى كله باين.
+   المقاس بارتفاع الحاوية (cqh) مش برقم ثابت، فالتركيب بيتظبط لوحده على أي آيباد.
+   الهيرو نفسه والكروت وألوانها ومحتواها ما اتلمسوش خالص. */
+@media (min-width:700px) and (orientation:portrait){
+  #pgSocial{display:flex;flex-direction:column;align-items:stretch;min-height:calc(100vh - 72px)}
+  #pgSocial .pg-wrap{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;width:100%;
+    padding-top:clamp(6px,1.2vh,18px);padding-bottom:clamp(14px,2vh,30px)}
+  #pgSocial .pgsf-lay{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);
+    gap:clamp(10px,1.6vh,24px);margin:0;justify-items:center;align-items:stretch;flex:1 1 auto;min-height:0}
+  #pgSocial .pgsf-copy{max-width:min(780px,100%);text-align:center;justify-self:center}
+  #pgSocial .pgsf-sub{margin-inline:auto}
+  #pgSocial .pgsf-chips{justify-content:center}
+  #pgSocial .pgsf-slot{width:100%;container-type:size;min-height:0;display:flex;align-items:center;justify-content:center}
+  #pgSocial .pgsf{--cw:min(calc(100cqw * .55),calc(100cqh * .79),560px);margin:0 auto}
+}
+@media (min-width:700px) and (max-width:1400px) and (orientation:landscape) and (min-height:600px){
+  #pgSocial{display:flex;flex-direction:column;align-items:stretch;min-height:calc(100vh - 72px)}
+  #pgSocial .pg-wrap{flex:1 1 auto;display:flex;flex-direction:column;width:100%;padding-top:14px;padding-bottom:18px}
+  #pgSocial .pgsf-lay{grid-template-columns:minmax(0,.9fr) minmax(0,1.45fr);grid-template-rows:minmax(0,1fr);
+    gap:clamp(20px,2.4vw,44px);margin:0;align-items:stretch;flex:1 1 auto;min-height:0}
+  #pgSocial .pgsf-copy{align-self:center}
+  #pgSocial .pgsf-slot{container-type:size;min-height:0;display:flex;align-items:center;justify-content:center}
+  #pgSocial .pgsf{--cw:min(calc(100cqw * .78),calc(100cqh * .79),620px);--sx:calc(var(--cw) * .085);margin:0 auto}
+}
