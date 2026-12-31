@@ -4,6 +4,7 @@
 <script src="./kiosk-guard.js?v=20261218a"></script>
 <style>html.kiosk-started #kioskStartOverlay{display:none!important}html.boot-pending #navDrawer,html.boot-pending #navBackdrop{display:none!important}html.boot-pending #page-menu .menu-view{display:none!important}html.boot-pending.hash-social #view-social,html.boot-pending.hash-branches #view-branches,html.boot-pending.hash-catering #view-catering{display:block!important}html.boot-pending:not(.hash-page) #view-home{display:block!important}</style>
 <script src="./hash-route.js?v=20261214a"></script>
+<script src="./analytics.js?v=20261231a" defer></script>
 
 <script>/* language before first paint: always Arabic on a fresh load; ?lang=en|ar is the only override */
 (function(){try{var u=new URL(location.href).searchParams.get("lang");var l=(u==="en"||u==="ar")?u:"ar";if(l==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}})();
@@ -29,7 +30,7 @@ html.hash-branches #view-branches,
 html.hash-catering #view-catering{display:flex!important;flex-direction:column;min-height:100vh;background:#fff}
 </style>
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://www.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; frame-src 'self' https://www.google.com https://recaptcha.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://api.cloudinary.com https://firebasevertexai.googleapis.com https://generativelanguage.googleapis.com https://firebaseappcheck.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com https://www.gstatic.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://www.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; frame-src 'self' https://www.google.com https://recaptcha.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://script.google.com https://script.googleusercontent.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://api.cloudinary.com https://firebasevertexai.googleapis.com https://generativelanguage.googleapis.com https://firebaseappcheck.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com https://www.gstatic.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>منيو أنوار لبنان — شاشة الفرع</title>
@@ -3592,6 +3593,7 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
       <div class="nav-group">
         <div class="nav-group-title">الرئيسية</div>
         <button class="nav-item active" data-view="overview"><span class="ic">▦</span><span class="nav-label">نظرة عامة</span><span class="nav-arrow">‹</span></button>
+        <button class="nav-item" data-view="analytics"><span class="ic">◔</span><span class="nav-label">الإحصائيات</span><span class="nav-arrow">‹</span></button>
       </div>
 
       <div class="nav-group">
