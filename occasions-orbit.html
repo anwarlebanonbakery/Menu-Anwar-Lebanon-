@@ -916,7 +916,7 @@ html.tallstack body.focus.stackview #panel{position:absolute;left:clamp(12px,3vw
 html.tallstack body.focus.stackview #panel .p-actions{margin-top:auto;padding-top:14px}
 html.tallstack body.focus.stackview .fnav{position:absolute}
 </style>
-<link rel="stylesheet" href="./overnight-fixes.css?v=20261232b">
+<link rel="stylesheet" href="./overnight-fixes.css?v=20261232c">
 <!-- 31 Dec (Moo): overnight-fixes.css rule 21 locks html,body to 100dvh with overflow:hidden for the
      menu page at >=700px, and because that file loads after this page's own styles it also froze the
      occasions page: no touch scrolling on iPad portrait (820) or landscape (1024). This keeps the
@@ -926,6 +926,14 @@ html.tallstack body.focus.stackview .fnav{position:absolute}
   html, body{height:auto!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important}
 }
 body.focus{overflow:hidden!important}
+
+/* 31 Dec (Moo): صفحة البوستر في كتاب العروض + حركة تقليب الصفحات */
+.psheet.poster{padding:calc(var(--w)*.03);align-items:center;justify-content:center;background:#fff}
+.psheet.poster img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:calc(var(--w)*.012);box-shadow:0 2px 10px rgba(20,40,30,.14)}
+.book .page1 .psheet, .book .inside .psheet{transition:opacity .17s linear, transform .17s ease}
+.book.turning .page1 .psheet{opacity:.2;transform:translateX(calc(var(--turn,1) * -7%)) scale(.985)}
+.book.turning .inside .psheet{opacity:.2;transform:translateX(calc(var(--turn,1) * -7%)) scale(.985)}
+@media (prefers-reduced-motion: reduce){.book .page1 .psheet, .book .inside .psheet{transition:none}}
 </style>
 </head>
 <body>
@@ -1108,289 +1116,13 @@ var BOOKS = [
           {a:"بطاقة الولاء",b:"هدية بقيمة 100 درهم"},
           {a:"أسعار المدارس",b:"قائمة الأسعار"}],
     pages:[
-      {
-        "l": {
-          "k": "عرض",
-          "t": "أقوى عروض أنوار لبنان",
-          "p": "230 درهم",
-          "rows": [
-            [
-              "بقلاوة",
-              "كيلو وربع"
-            ],
-            [
-              "بتفور",
-              "400 جرام"
-            ],
-            [
-              "معمول فستق",
-              "400 جرام"
-            ],
-            [
-              "معمول جوز",
-              "400 جرام"
-            ],
-            [
-              "معمول تمر",
-              "400 جرام"
-            ]
-          ]
-        },
-        "r": {
-          "k": "تكملة العرض",
-          "t": "بقية الأصناف",
-          "rows": [
-            [
-              "برازق",
-              "400 جرام"
-            ],
-            [
-              "بسكوت نوتيلا",
-              "600 جرام"
-            ],
-            [
-              "بسكوت البرتقال",
-              "500 جرام"
-            ],
-            [
-              "غريبة",
-              "400 جرام"
-            ]
-          ],
-          "n": "توصيل مجاني إلى جميع المناطق"
-        }
-      },
-      {
-        "l": {
-          "k": "عرض",
-          "t": "عروض العيد",
-          "p": "350 درهم",
-          "rows": [
-            [
-              "بقلاوة",
-              "كيلو وربع"
-            ],
-            [
-              "غريبة",
-              "800 جرام"
-            ],
-            [
-              "معمول التمر",
-              "800 جرام"
-            ],
-            [
-              "معمول الجوز",
-              "800 جرام"
-            ]
-          ]
-        },
-        "r": {
-          "k": "تكملة العرض",
-          "t": "بقية الأصناف",
-          "rows": [
-            [
-              "معمول بالفستق الحلبي",
-              "800 جرام"
-            ],
-            [
-              "برازق",
-              "600 جرام"
-            ],
-            [
-              "بسكويت البرتقال",
-              "600 جرام"
-            ],
-            [
-              "بتيفور نوتيلا",
-              "600 جرام"
-            ]
-          ],
-          "n": "السعر شامل لجميع أنحاء الإمارات"
-        }
-      },
-      {
-        "l": {
-          "big": true,
-          "t": "كل زيارة تقرّبكم أكثر من هديتكم المميزة",
-          "n": "شكراً لزيارتكم ..."
-        },
-        "r": {
-          "k": "ولاء",
-          "t": "بطاقة الولاء",
-          "rows": [
-            [
-              "اجمع 9 أختام",
-              ""
-            ],
-            [
-              "واحصل على هدية بقيمة",
-              "100 درهم"
-            ]
-          ]
-        }
-      },
-      {
-        "l": {
-          "k": "أسعار المدارس",
-          "t": "المعجنات والفطائر",
-          "rows": [
-            [
-              "كروسان جبن",
-              "1.50 AED"
-            ],
-            [
-              "كروسان نوتيلا",
-              "2.00 AED"
-            ],
-            [
-              "كروسان زعتر",
-              "1.00 AED"
-            ],
-            [
-              "جبن هلال",
-              "1.00 AED"
-            ],
-            [
-              "جبن سايسي هلال",
-              "1.50 AED"
-            ]
-          ]
-        },
-        "r": {
-          "k": "تكملة",
-          "t": "المعجنات والفطائر",
-          "rows": [
-            [
-              "زعتر هلال",
-              "1.00 AED"
-            ],
-            [
-              "بطاطا هلال",
-              "2.50 AED"
-            ],
-            [
-              "سبانخ هلال",
-              "2.50 AED"
-            ],
-            [
-              "جبن وزيتون أسود شرائح",
-              "1.50 AED"
-            ],
-            [
-              "بيتزا ميني",
-              "2.50 AED"
-            ]
-          ]
-        }
-      },
-      {
-        "l": {
-          "k": "أسعار المدارس",
-          "t": "السندويتشات والمنتجات المميزة",
-          "rows": [
-            [
-              "سندويش فلافل مع جزر فقط",
-              "2.00 AED"
-            ],
-            [
-              "حلازوني جبن فيتا",
-              "1.70 AED"
-            ],
-            [
-              "صمون جبن",
-              "1.50 AED"
-            ],
-            [
-              "صمون زعتر",
-              "1.00 AED"
-            ]
-          ]
-        },
-        "r": {
-          "k": "تكملة",
-          "t": "السندويتشات والمنتجات المميزة",
-          "rows": [
-            [
-              "جبنة شامية مع البقدونس وحبة البركة",
-              "2.00 AED"
-            ],
-            [
-              "نقانق بالجبن",
-              "2.50 AED"
-            ],
-            [
-              "نقانق ساده",
-              "1.50 AED"
-            ]
-          ],
-          "n": "إضافات لذيذة: فوشار مميز وطازج — 0.50 AED"
-        }
-      },
-      {
-        "l": {
-          "k": "الوجبات المدرسية",
-          "t": "وجبة التوفير اليومية",
-          "p": "7 دراهم",
-          "rows": [
-            [
-              "فطيرة جبن شهية",
-              "1"
-            ],
-            [
-              "فطيرة زعتر طازجة",
-              "1"
-            ],
-            [
-              "حبة مفن بالطاقة",
-              "1"
-            ],
-            [
-              "حبة تفاح طازجة",
-              "1"
-            ],
-            [
-              "علبة ميلكو منعش",
-              "1"
-            ]
-          ]
-        },
-        "r": {
-          "k": "الوجبات المدرسية",
-          "t": "الوجبة المدرسية المتكاملة",
-          "p": "10 دراهم",
-          "rows": [
-            [
-              "فطيرة زعتر",
-              "1"
-            ],
-            [
-              "فطيرة جبن",
-              "1"
-            ],
-            [
-              "شوكولاتة",
-              "1"
-            ],
-            [
-              "حبة تفاح",
-              "1"
-            ],
-            [
-              "موز",
-              "1"
-            ],
-            [
-              "كب كيك",
-              "1"
-            ],
-            [
-              "ميلكو",
-              "1"
-            ]
-          ]
-        }
-      }
-    ] },
+        {"l": {"img": "img/offers/230.jpg"}, "r": {"k": "عرض", "t": "أقوى عروض أنوار لبنان", "p": "230 درهم"}},
+        {"l": {"img": "img/offers/350.jpg"}, "r": {"k": "عرض", "t": "عروض العيد", "p": "350 درهم"}},
+        {"l": {"img": "img/offers/loyalty.jpg"}, "r": {"k": "عرض", "t": "بطاقة الولاء", "p": "هدية بقيمة 100 درهم"}},
+        {"l": {"img": "img/offers/school-prices.jpg"}, "r": {"k": "عرض", "t": "أسعار المدارس: المعجنات والفطائر والسندويتشات", "p": "قائمة الأسعار"}},
+        {"l": {"img": "img/offers/meal-10.jpg"}, "r": {"k": "عرض", "t": "الوجبة المدرسية المتكاملة", "p": "10 دراهم"}},
+        {"l": {"img": "img/offers/meal-7.jpg"}, "r": {"k": "عرض", "t": "وجبة التوفير اليومية", "p": "7 دراهم"}}
+      ] },
 
   { title:"نبذة", kicker:"الفرع", kind:"الفرع",
     note:"٣ فروع، وطعم طازج واحد. اختر الأقرب إليك.",
@@ -1426,7 +1158,14 @@ var BOOKS = [
     closing:"أنوار لبنان.. نحن نهتم بتفاصيل طلبك ليصلك بأفضل جودة. 🧡",
     rows:[] }
 ];
-var BOOKS_EN = [{"title": "Weddings and Engagements", "kicker": "Weddings & engagements", "kind": "Sweets", "note": "Elegant sweet and savoury tables for your big day.", "desc": "For a wedding or engagement we set up the sweet table: baklava, maamoul and kunafa from the oriental sweets, with wrapped boxes to hand to your guests, and trays of pastries and light savouries served before the sweets. The selection and tray sizes follow your guest count, and everything is prepared from what you choose on the menu.", "rows": null, "shots": ["Assorted oriental sweets", "Lotus kunafa", "Bulbul nest box"]}, {"title": "Corporate Events", "kicker": "Corporate & offices", "kind": "Hospitality", "note": "Breakfast boxes, meeting platters and office catering.", "desc": "For office meetings and events we prepare hospitality boxes and trays: assorted mini manakish, croissants and pies, with Turkish coffee and karak tea, plus assortments of nuts and petit four served with coffee. Quantities and selection are set by the number of guests and the time of your event.", "rows": null, "shots": ["Butter croissant", "Turkish coffee", "Karak tea"]}, {"title": "Birthdays and Parties", "kicker": "Birthdays & parties", "kind": "Cake", "note": "Cakes, pastries and light bites everyone loves.", "desc": "For birthdays we make the cake to order: the shape and design as you ask, and if your idea is different from what is on the menu, tell us and we will make it. The table is completed with pastries, light bites and jelly cups for the children.", "rows": null, "shots": ["Barbie cake", "Masha and the Bear cake", "Cheesecake"]}, {"title": "Family Gatherings", "kicker": "Family time", "kind": "Trays", "note": "Generous trays to share around the table.", "desc": "For family gatherings we prepare trays to share: meshaltet fatir, pizza and plates of assorted pies, with plates of oriental sweets, nuts and pickles. The tray is sized to your number of guests, and you can add anything you like from the menu.", "rows": null, "shots": ["Meshaltet fatir", "Cheese mix pizza", "Harissa plate"]}, {"title": "Ramadan and Eid", "kicker": "Ramadan & Eid", "kind": "Sweets", "note": "Eid sweets and iftar spreads on the tray.", "desc": "In Ramadan and Eid we make Eid sweets by the tray and by the kilo: maamoul with pistachio, walnut and dates, kunafa with Nutella and nuts, Syrian mushabbak, and wrapped assortments to hand to guests. For the table, trays of pastries, pies and pickles from the menu.", "rows": null, "shots": ["Kunafa with Nutella and nuts", "Syrian mushabbak", "Pistachio sweets assortment"]}, {"title": "Special Orders", "kicker": "Your way", "kind": "Cake", "note": "Tell us what you need and we will make it.", "desc": "If your occasion or design is not on the list, tell us the idea: a particular cake design or colours, a name or a congratulation plaque, a chocolate assortment for gifts, or a tray in a specific size. We make it to order and confirm every detail with you before we start.", "rows": null, "shots": ["Chocolate mirror cake", "Blue and gold chocolate plate", "Tiffany chocolate"]}, {"title": "Offers", "kicker": "Ready offers", "kind": "Offers", "note": "Ready offers with their prices.", "desc": null, "rows": [{"a": "Anwar Lebanon's best offers", "b": "230 AED"}, {"a": "Eid offers", "b": "350 AED"}, {"a": "The complete school meal", "b": "10 AED"}, {"a": "The daily saver meal", "b": "7 AED"}, {"a": "The loyalty card", "b": "A gift worth 100 AED"}, {"a": "School prices", "b": "The price list"}], "pages": [{"l": {"k": "Offer", "t": "Anwar Lebanon's best offers", "p": "230 AED", "rows": [["Baklava", "1.25 kg"], ["Baitfour", "400 g"], ["Maamoul pistachio", "400 g"], ["Maamoul walnut", "400 g"], ["Maamoul dates", "400 g"]]}, "r": {"k": "Offer continued", "t": "The rest of the items", "rows": [["Barazek", "400 g"], ["Nutella biscuits", "600 g"], ["Orange biscuits", "500 g"], ["Ghraybeh", "400 g"]], "n": "Free delivery to all areas"}}, {"l": {"k": "Offer", "t": "Eid offers", "p": "350 AED", "rows": [["Baklava", "1.25 kg"], ["Ghraybeh", "800 g"], ["Maamoul dates", "800 g"], ["Maamoul walnut", "800 g"]]}, "r": {"k": "Offer continued", "t": "The rest of the items", "rows": [["Maamoul with Aleppo pistachio", "800 g"], ["Barazek", "600 g"], ["Orange biscuits", "600 g"], ["Nutella petit four", "600 g"]], "n": "The price covers all of the UAE"}}, {"l": {"big": true, "t": "Every visit brings you closer to your gift", "n": "Thank you for visiting ..."}, "r": {"k": "Loyalty", "t": "The loyalty card", "rows": [["Collect 9 stamps", ""], ["And get a gift worth", "100 AED"]]}}, {"l": {"k": "School prices", "t": "Pastries and pies", "rows": [["Cheese croissant", "1.50 AED"], ["Nutella croissant", "2.00 AED"], ["Zaatar croissant", "1.00 AED"], ["Cheese hilal", "1.00 AED"], ["Swiss cheese hilal", "1.50 AED"]]}, "r": {"k": "Continued", "t": "Pastries and pies", "rows": [["Zaatar hilal", "1.00 AED"], ["Potato hilal", "2.50 AED"], ["Spinach hilal", "2.50 AED"], ["Cheese and black olive slices", "1.50 AED"], ["Mini pizza", "2.50 AED"]]}}, {"l": {"k": "School prices", "t": "Sandwiches and specials", "rows": [["Falafel sandwich with carrot only", "2.00 AED"], ["Feta cheese roll", "1.70 AED"], ["Cheese bun", "1.50 AED"], ["Zaatar bun", "1.00 AED"]]}, "r": {"k": "Continued", "t": "Sandwiches and specials", "rows": [["Shami cheese with parsley and nigella", "2.00 AED"], ["Sausage with cheese", "2.50 AED"], ["Plain sausage", "1.50 AED"]], "n": "Tasty additions: premium fresh popcorn - 0.50 AED"}}, {"l": {"k": "School meals", "t": "The daily saver meal", "p": "7 AED", "rows": [["Cheese pie", "1"], ["Fresh zaatar pie", "1"], ["Energy muffin", "1"], ["A fresh apple", "1"], ["A refreshing Milco carton", "1"]]}, "r": {"k": "School meals", "t": "The complete school meal", "p": "10 AED", "rows": [["Zaatar pie", "1"], ["Cheese pie", "1"], ["Chocolate bar", "1"], ["Apple", "1"], ["Banana", "1"], ["Cupcake", "1"], ["Milco milk", "1"]]}}], "shots": ["Zaatar manakish", "Cheesecake", "Bulbul nest box"]}, {"title": "About Us", "kicker": "The branch", "kind": "Branch", "note": "3 branches, one fresh taste. Pick the closest to you.", "desc": null, "rows": [{"a": "Main branch - Dibba", "b": "0507082056"}, {"a": "Marbah branch", "b": "0527440118"}, {"a": "Al Rifaa branch", "b": "0526808029"}], "pages": [{"l": {"k": "Branches", "t": "Our branches", "rows": [["Main branch - Dibba", "0507082056"], ["Marbah branch", "0527440118"], ["Al Rifaa branch", "0526808029"]], "n": "You are welcome in all three branches"}, "r": {"k": "About", "t": "About Anwar Lebanon", "rows": [["Bakery and sweets", "Pastries, oriental sweets, cakes and manakish"], ["Opening hours", "6 am - 12 midnight"], ["Delivery", "To all of the UAE"]], "n": "The taste of the original... for more than 40 years"}}], "shots": ["Main branch - Dibba", "Marbah branch", "Al Rifaa branch"]}, {"title": "How to Order", "kicker": "Ordering", "kind": "Order", "note": "Order at least 24 hours ahead.", "desc": null, "rows": null, "shots": ["Bracelet and nest assortment", "Congratulation cake", "Bulbul nest box"], "steps": ["Choose the products you would like from our product list.", "Contact us by phone or through the Talabat app.", "Set the quantity and the delivery address.", "Confirm your order and let us prepare it with care.", "Your order arrives fresh at your door."], "closing": "Anwar Lebanon.. we look after every detail so your order reaches you at its best."}];
+var BOOKS_EN = [{"title": "Weddings and Engagements", "kicker": "Weddings & engagements", "kind": "Sweets", "note": "Elegant sweet and savoury tables for your big day.", "desc": "For a wedding or engagement we set up the sweet table: baklava, maamoul and kunafa from the oriental sweets, with wrapped boxes to hand to your guests, and trays of pastries and light savouries served before the sweets. The selection and tray sizes follow your guest count, and everything is prepared from what you choose on the menu.", "rows": null, "shots": ["Assorted oriental sweets", "Lotus kunafa", "Bulbul nest box"]}, {"title": "Corporate Events", "kicker": "Corporate & offices", "kind": "Hospitality", "note": "Breakfast boxes, meeting platters and office catering.", "desc": "For office meetings and events we prepare hospitality boxes and trays: assorted mini manakish, croissants and pies, with Turkish coffee and karak tea, plus assortments of nuts and petit four served with coffee. Quantities and selection are set by the number of guests and the time of your event.", "rows": null, "shots": ["Butter croissant", "Turkish coffee", "Karak tea"]}, {"title": "Birthdays and Parties", "kicker": "Birthdays & parties", "kind": "Cake", "note": "Cakes, pastries and light bites everyone loves.", "desc": "For birthdays we make the cake to order: the shape and design as you ask, and if your idea is different from what is on the menu, tell us and we will make it. The table is completed with pastries, light bites and jelly cups for the children.", "rows": null, "shots": ["Barbie cake", "Masha and the Bear cake", "Cheesecake"]}, {"title": "Family Gatherings", "kicker": "Family time", "kind": "Trays", "note": "Generous trays to share around the table.", "desc": "For family gatherings we prepare trays to share: meshaltet fatir, pizza and plates of assorted pies, with plates of oriental sweets, nuts and pickles. The tray is sized to your number of guests, and you can add anything you like from the menu.", "rows": null, "shots": ["Meshaltet fatir", "Cheese mix pizza", "Harissa plate"]}, {"title": "Ramadan and Eid", "kicker": "Ramadan & Eid", "kind": "Sweets", "note": "Eid sweets and iftar spreads on the tray.", "desc": "In Ramadan and Eid we make Eid sweets by the tray and by the kilo: maamoul with pistachio, walnut and dates, kunafa with Nutella and nuts, Syrian mushabbak, and wrapped assortments to hand to guests. For the table, trays of pastries, pies and pickles from the menu.", "rows": null, "shots": ["Kunafa with Nutella and nuts", "Syrian mushabbak", "Pistachio sweets assortment"]}, {"title": "Special Orders", "kicker": "Your way", "kind": "Cake", "note": "Tell us what you need and we will make it.", "desc": "If your occasion or design is not on the list, tell us the idea: a particular cake design or colours, a name or a congratulation plaque, a chocolate assortment for gifts, or a tray in a specific size. We make it to order and confirm every detail with you before we start.", "rows": null, "shots": ["Chocolate mirror cake", "Blue and gold chocolate plate", "Tiffany chocolate"]}, {"title": "Offers", "kicker": "Ready offers", "kind": "Offers", "note": "Ready offers with their prices.", "desc": null, "rows": [{"a": "Anwar Lebanon's best offers", "b": "230 AED"}, {"a": "Eid offers", "b": "350 AED"}, {"a": "The complete school meal", "b": "10 AED"}, {"a": "The daily saver meal", "b": "7 AED"}, {"a": "The loyalty card", "b": "A gift worth 100 AED"}, {"a": "School prices", "b": "The price list"}], "pages": [
+    {"l": {"img": "img/offers/230.jpg"}, "r": {"k": "Offer", "t": "Anwar Lebanon's best offers", "p": "230 AED"}},
+    {"l": {"img": "img/offers/350.jpg"}, "r": {"k": "Offer", "t": "Eid offers", "p": "350 AED"}},
+    {"l": {"img": "img/offers/loyalty.jpg"}, "r": {"k": "Offer", "t": "The loyalty card", "p": "A gift worth 100 AED"}},
+    {"l": {"img": "img/offers/school-prices.jpg"}, "r": {"k": "Offer", "t": "School prices: pastries, pies and sandwiches", "p": "The price list"}},
+    {"l": {"img": "img/offers/meal-10.jpg"}, "r": {"k": "Offer", "t": "The complete school meal", "p": "10 AED"}},
+    {"l": {"img": "img/offers/meal-7.jpg"}, "r": {"k": "Offer", "t": "The daily saver meal", "p": "7 AED"}}
+  ], "shots": ["Zaatar manakish", "Cheesecake", "Bulbul nest box"]}, {"title": "About Us", "kicker": "The branch", "kind": "Branch", "note": "3 branches, one fresh taste. Pick the closest to you.", "desc": null, "rows": [{"a": "Main branch - Dibba", "b": "0507082056"}, {"a": "Marbah branch", "b": "0527440118"}, {"a": "Al Rifaa branch", "b": "0526808029"}], "pages": [{"l": {"k": "Branches", "t": "Our branches", "rows": [["Main branch - Dibba", "0507082056"], ["Marbah branch", "0527440118"], ["Al Rifaa branch", "0526808029"]], "n": "You are welcome in all three branches"}, "r": {"k": "About", "t": "About Anwar Lebanon", "rows": [["Bakery and sweets", "Pastries, oriental sweets, cakes and manakish"], ["Opening hours", "6 am - 12 midnight"], ["Delivery", "To all of the UAE"]], "n": "The taste of the original... for more than 40 years"}}], "shots": ["Main branch - Dibba", "Marbah branch", "Al Rifaa branch"]}, {"title": "How to Order", "kicker": "Ordering", "kind": "Order", "note": "Order at least 24 hours ahead.", "desc": null, "rows": null, "shots": ["Bracelet and nest assortment", "Congratulation cake", "Bulbul nest box"], "steps": ["Choose the products you would like from our product list.", "Contact us by phone or through the Talabat app.", "Set the quantity and the delivery address.", "Confirm your order and let us prepare it with care.", "Your order arrives fresh at your door."], "closing": "Anwar Lebanon.. we look after every detail so your order reaches you at its best."}];
 
 function LANG(){ return document.documentElement.lang === "en" ? "en" : "ar"; }
 function BD(i){
@@ -1573,6 +1312,7 @@ function stepsHTML(b, from, to, withClosing){
 
 function sheetHTML(p){
   if (!p) return '';
+  if (p.img) return '<div class="psheet poster"><img src="' + p.img + '" alt="" loading="lazy" decoding="async"></div>';
   var out = '<div class="psheet' + (p.big ? ' big' : '') + '">';
   if (p.k) out += '<div class="sk">' + p.k + '</div>';
   if (p.t && p.p) out += '<div class="sth"><div class="st">' + p.t + '</div><div class="sp">' + p.p + '</div></div>';
@@ -1639,15 +1379,22 @@ function renderPack(rec, n){
   if (p1) p1.innerHTML = sheetHTML(en ? sp.l : sp.r);
   if (ins) ins.innerHTML = sheetHTML(en ? sp.r : sp.l);
   fitSheet(p1); fitSheet(ins);
+  [p1, ins].forEach(function(q){
+    if (!q) return;
+    var im = q.querySelector('img');
+    if (im && !im.complete) im.addEventListener('load', function(){ fitSheet(q); }, { once: true });
+  });
   setCount();
 }
 function flipTo(rec, n){
-  var p1 = rec.node.querySelector('.page1'), ins = rec.node.querySelector('.inside');
-  [p1, ins].forEach(function(q){ if (q){ q.style.transition = 'opacity .13s linear'; q.style.opacity = '0'; } });
-  setTimeout(function(){
-    renderPack(rec, n);
-    [p1, ins].forEach(function(q){ if (q){ q.style.opacity = ''; setTimeout(function(){ q.style.transition = ''; }, 160); } });
-  }, 130);
+  var node = rec.node;
+  var dir = (n > (rec.pg || 0)) ? 1 : -1;
+  node.style.setProperty('--turn', String(dir));
+  node.classList.remove('turning');
+  void node.offsetWidth;
+  node.classList.add('turning');
+  setTimeout(function(){ renderPack(rec, n); }, 170);
+  setTimeout(function(){ node.classList.remove('turning'); }, 560);
 }
 
 function buildBooks(){
