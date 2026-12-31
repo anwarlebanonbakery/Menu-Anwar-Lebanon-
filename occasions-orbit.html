@@ -2756,5 +2756,69 @@ body.gridmode:not(.focus) .book .edge-t,
 body.gridmode:not(.focus) .book .edge-b{display:none}
 </style>
 
+
+<style id="occDrawer20261231">
+/* 31 Dec (Moo): the burger on this page opened nothing. Same menu items as the site's drawer,
+   plus the fullscreen switch, and nothing new in the design language. */
+#occDrawer{position:fixed;inset:0;z-index:300;display:none}
+#occDrawer.on{display:block}
+#occDrawer .od-back{position:absolute;inset:0;background:rgba(13,18,16,.45)}
+#occDrawer .od-panel{position:absolute;inset-block:0;inset-inline-start:0;width:min(84vw,330px);background:#fff;
+  display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.22);padding:18px 18px 22px;
+  border-inline-end:1px solid var(--ds-line);animation:odIn .22s cubic-bezier(.22,.61,.36,1) both}
+@keyframes odIn{from{transform:translateX(-8%)}to{transform:none}}
+html[dir="ltr"] #occDrawer .od-panel{inset-inline-start:0}
+#occDrawer .od-head{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 14px;
+  border-bottom:1px solid var(--ds-line-soft)}
+#occDrawer .od-brand{font:700 19px var(--ds-font-display);color:var(--ds-red)}
+#occDrawer .od-close{width:44px;height:44px;border:0;background:none;font-size:22px;line-height:1;color:var(--ds-ink);cursor:pointer}
+#occDrawer .od-list{display:flex;flex-direction:column;padding-top:10px}
+#occDrawer .od-list a,#occDrawer .od-list button{display:flex;align-items:center;justify-content:space-between;
+  min-height:52px;padding:0 6px;border:0;background:none;font:600 17px var(--ds-font-body);color:var(--ds-ink);
+  text-decoration:none;text-align:start;cursor:pointer;border-bottom:1px solid var(--ds-line-soft)}
+#occDrawer .od-list a.on{color:var(--ds-red)}
+#occDrawer .od-list .od-fs{color:var(--ds-ink)}
+html.embed #occDrawer{display:none!important}
+</style>
+<div id="occDrawer" aria-hidden="true">
+  <div class="od-back" id="odBack"></div>
+  <div class="od-panel" role="dialog" aria-modal="true" aria-label="القائمة الرئيسية">
+    <div class="od-head"><span class="od-brand">أنوار لبنان</span>
+      <button class="od-close" id="odClose" type="button" aria-label="إغلاق القائمة">✕</button></div>
+    <nav class="od-list" aria-label="التنقل">
+      <a href="./?v=20261231b">الرئيسية</a>
+      <a href="./?v=20261231b#branches">الفروع</a>
+      <a class="on" href="./occasions-orbit.html?v=20261231c">المناسبات</a>
+      <a href="./?v=20261231b#social">تابعنا</a>
+      <button class="od-fs" id="odFs" type="button"><span id="odFsLbl">ملء الشاشة</span></button>
+    </nav>
+  </div>
+</div>
+<script id="occDrawerJs20261231">
+(function(){
+  var d = document.getElementById('occDrawer'), b = document.getElementById('navMenuBtn');
+  if (!d || !b) return;
+  function open(){ d.classList.add('on'); d.setAttribute('aria-hidden','false'); b.setAttribute('aria-expanded','true'); }
+  function close(){ d.classList.remove('on'); d.setAttribute('aria-hidden','true'); b.setAttribute('aria-expanded','false'); }
+  b.addEventListener('click', function(e){ e.preventDefault(); if (d.classList.contains('on')) close(); else open(); });
+  document.getElementById('odClose').addEventListener('click', close);
+  document.getElementById('odBack').addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+  var fs = document.getElementById('odFs'), lbl = document.getElementById('odFsLbl');
+  function fsEl(){ return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function sync(){ if (lbl) lbl.textContent = fsEl() ? 'إظهار شريط النظام' : 'ملء الشاشة'; }
+  if (!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)) fs.style.display = 'none';
+  fs.addEventListener('click', function(){
+    try {
+      if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+      else { var r = document.documentElement; (r.requestFullscreen || r.webkitRequestFullscreen).call(r); }
+    } catch (e) {}
+    close();
+  });
+  document.addEventListener('fullscreenchange', sync);
+  document.addEventListener('webkitfullscreenchange', sync);
+  sync();
+})();
+</script>
 </body>
 </html>
