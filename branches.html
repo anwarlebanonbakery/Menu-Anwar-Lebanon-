@@ -9,8 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Tajawal:wght@300;400;500;700&family=Playfair+Display:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --gold:#c9a227; --gold-l:#e8c468; --gold-d:#6d5518;
-  --green:#123a30; --green-2:#17494a; --red:#8c0f14;
+  --gold:#c9a227;
+  --green:#123a30;
   --page:#fff; --ink:#1e2a28; --muted:#5b6b66; --cream:#fffdf7;
   --fa:'Tajawal',system-ui,sans-serif; --fad:'Lalezar','Aref Ruqaa',serif;
   --fe:'Figtree',system-ui,sans-serif; --fed:'Playfair Display',serif;
@@ -37,7 +37,8 @@ html[lang="en"] .pg-copy h1{font-family:var(--fed);font-weight:700}
 .pg-sub{margin:0;font-size:clamp(13px,2vw,18px);line-height:1.5;color:#1e2a28}
 
 /* ===== branches stage ===== */
-.wrap{max-width:1074px;margin:0 auto;padding:26px 28px 44px;display:flex;align-items:center;gap:36px;direction:rtl}
+.wrap{max-width:1074px;margin:0 auto;padding:26px 28px 44px;display:flex;align-items:center;gap:36px;direction:rtl;
+  min-height:calc(100vh - 320px)}
 html[lang="en"] .wrap{direction:ltr}
 .copy{width:322px;flex:0 0 auto;order:2}
 html[lang="en"] .copy{order:1}
