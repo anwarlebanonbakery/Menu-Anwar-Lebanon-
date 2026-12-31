@@ -1219,3 +1219,10 @@ html[lang="en"] .site-header .brand .bt b.bt-name > .bn-en{opacity:1;transform:n
 /* ── منع أي شريط أبيض على اليمين + شيل النقطة الخضرا (١ يناير، طلب Moo) ── */
 #view-branches,#view-social{overflow-x:hidden}
 html.hash-branches .conn-status-dot{display:none!important}
+
+/* ── شريط «ثبّت التطبيق»: مساحة تحته بقدر ارتفاعه + مسافة، عشان ما يغطيش
+   آخر محتوى في أي صفحة. بس لما الشريط ظاهر فعلًا (مش في المناسبات ولا وقت
+   شيت الصنف، لأن الشريط نفسه مخفي هناك). (١ يناير) ── */
+body:has(#appInstallWrap.is-on):not(:has(#view-catering.active)):not(.sheet-open){
+  padding-bottom:calc(var(--app-install-height,40px) + var(--app-install-bottom,20px) + 14px);
+}

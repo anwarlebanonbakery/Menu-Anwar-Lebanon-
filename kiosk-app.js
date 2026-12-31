@@ -158,7 +158,9 @@ const CAT_ART_EN = {
   'فطير مشلتت': 'feteer',
   'نواشف': 'nawashif',
   'المكسرات': 'nuts',
-  'المشروبات والتحلية': 'drinks'
+  'المشروبات والتحلية': 'drinks',
+  'مواد غذائية': 'pantry',
+  'عروضنا': 'offers'
 };
 function catArtIsEn() {
   try { if (window.AnwarI18n && window.AnwarI18n.lang) return window.AnwarI18n.lang === 'en'; } catch (e) {}
