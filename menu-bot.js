@@ -237,23 +237,33 @@
     return scored.slice(0, n || 3).map(function (o) { return o.x; });
   }
 
+  /* «ال» في أول الكلمات بتتشال من الطرفين: «الكنافة» لازم تلاقي «كنافة». */
+  function bareAl(x) {
+    return String(x).split(' ').map(function (w) { return w.replace(/^ال/, ''); }).join(' ');
+  }
   function closestScored(list, query, nameOf) {
     var nq = norm(query);
     if (!nq) return { it: null, s: 0 };
+    var nqB = bareAl(nq);
     var qw = nq.split(' ').filter(Boolean);
     var best = null, bestScore = 0;
     list.forEach(function (it) {
       var nn = norm(nameOf(it));
       if (!nn) return;
+      var nnB = bareAl(nn);
       var s = 0;
-      if (nn === nq) s = 100;
-      else if (nq.length >= 3 && nn.indexOf(nq) !== -1) s = 70 + Math.min(20, nq.length);
+      /* الاسم المطابق بالظبط (بعد شيل «ال») بياخد الأولوية على أي اسم
+         أطول فيه نفس الكلمة — «كنافة» قبل «عش البلبل بالكنافة». */
+      if (nn === nq || nnB === nqB) s = 100;
+      else if (nq.length >= 3 && (nn.indexOf(nq) !== -1 || nnB.indexOf(nqB) !== -1)) s = 70 + Math.min(20, nq.length);
       else {
         var nw = nn.split(' ');
+        var nwB = nw.map(function (x) { return x.replace(/^ال/, ''); });
         var hit = 0;
         qw.forEach(function (w) {
           if (w.length < 3) return;
-          if (nw.indexOf(w) !== -1) hit += 3;
+          var wB = w.replace(/^ال/, '');
+          if (nw.indexOf(w) !== -1 || nwB.indexOf(wB) !== -1) hit += 3;
           else if (nw.some(function (x) { return x.indexOf(w) === 0 || w.indexOf(x) === 0; })) hit += 2;
           else if (nw.some(function (x) { return lev(x, w) <= (w.length >= 6 ? 2 : 1); })) hit += 1;
         });
@@ -621,6 +631,13 @@
 
     /* صنف بالاسم؟ */
     var prodHit = ph.s >= 30 ? ph.it : null;
+    /* لو السؤال فيه اسم قسم، نفضّل صنف من نفس القسم على صنف من قسم تاني. */
+    if (prodHit && ch.it && ch.s >= 30 && prodHit.cat.id !== ch.it.id) {
+      var inCat = st.items.filter(function (x) {
+        return x.cat.id === ch.it.id && (norm(x.p.name).indexOf(nqName) !== -1 || bareAl(norm(x.p.name)).indexOf(bareAl(nqName)) !== -1);
+      });
+      if (inCat.length) prodHit = inCat[0];
+    }
     if (prodHit) {
       remember(prodHit);
       return productAnswer(prodHit);
