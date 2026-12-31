@@ -308,15 +308,7 @@ html, body{width: 100% !important; max-width: 100% !important; overflow-x: clip 
   98.1667% { transform: translateY(0px); animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }
   100% { transform: translateY(14px); }
 }
-.site-header .brand .bt b.bt-name{display: grid; place-items: center stretch;}
-.site-header .brand .bt b.bt-name > .bn{text-align:right}
-.site-header .brand .bt b.bt-name > .bn-ar{font-family:'El Messiri','Cairo',sans-serif;font-weight:700}
-.site-header .brand .bt b.bt-name > .bn{grid-area: 1 / 1; display: block; font-style: normal; white-space: nowrap; opacity: 0; transform: translateY(6px); animation-duration: 30s; animation-timing-function: linear; animation-iteration-count: infinite; animation-fill-mode: both;}
-html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-ar{animation-name: brandFadeAr, brandRiseAr;}
-html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-en{animation-name: brandFadeEn, brandRiseEn;}
-@keyframes brandFadeAr { 
-  0% { opacity: 0; animation-timing-function: ease; }
-  1.83333% { opacity: 1; }
+1.83333% { opacity: 1; }
   23.1667% { opacity: 1; animation-timing-function: ease; }
   25% { opacity: 0; }
   50% { opacity: 0; animation-timing-function: ease; }
@@ -325,9 +317,7 @@ html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-en{animation-name: brand
   75% { opacity: 0; }
   100% { opacity: 0; }
 }
-@keyframes brandRiseAr { 
-  0% { transform: translateY(6px); animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }
-  1.83333% { transform: translateY(0px); }
+1.83333% { transform: translateY(0px); }
   23.1667% { transform: translateY(0px); animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }
   25% { transform: translateY(6px); }
   50% { transform: translateY(6px); animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }
@@ -336,9 +326,7 @@ html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-en{animation-name: brand
   75% { transform: translateY(6px); }
   100% { transform: translateY(6px); }
 }
-@keyframes brandFadeEn { 
-  0% { opacity: 0; }
-  25% { opacity: 0; animation-timing-function: ease; }
+25% { opacity: 0; animation-timing-function: ease; }
   26.8333% { opacity: 1; }
   48.1667% { opacity: 1; animation-timing-function: ease; }
   50% { opacity: 0; }
@@ -347,9 +335,7 @@ html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-en{animation-name: brand
   98.1667% { opacity: 1; animation-timing-function: ease; }
   100% { opacity: 0; }
 }
-@keyframes brandRiseEn { 
-  0% { transform: translateY(6px); }
-  25% { transform: translateY(6px); animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }
+25% { transform: translateY(6px); animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }
   26.8333% { transform: translateY(0px); }
   48.1667% { transform: translateY(0px); animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }
   50% { transform: translateY(6px); }
@@ -358,8 +344,6 @@ html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-en{animation-name: brand
   98.1667% { transform: translateY(0px); animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }
   100% { transform: translateY(6px); }
 }
-@media (prefers-reduced-motion: reduce){.site-header .brand .bt b.bt-name > .bn{animation: auto ease 0s 1 normal none running none !important; transform: none !important; opacity: 0 !important;}}
-@media (prefers-reduced-motion: reduce){.site-header .brand .bt b.bt-name > .bn-ar{opacity: 1 !important;}}
 @keyframes hbMoreNudgeL { 
   0%, 100% { transform: translateX(0px); }
   50% { transform: translateX(-4px); }
@@ -368,9 +352,6 @@ html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-en{animation-name: brand
   0%, 100% { transform: rotate(180deg) translateX(0px); }
   50% { transform: rotate(180deg) translateX(-4px); }
 }
-html[lang="en"] .site-header .brand .bt b.bt-name > .bn-ar{display: none;}
-html[lang="en"] .site-header .brand .bt b.bt-name > .bn-en{opacity: 1; transform: none; animation: auto ease 0s 1 normal none running none;}
-@media (prefers-reduced-motion: reduce){html[lang="en"] .site-header .brand .bt b.bt-name > .bn-en{opacity: 1 !important;}}
 @keyframes piKsZoom { 
   0% { transform: scale(1.02); }
   100% { transform: scale(1.22); }
@@ -624,6 +605,34 @@ body.focus .theater{z-index:45}
 .p-rows .branch-number{flex:0 0 auto;direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink);text-decoration:none}
 .p-rows .branch-number:hover{text-decoration:underline}
 .p-rows i{display:block;font-style:normal;font-size:.86em;color:var(--mute);margin-top:3px;font-weight:400;line-height:1.5}
+/* 31 Dec (Moo): قايمة الباقات بقت أكورديون - الاسم والسعر فوق والتفاصيل تحت،
+   واحد مفتوح بس، والسهم بيقلب، والقفل بيحصل لوحده لما تنزل للعرض اللي بعده */
+.p-acc{list-style:none;margin:0 0 20px;padding:0;border-top:1px solid var(--line)}
+.p-acc[hidden]{display:none}
+.p-acc>li{border-bottom:1px solid var(--line)}
+.p-acc .pk-h{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:11px 0;border:0;
+  background:none;font-family:inherit;font-weight:700;font-size:clamp(14px,.98vw,16px);line-height:1.35;
+  color:var(--ink);text-align:start;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.p-acc .pk-n{flex:1 1 auto}
+.p-acc .pk-p{flex:0 0 auto;font-weight:600;font-size:.92em;color:var(--red);white-space:nowrap}
+.p-acc .pk-a{flex:0 0 auto;width:22px;height:22px;display:grid;place-items:center;color:var(--ink);
+  transition:transform .3s var(--out)}
+.p-acc .pk-a svg{width:13px;height:13px;display:block}
+.p-acc li.open .pk-a{transform:rotate(180deg)}
+.p-acc .pk-b{overflow:hidden;max-height:0;transition:max-height .32s var(--out)}
+.p-acc .pk-in{padding:2px 0 14px}
+.p-acc .pk-blk+.pk-blk{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(168,112,63,.4)}
+.p-acc .pk-bt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;
+  font-size:.9em;color:#123a30;margin-bottom:6px}
+.p-acc .pk-bt em{font-style:normal;color:var(--red)}
+.p-acc .pk-big{margin:0 0 8px;font-weight:700;font-size:.95em;line-height:1.5;color:#123a30}
+.p-acc .pk-ul{list-style:none;margin:0;padding:0}
+.p-acc .pk-ul li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;
+  font-size:clamp(12.5px,.9vw,14.5px);border-bottom:1px dashed rgba(168,112,63,.24)}
+.p-acc .pk-ul li:last-child{border-bottom:0}
+.p-acc .pk-ul b{font-weight:600}
+.p-acc .pk-ul span{color:var(--mute);white-space:nowrap}
+.p-acc .pk-note{margin:8px 0 0;font-size:.86em;line-height:1.65;color:var(--mute)}
 .p-actions{display:flex;gap:10px;flex-wrap:wrap}
 .btn{height:44px;padding:0 20px;border-radius:999px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;
   gap:8px;transition:transform .3s var(--spring),background .3s var(--out),color .3s var(--out),border-color .3s var(--out)}
@@ -907,6 +916,7 @@ html.tallstack body.focus.stackview #panel{position:absolute;left:clamp(12px,3vw
 html.tallstack body.focus.stackview #panel .p-actions{margin-top:auto;padding-top:14px}
 html.tallstack body.focus.stackview .fnav{position:absolute}
 </style>
+<link rel="stylesheet" href="./overnight-fixes.css?v=20261231x">
 </head>
 <body>
 <script>if(location.search.indexOf("embed=1")>-1)document.documentElement.classList.add("embed");</script>
@@ -917,9 +927,9 @@ html.tallstack body.focus.stackview .fnav{position:absolute}
       <div class="clock" role="button" tabindex="0" aria-label="الساعة"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="kiosk-clock" id="kioskClock"><span class="kiosk-clock-time"></span><span class="kiosk-clock-date"></span></span></div>
     </div>
     <nav class="sh-nav" id="siteNav" aria-label="التنقل الرئيسي">
-      <a href="./?v=20261214f" data-v="home">الرئيسية</a><a href="./?v=20261214f#branches" data-v="branches">الفروع</a><a href="./occasions-orbit.html?v=20261214f" data-v="catering" class="on">المناسبات</a><a href="./?v=20261214f#social" data-v="social">تابعنا</a>
+      <a href="./?v=20261231x" data-v="home">الرئيسية</a><a href="./?v=20261231x#branches" data-v="branches">الفروع</a><a href="./occasions-orbit.html?v=20261231x" data-v="catering" class="on">المناسبات</a><a href="./?v=20261231x#social" data-v="social">تابعنا</a>
     </nav>
-    <a class="brand kt-logo-link" id="logoTapTarget" href="./?v=20261214f" aria-label="الصفحة الرئيسية — أنوار لبنان">
+    <a class="brand kt-logo-link" id="logoTapTarget" href="./?v=20261231x" aria-label="الصفحة الرئيسية — أنوار لبنان">
       <span class="bt"><b class="bt-name"><i class="bn bn-ar">أنوار لبنان</i><i class="bn bn-en">Anwar Lebanon</i></b><span>BAKERY &amp; SWEETS</span></span>
       <span class="kt-logo"><img class="logo" src="img/logo-256.webp" alt="Anwar Lebanon"></span>
     </a>
@@ -979,8 +989,9 @@ html.tallstack body.focus.stackview .fnav{position:absolute}
   <div class="p-shots" id="pShots"></div>
   <p class="p-desc" id="pDesc" hidden></p>
   <ul class="p-rows" id="pRows"></ul>
+  <ul class="p-acc" id="pAcc" hidden></ul>
   <div class="p-actions">
-    <a class="btn btn-dark" id="pMenu" href="./?v=20261214f" data-en="See the full menu">اعرض المنيو كامل</a>
+    <a class="btn btn-dark" id="pMenu" href="./?v=20261231x" data-en="See the full menu">اعرض المنيو كامل</a>
   </div>
 </aside>
 
@@ -2813,6 +2824,134 @@ function setCount(){
   el.textContent = (at + 1) + " / " + act.length;
   el.classList.add("on");
 }
+/* ── أكورديون الباقات: مصدر واحد للبيانات = صفحات كتاب الباقات نفسه ── */
+var accOpen = null, accLock = 0;
+function accBody(li){ return li.querySelector(".pk-b"); }
+function accReset(){ accOpen = null; }
+function accPanel(){ return document.getElementById("panel"); }
+function packPrice(l, r){
+  var p1 = (l && l.p) || "", p2 = (r && r.p) || "";
+  if (!p1) return p2;
+  if (!p2 || p2 === p1) return p1;
+  return p1 + " / " + p2;
+}
+function packName(l, r){
+  if (l && l.big && r && r.t) return r.t;
+  var t = (l && l.t) || (r && r.t) || "", k = (l && l.k) || "";
+  if (k && t && k !== t && t.indexOf(k) === -1 && !/^(عرض|تكملة العرض|وجبة|الوجبات|الولاء|Offer|Meal|Continued|Loyalty)$/i.test(k))
+    return k + ": " + t;
+  return t;
+}
+function packRowsHTML(pg){
+  if (!pg || !pg.rows || !pg.rows.length) return "";
+  return '<ul class="pk-ul">' + pg.rows.map(function(r){
+    return '<li><b>' + r[0] + '</b>' + (r[1] ? '<span>' + r[1] + '</span>' : '') + '</li>';
+  }).join("") + '</ul>';
+}
+function packBlkHTML(pg, name, price){
+  if (!pg) return "";
+  var out = "";
+  if (pg.big && pg.t) out += '<p class="pk-big">' + pg.t + '</p>';
+  var showT = pg.t && !pg.big && pg.t !== name;
+  var showP = pg.p && pg.p !== price;
+  if (showT || showP) out += '<div class="pk-bt">' + (showT ? pg.t : "") + (showP ? '<em>' + pg.p + '</em>' : "") + '</div>';
+  out += packRowsHTML(pg);
+  if (pg.n) out += '<p class="pk-note">' + pg.n + '</p>';
+  return out ? '<div class="pk-blk">' + out + '</div>' : "";
+}
+function renderPackAcc(d){
+  var el = document.getElementById("pAcc");
+  if (!el) return;
+  accReset();
+  el.innerHTML = (d.pages || []).map(function(sp, i){
+    var l = sp.l || {}, r = sp.r || {}, name = packName(l, r), price = packPrice(l, r);
+    var body = packBlkHTML(l, name, price) + packBlkHTML(r, name, price);
+    return '<li class="pk-i"><button class="pk-h" type="button" aria-expanded="false" aria-controls="pkp' + i + '">' +
+      '<span class="pk-n">' + name + '</span>' +
+      (price ? '<span class="pk-p">' + price + '</span>' : '') +
+      '<span class="pk-a" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>' +
+      '</button><div class="pk-b" id="pkp' + i + '" role="region"><div class="pk-in">' + body + '</div></div></li>';
+  }).join("");
+  el.hidden = false;
+}
+function accOpenItem(li){
+  var b = accBody(li), h = li.querySelector(".pk-h");
+  li.classList.add("open");
+  if (h) h.setAttribute("aria-expanded", "true");
+  b.style.overflow = "hidden";
+  b.style.maxHeight = b.scrollHeight + "px";
+  accOpen = li;
+  /* بعد ما يفتح خلاص: نشيل القص خالص عشان السكرول باللمس يعدّي للشيت مش يتحبس جوه التفاصيل */
+  setTimeout(function(){
+    if (accOpen !== li) return;
+    b.style.maxHeight = "none";
+    b.style.overflow = "visible";
+  }, 360);
+}
+function accCloseItem(li, instant){
+  var b = accBody(li), h = li.querySelector(".pk-h");
+  if (!b) return;
+  var cur = b.getBoundingClientRect().height;
+  b.style.overflow = "hidden";
+  li.classList.remove("open");
+  if (h) h.setAttribute("aria-expanded", "false");
+  if (instant){
+    var t = b.style.transition;
+    b.style.transition = "none";
+    b.style.maxHeight = "0px";
+    void b.offsetHeight;
+    b.style.transition = t || "";
+  } else {
+    b.style.maxHeight = cur + "px";
+    void b.offsetHeight;
+    b.style.maxHeight = "0px";
+  }
+  if (accOpen === li) accOpen = null;
+}
+/* القفل بيتعمل مع تعويض السكرول: الصفحة ما تقفزش تحت صباع اللي بيسكرول */
+function accCompensate(anchor, fn){
+  var p = accPanel();
+  var before = anchor ? anchor.getBoundingClientRect().top : 0;
+  fn();
+  if (!anchor || !p || !p.contains(anchor)) return;
+  var delta = before - anchor.getBoundingClientRect().top;
+  if (Math.abs(delta) > 1) p.scrollTop = Math.max(0, p.scrollTop - delta);
+}
+function accTap(li){
+  if (accOpen === li){ accCloseItem(li, false); return; }
+  if (accOpen){
+    var prev = accOpen;
+    accCompensate(li, function(){ accCloseItem(prev, true); });
+  }
+  accOpenItem(li);
+}
+function accOnScroll(){
+  if (!accOpen) return;
+  var now = Date.now();
+  if (now < accLock) return;
+  var li = accOpen, nx = li.nextElementSibling;
+  if (!nx) return;
+  var r = nx.querySelector(".pk-h").getBoundingClientRect();
+  var atEnd = (window.scrollY + window.innerHeight) >= (document.documentElement.scrollHeight - 8);
+  /* العرض اللي بعده وصل للنص العلوي من الشاشة، أو الصفحة وصلت لآخرها والعرض اللي بعده باين
+     => العرض المفتوح يتقفل لوحده (واحد مفتوح بس) */
+  if (r.bottom > 0 && (r.top < window.innerHeight * .45 || atEnd)){
+    accLock = now + 320;
+    accCompensate(nx, function(){ accCloseItem(li, true); });
+  }
+}
+document.addEventListener("click", function(e){
+  var h = e.target && e.target.closest ? e.target.closest("#pAcc .pk-h") : null;
+  if (!h) return;
+  e.preventDefault();
+  accTap(h.parentNode);
+});
+(function(){
+  var p = accPanel();
+  if (p) p.addEventListener("scroll", accOnScroll, {passive:true});
+  window.addEventListener("scroll", accOnScroll, {passive:true});
+})();
+
 function fillPanel(d){
   setCount();
   document.getElementById("pKicker").textContent = d.kicker;
@@ -2832,6 +2971,13 @@ function fillPanel(d){
     return;
   }
   descEl.hidden = true;
+  var accEl = document.getElementById("pAcc");
+  if (d.pages && d.pages.length){
+    rowsEl.hidden = true; rowsEl.innerHTML = "";
+    renderPackAcc(d);
+    return;
+  }
+  if (accEl){ accEl.hidden = true; accEl.innerHTML = ""; accReset(); }
   rowsEl.hidden = false;
   if (d.steps && d.steps.length){
     var nums = ["1","2","3","4","5","6","7","8"];
@@ -3313,11 +3459,6 @@ html[lang="en"] .psheet{text-align:left;direction:ltr;font-family:"Cairo",system
   font-family:"El Messiri",serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji"}
 html[lang="en"] .page1 .psteps,html[lang="en"] .inside .psteps,html[lang="en"] .page1 .pst,html[lang="en"] .inside .pst{text-align:left}
 
-/* 31 Dec: على صفحة المناسبات الاسم ثابت عربي، مش بيقلب مع الإنجليزي */
-.site-header .bt-name .bn{animation:none!important;transform:none!important;opacity:0!important}
-.site-header .bt-name .bn-ar{opacity:1!important;font-family:"El Messiri","Cairo",serif!important;font-weight:700!important}
-html[lang="en"] .site-header .bt-name .bn-ar{opacity:0!important}
-html[lang="en"] .site-header .bt-name .bn-en{opacity:1!important;font-family:"Playfair Display",serif!important}
 /* هيرو المناسبات على التابلت الطولي: الصورة تملأ الشريط بالكامل من غير شريط لون */
 @media (min-width:700px) and (max-width:1200px) and (orientation:portrait){
   .pg-hero{background:#17484c!important;border:0!important}
@@ -3327,7 +3468,8 @@ html[lang="en"] .site-header .bt-name .bn-en{opacity:1!important;font-family:"Pl
     object-fit:cover!important;object-position:center!important;
     mask-image:none!important;-webkit-mask-image:none!important}
 }
-.fcount{font-size:11.5px!important;white-space:nowrap}
+.fcount{font-size:11.5px!important;white-space:nowrap;direction:rtl;unicode-bidi:isolate;padding:0 12px;flex:0 0 auto}
+html[lang="en"] .fcount{direction:ltr}
 #occDrawer{position:fixed;inset:0;z-index:300;display:none}
 #occDrawer.on{display:block}
 #occDrawer .od-back{position:absolute;inset:0;background:rgba(13,18,16,.45)}
@@ -3356,7 +3498,7 @@ html.embed #occDrawer{display:none!important}
     <nav class="od-list" aria-label="التنقل">
       <a href="./?v=20261231b">الرئيسية</a>
       <a href="./?v=20261231b#branches">الفروع</a>
-      <a class="on" href="./occasions-orbit.html?v=20261231w">المناسبات</a>
+      <a class="on" href="./occasions-orbit.html?v=20261231x">المناسبات</a>
       <a href="./?v=20261231b#social">تابعنا</a>
       <button class="od-fs" id="odFs" type="button"><span id="odFsLbl">ملء الشاشة</span></button>
     </nav>
