@@ -187,11 +187,13 @@
     } catch (e) {}
     return 'home';
   }
+  /* المشاهدة بتتحسب لما الشاشة تتغيّر بس — عشان replaceState اللي بيحصل
+     كذا مرة في التحميل الواحد ميحسبش ٦ مشاهدات لزيارة واحدة. */
   function countView(label) {
-    bump('pv');
     var s = label || currentScreen();
     if (s && s !== lastScreen) {
       lastScreen = s;
+      bump('pv');
       bump('view.' + clean(s, 30));
     }
   }
