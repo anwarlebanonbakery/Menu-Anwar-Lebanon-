@@ -415,7 +415,7 @@ a{color:inherit}
     -webkit-mask-image:none;mask-image:none}
 }
 .pg-hero img{position:absolute;inset:0;margin:auto;width:auto;height:100%;max-width:100%;object-fit:contain;object-position:center;display:block;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.pg-hero::before{content:"";position:absolute;inset:0;background:url("img/pages/anwar-hero-occasions-v3-2a36dda0.webp") center 60%/cover;filter:blur(36px);opacity:.56;transform:scale(1.07)}
+.pg-hero::before{content:"";position:absolute;inset:0;background:url("img/pages/anwar-hero-occasions-v4-0c7a3301.webp") center 60%/cover;filter:blur(36px);opacity:.56;transform:scale(1.07)}
 .pg-hero.has-img::after{content:"";position:absolute;inset:0;background:none}
 .pg-hero .hero-media{position:absolute;inset:0;margin:auto;height:100%;aspect-ratio:1600/680;max-width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .pg-hero .hero-media img{mask-image:none;-webkit-mask-image:none}
@@ -916,7 +916,7 @@ html.tallstack body.focus.stackview #panel{position:absolute;left:clamp(12px,3vw
 html.tallstack body.focus.stackview #panel .p-actions{margin-top:auto;padding-top:14px}
 html.tallstack body.focus.stackview .fnav{position:absolute}
 </style>
-<link rel="stylesheet" href="./overnight-fixes.css?v=20261232h">
+<link rel="stylesheet" href="./overnight-fixes.css?v=20261232i">
 <!-- 31 Dec (Moo): overnight-fixes.css rule 21 locks html,body to 100dvh with overflow:hidden for the
      menu page at >=700px, and because that file loads after this page's own styles it also froze the
      occasions page: no touch scrolling on iPad portrait (820) or landscape (1024). This keeps the
@@ -1034,8 +1034,8 @@ body.focus.sideview .p-shots.posters .p-shot img{bottom:26px;height:calc(100% - 
   <div class="inner-back-btn" data-act="goHome" role="button" tabindex="0" aria-label="رجوع">→</div>
   <div class="hero-media"><picture>
     <source id="occStrip" media="(min-width:700px) and (max-width:1200px) and (orientation:portrait)" srcset="img/pages/hero-occ-strip-20261231-ar.webp">
-    <source media="(min-width:761px) and (orientation:landscape)" srcset="img/pages/anwar-hero-occasions-wide-2400-8ebc4cca.webp">
-    <img src="img/pages/anwar-hero-occasions-v3-2a36dda0.webp" alt="المناسبات" decoding="async">
+    <source media="(min-width:761px) and (orientation:landscape)" srcset="img/pages/anwar-hero-occasions-wide-2400-v4-c79a1e81.webp">
+    <img src="img/pages/anwar-hero-occasions-v4-0c7a3301.webp" alt="المناسبات" decoding="async">
   </picture></div>
 </section>
 
@@ -1278,11 +1278,11 @@ function applyLang(){
   var pic = document.querySelector("#pgHero picture");
   if (pic){
     var so = pic.querySelector("source:not(#occStrip)"), im = pic.querySelector("img");
-    if (so) so.srcset = en ? "hero-en-wide.webp" : "img/pages/anwar-hero-occasions-wide-2400-8ebc4cca.webp";
+    if (so) so.srcset = en ? "hero-en-wide.webp" : "img/pages/anwar-hero-occasions-wide-2400-v4-c79a1e81.webp";
     var strip = document.getElementById("occStrip");
     if (strip) strip.srcset = en ? "img/pages/hero-occ-strip-20261231-en.webp" : "img/pages/hero-occ-strip-20261231-ar.webp";
     if (im){
-      im.src = en ? "hero-en-mobile.webp" : "img/pages/anwar-hero-occasions-v3-2a36dda0.webp";
+      im.src = en ? "hero-en-mobile.webp" : "img/pages/anwar-hero-occasions-v4-0c7a3301.webp";
       im.alt = en ? "Occasions" : "المناسبات";
     }
   }
