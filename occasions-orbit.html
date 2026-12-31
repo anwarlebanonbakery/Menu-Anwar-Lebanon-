@@ -1139,9 +1139,9 @@ function applyLang(){
   var pic = document.querySelector("#pgHero picture");
   if (pic){
     var so = pic.querySelector("source"), im = pic.querySelector("img");
+    if (so) so.srcset = en ? "hero-en-wide.webp" : "img/pages/anwar-hero-occasions-wide-2400-8ebc4cca.webp";
     var strip = document.getElementById("occStrip");
     if (strip) strip.srcset = en ? "img/pages/hero-occ-strip-20261231-en.webp" : "img/pages/hero-occ-strip-20261231-ar.webp";
-    if (so) so.srcset = en ? "hero-en-wide.webp" : "img/pages/anwar-hero-occasions-wide-2400-8ebc4cca.webp";
     if (im){
       im.src = en ? "hero-en-mobile.webp" : "img/pages/anwar-hero-occasions-v3-2a36dda0.webp";
       im.alt = en ? "Occasions" : "المناسبات";
@@ -2796,7 +2796,7 @@ html.embed #occDrawer{display:none!important}
     <nav class="od-list" aria-label="التنقل">
       <a href="./?v=20261231b">الرئيسية</a>
       <a href="./?v=20261231b#branches">الفروع</a>
-      <a class="on" href="./occasions-orbit.html?v=20261231g">المناسبات</a>
+      <a class="on" href="./occasions-orbit.html?v=20261231h">المناسبات</a>
       <a href="./?v=20261231b#social">تابعنا</a>
       <button class="od-fs" id="odFs" type="button"><span id="odFsLbl">ملء الشاشة</span></button>
     </nav>
