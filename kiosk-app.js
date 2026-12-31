@@ -1232,7 +1232,26 @@ function kioskSoftReset() {
       try { anims[j].currentTime = 0; } catch (err) {}
     }
   }
+  syncBrandAnim();
 }
+/* اسم البراند على نفس ساعة الهيرو بالظبط: بعد ما الصفحة تجهز بنسحب الـcurrentTime
+   بتاع أنيميشن الهيرو على أنيميشن الاسم، فأي فرق بسيط في وقت البدء يتلغي (٣١ ديسمبر). */
+function syncBrandAnim() {
+  try {
+    const hero = document.querySelector('#menuHero .hero-state');
+    const bn = document.querySelector('.site-header .brand .bt-name > .bn');
+    if (!hero || !bn || !hero.getAnimations || !bn.getAnimations) return;
+    const ha = hero.getAnimations()[0];
+    if (!ha) return;
+    const t = ha.currentTime || 0;
+    const anims = bn.getAnimations();
+    for (let i = 0; i < anims.length; i++) { try { anims[i].currentTime = t; } catch (err) {} }
+  } catch (err) {}
+}
+window.syncBrandAnim = syncBrandAnim;
+setTimeout(syncBrandAnim, 600);
+setTimeout(syncBrandAnim, 2500);
+document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(syncBrandAnim, 300); });
 window.kioskSoftReset = kioskSoftReset;
 
 /* ── قفل لمس الكشك (١٠ ديسمبر، Moo) ──────────────────────────────────────
@@ -1598,20 +1617,14 @@ function hsStart() {
   hsState.timer = setInterval(() => {
     if (hsState.paused || document.hidden) return;
     const v = document.getElementById('view-home');
-    if (!v || !v.classList.contains('active')) { brandTick(); return; }  // مش في الرئيسية: الاسم بس يكمل بنفس الإيقاع
+    if (!v || !v.classList.contains('active')) return;             // don't rotate while another view is open
     hsGo(hsState.idx + 1, false);
   }, ms);
-}
-/* اسم البراند بيتبدّل مع كل تغيير في الهيرو — نفس اللحظة، من غير مؤقّت تاني */
-function brandTick() {
-  const h = document.documentElement;
-  h.classList.toggle('brand-en-on');
 }
 function hsGo(i, user) {
   const r = hsState.root;
   if (!r || !hsState.n) return;
   hsState.idx = (i + hsState.n) % hsState.n;
-  brandTick();
   r.querySelectorAll('.hs-slide').forEach((el, k) => {
     const on = k === hsState.idx;
     el.classList.toggle('is-active', on);
