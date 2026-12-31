@@ -1232,7 +1232,26 @@ function kioskSoftReset() {
       try { anims[j].currentTime = 0; } catch (err) {}
     }
   }
+  syncBrandAnim();
 }
+/* اسم البراند على نفس ساعة الهيرو بالظبط: بعد ما الصفحة تجهز بنسحب الـcurrentTime
+   بتاع أنيميشن الهيرو على أنيميشن الاسم، فأي فرق بسيط في وقت البدء يتلغي (٣١ ديسمبر). */
+function syncBrandAnim() {
+  try {
+    const hero = document.querySelector('#menuHero .hero-state');
+    const bn = document.querySelector('.site-header .brand .bt-name > .bn');
+    if (!hero || !bn || !hero.getAnimations || !bn.getAnimations) return;
+    const ha = hero.getAnimations()[0];
+    if (!ha) return;
+    const t = ha.currentTime || 0;
+    const anims = bn.getAnimations();
+    for (let i = 0; i < anims.length; i++) { try { anims[i].currentTime = t; } catch (err) {} }
+  } catch (err) {}
+}
+window.syncBrandAnim = syncBrandAnim;
+setTimeout(syncBrandAnim, 600);
+setTimeout(syncBrandAnim, 2500);
+document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(syncBrandAnim, 300); });
 window.kioskSoftReset = kioskSoftReset;
 
 /* ── قفل لمس الكشك (١٠ ديسمبر، Moo) ──────────────────────────────────────
