@@ -242,7 +242,9 @@ html, body{height: auto !important;}
 @media (min-width: 900px){.site-header .kt-logo, .site-header .kt-logo img{height: 34px !important; min-width: 34px !important;}}
 @media (min-width: 900px){.site-header .sh-nav{gap: 11px !important; font-size: 13px !important;}}
 @media (min-width: 900px){.site-header .clock{font-size: 13px !important; height: 32px !important; padding: 0px 10px !important; gap: 6px !important;}}
-@media (min-width: 700px){html, body{height: 100dvh !important; max-height: 100dvh !important; overflow: hidden !important;}}
+/* 31 Dec (Moo): this lock is exactly what killed touch scrolling on every iPad (>=700px).
+   The document scrolls normally now; the only thing that still locks is an open book (body.focus below). */
+@media (min-width: 700px){html, body{height: auto !important; max-height: none !important; overflow-y: auto !important; overflow-x: hidden !important}}
 html:has(#view-catering:not([hidden])){scroll-padding-top: 88px;}
 html, body{width: 100% !important; max-width: 100% !important; overflow-x: clip !important;}
 @supports not (overflow:clip){html, body{overflow-x: hidden !important;}}
@@ -2796,7 +2798,7 @@ html.embed #occDrawer{display:none!important}
     <nav class="od-list" aria-label="التنقل">
       <a href="./?v=20261231b">الرئيسية</a>
       <a href="./?v=20261231b#branches">الفروع</a>
-      <a class="on" href="./occasions-orbit.html?v=20261231j">المناسبات</a>
+      <a class="on" href="./occasions-orbit.html?v=20261231k">المناسبات</a>
       <a href="./?v=20261231b#social">تابعنا</a>
       <button class="od-fs" id="odFs" type="button"><span id="odFsLbl">ملء الشاشة</span></button>
     </nav>
