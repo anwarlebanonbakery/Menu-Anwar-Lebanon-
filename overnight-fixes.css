@@ -1114,3 +1114,18 @@ picture.pic-avif{display:contents}
   #pgSocial .pgsf-slot{container-type:size;min-height:0;display:flex;align-items:center;justify-content:center}
   #pgSocial .pgsf{--cw:min(calc(100cqw * .78),calc(100cqh * .79),620px);--sx:calc(var(--cw) * .085);margin:0 auto}
 }
+
+/* ── صفحات الأقسام: الفراغ الجانبي يتحوّل مسافة بين الكروت (٣١ ديسمبر) ──
+   مومو: «الأصناف في الأقسام في مساحة يمين وشمال، وزّعها على المسافة بين الكروت».
+   الجريد كان بيقعد جوه padding ٣٨px على كل ناحية وcolumn-gap ١٨px بس، فالكروت
+   كانت متكدّسة في النص وسايبة فراغ على الحيطة. بنقلّل الهامش الجانبي لـ١٠px
+   وبنكبّر الفراغ بين الكروت بنسبة من عرض الشاشة، فالكارت يفضل بنفس مقاسه
+   (أو أكبر شوية) والفراغ كله يروح بين الكروت. الموبايل والديسكتوب الكبير مالهمش دعوة. */
+@media (min-width:601px) and (max-width:1499px){
+  #view-inner .products-grid.products-grid{
+    max-width:none!important;
+    padding-left:10px!important;
+    padding-right:10px!important;
+    column-gap:clamp(20px,3.6vw,40px)!important;
+  }
+}
