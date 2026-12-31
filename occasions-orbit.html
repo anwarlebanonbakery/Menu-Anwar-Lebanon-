@@ -1176,6 +1176,12 @@ function applyLang(){
     set(".inside .iname", b.title);
     set(".gcap .gt", b.title);
     set(".gcap .gd", b.note);
+    /* الخطوات المطبوعة جوه الكتاب لازم تتبدّل مع اللغة كمان (Moo) */
+    if (b.steps && b.steps.length){
+      var p1e = node.querySelector(".page1"), inse = node.querySelector(".inside");
+      if (p1e) p1e.innerHTML = stepsHTML(b, 0, 3, false);
+      if (inse) inse.innerHTML = stepsHTML(b, 3, 6, true);
+    }
   }
   if (S.focus >= 0 && panel && panel.classList.contains("on")) fillPanel(BD(S.focus));
 }
@@ -1234,6 +1240,17 @@ function el(tag, cls, html){
 }
 
 /* ------------------------------------------------------------ book build */
+function stepsHTML(b, from, to, withClosing){
+  var en = LANG() === "en";
+  var NUMS = en ? ["1","2","3","4","5","6"] : ["\u0661","\u0662","\u0663","\u0664","\u0665","\u0666"];
+  var out = '<div class="psteps">';
+  for (var si = from; si < to && si < b.steps.length; si++){
+    out += '<div class="pst"><b>' + (NUMS[si] || (si + 1)) + '</b><span>' + b.steps[si] + '</span></div>';
+  }
+  if (withClosing && b.closing) out += '<div class="pclose">' + b.closing + '</div>';
+  return out + '</div>';
+}
+
 function buildBooks(){
   for (var i = 0; i < BOOKS.length; i++){
     var b = BD(i);
@@ -1255,20 +1272,7 @@ function buildBooks(){
       '<div class="pa">أنوار لبنان · المناسبات</div>');
     var front = el("div","face front");
     /* 31 Dec (Moo): the steps belong inside the book itself, not only under it. */
-    if (b.steps && b.steps.length){
-      var NUMS = ["١","٢","٣","٤","٥","٦"];
-      function stepRows(from, to, withClosing){
-        var out = '<div class="psteps">';
-        for (var si = from; si < to && si < b.steps.length; si++){
-          out += '<div class="pst"><b>' + (NUMS[si] || (si + 1)) + '</b><span>' + b.steps[si] + '</span></div>';
-        }
-        if (withClosing && b.closing) out += '<div class="pclose">' + b.closing + '</div>';
-        out += '</div>';
-        return out;
-      }
-      p1.innerHTML = stepRows(0, 3, false);
-      b.__stepRows = stepRows;
-    }
+    if (b.steps && b.steps.length) p1.innerHTML = stepsHTML(b, 0, 3, false);
     var cv = el("div","cv");
     cv.style.backgroundImage = "url(" + img(document.documentElement.lang === "en" ? (b.coverEn || b.cover) : b.cover, 900) + ")"; /* PREVIEW: غلاف اللغة الحالية من أول رسم */
     cv.style.backgroundSize = "cover";
@@ -1276,7 +1280,7 @@ function buildBooks(){
     cv.appendChild(el("div","cov",'<span class="ck">' + b.kicker + '</span><span class="ct">' + b.title + '</span>'));
     front.appendChild(cv);
     var insideEl = el("div","inside",'<div class="imk"><span class="ibrand">أنوار لبنان</span><span class="isub">المناسبات</span><span class="iname">' + b.title + '</span></div>');
-    if (b.steps && b.steps.length) insideEl.innerHTML = b.__stepRows(3, 6, true);
+    if (b.steps && b.steps.length) insideEl.innerHTML = stepsHTML(b, 3, 6, true);
     front.appendChild(insideEl);
     b3d.appendChild(p1);
     b3d.appendChild(front);
@@ -2848,7 +2852,7 @@ html.embed #occDrawer{display:none!important}
     <nav class="od-list" aria-label="التنقل">
       <a href="./?v=20261231b">الرئيسية</a>
       <a href="./?v=20261231b#branches">الفروع</a>
-      <a class="on" href="./occasions-orbit.html?v=20261231q">المناسبات</a>
+      <a class="on" href="./occasions-orbit.html?v=20261231r">المناسبات</a>
       <a href="./?v=20261231b#social">تابعنا</a>
       <button class="od-fs" id="odFs" type="button"><span id="odFsLbl">ملء الشاشة</span></button>
     </nav>
