@@ -917,6 +917,16 @@ html.tallstack body.focus.stackview #panel .p-actions{margin-top:auto;padding-to
 html.tallstack body.focus.stackview .fnav{position:absolute}
 </style>
 <link rel="stylesheet" href="./overnight-fixes.css?v=20261231y">
+<!-- 31 Dec (Moo): overnight-fixes.css rule 21 locks html,body to 100dvh with overflow:hidden for the
+     menu page at >=700px, and because that file loads after this page's own styles it also froze the
+     occasions page: no touch scrolling on iPad portrait (820) or landscape (1024). This keeps the
+     document scrollable here and leaves the lock to an open book only (body.focus). -->
+<style id="occScrollUnlock20261231">
+@media (min-width:700px){
+  html, body{height:auto!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important}
+}
+body.focus{overflow:hidden!important}
+</style>
 </head>
 <body>
 <script>if(location.search.indexOf("embed=1")>-1)document.documentElement.classList.add("embed");</script>
