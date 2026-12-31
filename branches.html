@@ -145,7 +145,7 @@ html[lang="en"] .sbtn a{font-family:var(--fe);letter-spacing:.2px}
 .skel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9fc3b8;font:500 12px/1 var(--fa);letter-spacing:1px}
 
 @media (max-width:900px){
-  .wrap{flex-direction:column;gap:10px;padding:16px 16px 18px}
+  .wrap{flex-direction:column;gap:10px;padding:16px 16px 30px}
   .copy{width:100%;order:1;text-align:center}
   h2{font-size:32px}
   h2:after{margin:10px auto 0}
@@ -155,6 +155,17 @@ html[lang="en"] .sbtn a{font-family:var(--fe);letter-spacing:.2px}
   .stage{order:2;width:100%;padding:22px 0 4px}
   .phone{width:352px;transform:rotateX(6deg) rotateY(-9deg) rotateZ(-3deg)}
   html[lang="en"] .phone{transform:rotateX(6deg) rotateY(9deg) rotateZ(3deg)}
+}
+/* موبايل صغير: صور الفروع بقت شريط بيتسحب، كل صورة ~75% من العرض، ونقط تحته */
+.dots{display:none}
+@media (max-width:560px){
+  .thumbs{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .thumbs::-webkit-scrollbar{display:none}
+  .th{flex:0 0 75%;scroll-snap-align:center}
+  .dots{display:flex;justify-content:center;gap:6px;margin-top:9px}
+  .dots i{width:6px;height:6px;border-radius:50%;background:#d9d4c6;transition:background .2s,transform .2s}
+  .dots i.on{background:var(--gold);transform:scale(1.3)}
 }
 </style>
 </head>
@@ -179,6 +190,7 @@ html[lang="en"] .sbtn a{font-family:var(--fe);letter-spacing:.2px}
       <span class="en">Three branches along the Fujairah coast, from Dibba to Marbeh. Tap any branch to see its photo, address, opening hours and WhatsApp.</span>
     </p>
     <div class="thumbs" id="thumbs"></div>
+    <div class="dots" id="dots"></div>
   </div>
 
   <div class="stage">
@@ -370,6 +382,8 @@ function layout() {
 
 function buildThumbs() {
   thumbs.innerHTML = '';
+  var dotsEl = document.getElementById('dots');
+  if (dotsEl) dotsEl.innerHTML = BR.map((b, i) => '<i' + (i === 0 ? ' class="on"' : '') + '></i>').join('');
   BR.forEach(b => {
     const el = document.createElement('button'); el.type = 'button'; el.className = 'th';
     const ph = photoOf(b);
@@ -379,6 +393,15 @@ function buildThumbs() {
     thumbs.appendChild(el);
   });
 }
+
+/* النقط بتتبع الصورة الظاهرة في شريط الموبايل */
+if (thumbs) thumbs.addEventListener('scroll', function () {
+  var dotsEl = document.getElementById('dots');
+  if (!dotsEl || !thumbs.children.length) return;
+  var w = thumbs.children[0].getBoundingClientRect().width + 9;
+  var i = Math.max(0, Math.min(thumbs.children.length - 1, Math.round(thumbs.scrollLeft / w)));
+  Array.prototype.forEach.call(dotsEl.children, (d, k) => d.classList.toggle('on', k === i));
+}, { passive: true });
 
 function open(id) {
   const b = BR.filter(x => x.id === id)[0]; if (!b) return;
