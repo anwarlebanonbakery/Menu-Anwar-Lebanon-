@@ -78,9 +78,14 @@
     list.forEach(function (it) {
       var nn = norm(nameOf(it));
       if (!nn) return;
+      /* شيل «ال» من أول الكلمات في الطرفين: «الكنافة» لازم تلاقي «كنافة». */
+      var bare = function (x) {
+        return String(x).split(' ').map(function (w) { return w.replace(/^ال/, ''); }).join(' ');
+      };
+      var nnB = bare(nn), nqB = bare(nq);
       var s = 0;
-      if (nn === nq) s = 100;
-      else if (nq.length >= 3 && nn.indexOf(nq) !== -1) s = 70 + Math.min(20, nq.length);
+      if (nn === nq || nnB === nqB) s = 100;
+      else if (nq.length >= 3 && (nn.indexOf(nq) !== -1 || nnB.indexOf(nqB) !== -1)) s = 70 + Math.min(20, nq.length);
       else {
         var nw = nn.split(' ');
         var hit = 0;
@@ -144,7 +149,7 @@
   function catChip(c) { return { label: c.name || 'قسم', act: { type: 'category', id: c.id } }; }
 
   /* ── 4. الردود ─────────────────────────────────────────────── */
-  var ORDER_WORDS = /(اطلب|اوردر|أوردر|طلب|توصيل|دليفري|ديليفري|عايز اشتري|اشتري)/;
+  var ORDER_WORDS = /(اطلب|اوردر|أوردر|طلب|توصيل|دليفري|ديليفري|بتوصلوا|بتوصلون|توصلون|عايز اشتري|اشتري)/;
   var GREET = /^(اهلا|هلا|هاي|هالو|سلام|السلام عليكم|صباح|مساء|ازيك|ازاي حالك|كيفك|كيف حالك|كيف الحال|شلونك|شخبارك|اخبارك|أخبارك|عامل ايه|عامل إيه|ايه الاخبار|إيه الأخبار|how are you|how r u|hello|hi|hey)/;
   var SMALLTALK = /(كيفك|كيف حالك|كيف الحال|شلونك|شخبارك|اخبارك|أخبارك|عامل ايه|عامل إيه|ايه الاخبار|إيه الأخبار|ازيك|إزيك|ازاي حالك|how are you|whats up|what's up|sup|كيفكم|شلونكم)/;
   var THANKS = /(شكرا|تسلم|ميرسي|thanks)/;
@@ -170,7 +175,7 @@
      مش سؤال عن مكوناته. لازم كلمة سؤال معاها. */
   var ALLERGY_INTENT = /(حساسي|مسبب|مكونات|خالي من|ينفع|ممنوع|بتاع ايه|فيه|هل|بيحتوي|يحتوي)/;
   var CONFUSED = /(مش فاهم|مش فاهمه|مش واضح|مش مفهوم|وضحلي|وضح لي|ايه ده|ايه دا|ازاي يعني)/;
-  var UNDECIDED = /(مش عارف|مش عارفه|مش متاكد|محتار|محتاره|اقترح|ترشح|رشح لي|رشحلي|ايه رايك|شو رايك|شنو رايك|ايش رايك|رايك|تنصحني|تنصحوني|انصحني|نصيحة|نصيحه|ابا شي|ابغي شي|ابغي شي|ابا حلو|شي حلو|شي غاوي|زين شي|اغوي|اغوى|غاوي|احلي شي|احلى شي|الاحلي|الاحلى|شنو اخذ|ايه اخذ|ايش اخذ|recommend|suggest|ايه الاحسن|ايه احسن|ساعدني اختار|اختار ايه|للضيوف|للضيافه|هديه|حاجه خفيفه|حاجه جديده|حاجه مميزه|اي حاجه|اي حاجة|حاجه حلوه|مش لاقي حاجه)/;
+  var UNDECIDED = /(مش عارف|مش عارفه|مش متاكد|محتار|محتاره|اقترح|ترشح|رشح لي|رشحلي|ايه رايك|شو رايك|شنو رايك|ايش رايك|رايك|تنصحني|تنصحوني|انصحني|نصيحة|نصيحه|احلي حاجه|أحلى حاجة|احسن حاجه|أحسن حاجة|افضل ما لدينا|أفضل ما لدينا|افضل شي|حاجه ساقعه|حاجة ساقعة|ساقع|ساقعة|مشروب بارد|مشروبات بارده|حاجه بارده|ابا شي|ابغي شي|ابغي شي|ابا حلو|شي حلو|شي غاوي|زين شي|اغوي|اغوى|غاوي|احلي شي|احلى شي|الاحلي|الاحلى|شنو اخذ|ايه اخذ|ايش اخذ|recommend|suggest|ايه الاحسن|ايه احسن|ساعدني اختار|اختار ايه|للضيوف|للضيافه|هديه|حاجه خفيفه|حاجه جديده|حاجه مميزه|اي حاجه|اي حاجة|حاجه حلوه|مش لاقي حاجه)/;
 
   /* جلسة المحادثة: بتخلي البوت يفتكر آخر صنف/قسم اتكلمنا عنه،
      عشان «وبكام؟» بعد «البقلاوة» تعرف هي بتتكلم عن إيه. */
@@ -302,8 +307,8 @@
           var nearE = nearestItems(st, exWords.join(' '), 3);
           var askedE = String(t || '').replace(/[؟?]/g, '').replace(ASK_EXISTS, '').replace(/^\s+/, '').trim();
           return {
-            text: 'مفيش عندنا «' + askedE + '» في المنيو 🙈' +
-              (nearE.length ? '\nأقرب حاجة عندنا:\n' + nearE.map(function (x) { return productLine(x.p) + ' (' + x.cat.name + ')'; }).join('\n') + '\nتحب أقولك تفاصيل واحدة منهم؟' : '\nتحب أشوفلك حاجة تانية؟'),
+            text: 'لا يوجد عندنا «' + askedE + '» في قائمة المنيو 🙈' +
+              (nearE.length ? '\nأقرب ما لدينا:\n' + nearE.map(function (x) { return productLine(x.p) + ' (' + x.cat.name + ')'; }).join('\n') + '\nتحب أقولك تفاصيل واحدة منهم؟' : '\nهل تحب أن أعرض لك شيئًا آخر؟'),
             chips: catChips(st, 4)
           };
         }
@@ -311,10 +316,10 @@
     }
 
     /* إيه اللي بتعمله؟ */
-    if (CAPS.test(nq)) {
+    if (CAPS.test(nq) && !UNDECIDED.test(nq)) {
       return {
         text: 'أنا مساعد ' + SITE_NAME + ' 😊 شغلتي المنيو: أسعار الأصناف، والأقسام، والعروض، والفروع.\n' +
-              'الموقع مش بيستقبل طلبات، بس أقدر أديك رقم الفرع على طول. تحب نبدأ بإيه — أشهر حاجة عندنا، ولا الأقسام؟',
+              'الموقع لا يستقبل طلبات، لكن يمكنني أن أعطيك رقم الفرع مباشرة. هل نبدأ بأشهر ما لدينا، أم بالأقسام؟',
         chips: [{ label: 'الأقسام', act: { type: 'ask', text: 'الأقسام' } },
                 { label: 'اقترح لي', act: { type: 'ask', text: 'اقترح لي شيئًا' } },
                 { label: 'العروض', act: { type: 'ask', text: 'العروض' } },
@@ -324,9 +329,9 @@
 
     if (GREET.test(nq) && nq.length < 40 && !ASK_PRICE.test(nq) && !ASK_EXISTS.test(nq)) {
       var hiw = [
-        'أهلًا بيك في ' + SITE_NAME + ' 😊 نورت. تحب أبدألك بحاجة حلوة ولا مالح؟',
-        'أهلًا وسهلًا 😄 أنا مساعد ' + SITE_NAME + '. تحب أشوفلك أحلى حاجة عندنا النهاردة، ولا تبدأ بالأقسام؟',
-        'يا هلا بيك 😊 قوللي بس نفسك في إيه — حلو، مالح، ولا حاجة ساقعة؟'
+        'أهلًا وسهلًا بك في ' + SITE_NAME + ' 😊 هل تحب أن أعرض لك أفضل ما لدينا اليوم، أم تفضّل البدء بالأقسام؟',
+        'أهلًا وسهلًا بك 😊 أنا مساعد ' + SITE_NAME + '. هل تحب أن أعرض لك أفضل ما لدينا اليوم، أم تفضّل البدء بالأقسام؟',
+        'أهلًا بك 😊 أخبرني بما ترغب فيه: حلويات، أم معجنات، أم مشروب بارد؟'
       ];
       return {
         text: hiw[Math.floor(Math.random() * hiw.length)],
@@ -336,9 +341,9 @@
     /* «كيفك» وأخواتها — كلام عادي مش سؤال منيو، فالرد يكون كلام عادي وبعدها سؤال */
     if (SMALLTALK.test(nq) && nq.length < 40 && !ASK_PRICE.test(nq) && !ASK_EXISTS.test(nq) && !ASK_CATS.test(nq)) {
       var sm = [
-        'الحمد لله تمام 😄 وإنت؟ تحب أقولك أحلى حاجة عندنا النهاردة، ولا تفضل تشوف الأقسام الأول؟',
-        'تمام الحمد لله 😊 يومك سعيد. أبدألك بإيه — حلويات، معجنات، ولا مشروب؟',
-        'كله تمام 😄 تحت أمرك في أي حاجة من المنيو. تحب أقترحلك حاجة على مزاجك؟'
+        'بخير والحمد لله 😊 وأنت؟ هل تحب أن أخبرك بأفضل ما لدينا اليوم، أم تفضّل أن تبدأ بالأقسام؟',
+        'بخير والحمد لله 😊 أتمنى لك يومًا سعيدًا. بماذا أبدأ لك: حلويات، أم معجنات، أم مشروب؟',
+        'كل شيء على ما يرام 😊 أنا في خدمتك في أي شيء من قائمة المنيو. هل تحب أن أقترح عليك ما يناسبك؟'
       ];
       return {
         text: sm[Math.floor(Math.random() * sm.length)],
@@ -347,11 +352,11 @@
                 { label: 'العروض', act: { type: 'ask', text: 'العروض' } }]
       };
     }
-    if (THANKS.test(nq) && nq.length < 20) return { text: 'العفو 😊 تحت أمرك في أي وقت — تحب أسألك عن حاجة تانية في المنيو؟' };
-    if (BYE.test(nq) && nq.length < 20) return { text: 'مع السلامة 👋 نورت ' + SITE_NAME + '، وتيجي بالهنا.' };
+    if (THANKS.test(nq) && nq.length < 20) return { text: 'العفو 😊 أنا في خدمتك في أي وقت — هل تحب أن أسألك عن شيء آخر في قائمة المنيو؟' };
+    if (BYE.test(nq) && nq.length < 20) return { text: 'مع السلامة 👋 شرّفت ' + SITE_NAME + '، ونتمنى أن نراك قريبًا.' };
     if (ACK.test(nq)) {
       return {
-        text: 'تمام 👌 تحب أسألك عن إيه — سعر صنف معيّن، ولا أشوفلك حاجة من قسم، ولا العروض؟',
+        text: 'حسنًا 👌 عمّا تحب أن تسأل: سعر صنف معيّن، أم ما في قسم، أم العروض؟',
         chips: [{ label: 'الأقسام', act: { type: 'ask', text: 'الأقسام' } },
                 { label: 'اقترح لي', act: { type: 'ask', text: 'اقترح لي شيئًا' } },
                 { label: 'العروض', act: { type: 'ask', text: 'العروض' } }]
@@ -370,7 +375,7 @@
       if (links.phone) contact.push({ label: 'اتصال', act: { type: 'tel', value: links.phone } });
       if (links.whatsapp) contact.push({ label: 'واتساب', act: { type: 'wa', value: links.whatsapp } });
       return {
-        text: 'أنا أشرح المنيو والأسعار فقط، ولا أستقبل طلبات. للطلب اتصل بالفرع' + (links.phone ? ' على ' + links.phone : '') + (links.whatsapp ? ' أو ابعت واتساب' : '') + '.',
+        text: 'أنا أشرح المنيو والأسعار فقط، ولا أستقبل طلبات. للطلب يُرجى الاتصال بالفرع' + (links.phone ? ' على ' + links.phone : '') + (links.whatsapp ? ' أو ابعت واتساب' : '') + '.',
         chips: contact
       };
     }
@@ -462,8 +467,8 @@
         var nearX = nearestItems(st, qWords.join(' '), 3);
         var askedName = String(t || '').replace(/[؟?]/g, '').replace(ASK_EXISTS, '').replace(/^\s+/, '').trim();
         return {
-          text: 'مفيش عندنا «' + askedName + '» في المنيو 🙈' +
-            (nearX.length ? '\nأقرب حاجة عندنا:\n' + nearX.map(function (x) { return productLine(x.p) + ' (' + x.cat.name + ')'; }).join('\n') + '\nتحب أقولك تفاصيل واحدة منهم؟' : '\nتحب أشوفلك حاجة تانية؟'),
+          text: 'لا يوجد عندنا «' + askedName + '» في قائمة المنيو 🙈' +
+            (nearX.length ? '\nأقرب ما لدينا:\n' + nearX.map(function (x) { return productLine(x.p) + ' (' + x.cat.name + ')'; }).join('\n') + '\nتحب أقولك تفاصيل واحدة منهم؟' : '\nهل تحب أن أعرض لك شيئًا آخر؟'),
           chips: catChips(st, 4)
         };
       }
@@ -643,7 +648,7 @@
     }
     /* سؤال مش عن المنيو ومش مفهوم: نرد عليه كلام عادي بدل «مش لاقي» */
     return {
-      text: 'مش لاقي إجابة للسؤال ده عندي 🙈 أنا شغال على المنيو: الأسعار، الأقسام، العروض، والفروع.\nتحب أقولك أشهر حاجة عندنا، ولا نبدأ بالأقسام؟',
+      text: 'لا أجد إجابة لهذا السؤال عندي 🙈 أنا أختص بقائمة المنيو: الأسعار، والأقسام، والعروض، والفروع.\nهل تحب أن أخبرك بأشهر ما لدينا، أم نبدأ بالأقسام؟',
       chips: [{ label: 'الأقسام', act: { type: 'ask', text: 'الأقسام' } },
               { label: 'اقترح لي', act: { type: 'ask', text: 'اقترح لي شيئًا' } },
               { label: 'العروض', act: { type: 'ask', text: 'العروض' } }]
@@ -789,7 +794,7 @@
   var aiM = null;
   function aiModule() {
     if (aiM) return Promise.resolve(aiM);
-    return import('./menu-bot-ai.js?v=17').then(function (m) { aiM = m; return m; });
+    return import('./menu-bot-ai.js?v=18').then(function (m) { aiM = m; return m; });
   }
 
   function updateUsage(u) {
@@ -862,7 +867,7 @@
         answered = true;
         try { clearTimeout(guard); } catch (e) {}
         var out = reply(text, cat) || {
-          text: 'مش لاقي إجابة للسؤال ده عندي 🙈 أنا شغال على المنيو: الأسعار، الأقسام، العروض، والفروع.\nتحب أقولك أشهر حاجة عندنا، ولا نبدأ بالأقسام؟',
+          text: 'لا أجد إجابة لهذا السؤال عندي 🙈 أنا أختص بقائمة المنيو: الأسعار، والأقسام، والعروض، والفروع.\nهل تحب أن أخبرك بأشهر ما لدينا، أم نبدأ بالأقسام؟',
           chips: aiChips(st)
         };
         typing(false);
@@ -881,8 +886,8 @@
       guard = setTimeout(function () {
         if (answered) return;
         answered = true;
-        try { useRules(T('المساعد الذكي بطيء دلوقتي — جاوبتك من المنيو على طول.', 'The smart assistant is slow right now — answering you from the menu.')); }
-        catch (e) { typing(false); bubble('معلش، حصلت مشكلة صغيرة عندي 🙈 اسألني تاني عن أي صنف أو سعر أو قسم وأنا أجاوبك.', 'bot'); }
+        try { useRules(T('المساعد الذكي بطيء الآن — أجبتك من قائمة المنيو مباشرة.', 'The smart assistant is slow right now — answering you from the menu.')); }
+        catch (e) { typing(false); bubble('عذرًا، حدثت مشكلة صغيرة 🙈 اسألني مرة أخرى عن أي صنف أو سعر أو قسم وسأجيبك.', 'bot'); }
       }, 13000);
       /* سقف زمني للموديل: لو ما ردّش في 9 ثواني، البوت يجاوب من القواعد
          فورًا بدل ما يسيب العميل قدام مؤشر كتابة ما بيخلصش. */
@@ -893,7 +898,7 @@
         aiModule().then(function (ai) { return ai.askMenu(text, st); }),
         aiTimeout
       ]).then(function (r) {
-        if (r && r.timedOut) return useRules(T('المساعد الذكي بطيء دلوقتي — جاوبتك من المنيو على طول.', 'The smart assistant is slow right now — answering you from the menu.'));
+        if (r && r.timedOut) return useRules(T('المساعد الذكي بطيء الآن — أجبتك من قائمة المنيو مباشرة.', 'The smart assistant is slow right now — answering you from the menu.'));
         updateUsage(r.usage);
         if (r.ok && r.text) {
           answered = true;
@@ -961,7 +966,7 @@
       greeted = true;
       bubble(isEn()
         ? ('Hey, welcome to ' + SITE_NAME_EN + ' 👋 Ask me about any item, price or section — or just say “surprise me”.')
-        : ('أهلًا بيك في ' + SITE_NAME + ' 👋 أنا مساعد المنيو — اسألني عن أي صنف أو سعر أو قسم، أو قوللي «اقترح لي» وأنا أختارلك.'), 'bot');
+        : ('أهلًا وسهلًا بك في ' + SITE_NAME + ' 👋 أنا مساعد المنيو — اسألني عن أي صنف أو سعر أو قسم، أو اكتب «اقترح لي» وسأختار لك.'), 'bot');
       appModule().then(function (m) { setChips(startChips(catalog(m.liveState || {}))); }).catch(function () {});
     }
   }
