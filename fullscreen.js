@@ -3,11 +3,11 @@
      القايمة بتتبني بـinnerHTML في kiosk-app.js، فالزر بيرجع يتزرع لوحده بعد أي rebuild.
    • على المتصفحات اللي مش بتدعم الـAPI الزر ما بيتعملش خالص.
    • Fullscreen API بيتنادى على <html> بكليك حقيقي (المتصفح بيرفض النداء من غير لمسة مستخدم).
-   • ملء الشاشة بيفضل شغال وانت بتتنقل بين الصفحات والأقسام (Moo, 31 Dec):
-     المتصفح بيطلّع المستند من ملء الشاشة أول ما المستند نفسه يتغيّر (لينك بيحمّل
-     صفحة تانية، أو ريلود)، ومش بيبعت fullscreenchange في الحالة دي — فالحالة
-     بتتحفظ في sessionStorage، وأول لمسة بعد التحميل بترجّعها (المتصفح بيرفض
-     النداء من غير لمسة). الإلغاء بيحصل بس لما المستخدم يقفلها بنفسه (الزرار أو Esc).
+   • ملء الشاشة بيدخل تلقائي ويفضل شغال (Moo, 31 Dec): زر «ابدأ» في شاشة البداية
+     بيدخّله على طول (لمسة حقيقية)، وأي تحميل صفحة بعد كده (ريلود/لينك) بيرجّعه
+     عند أول لمسة — لأن المتصفح بيطلّع المستند من ملء الشاشة أول ما المستند نفسه
+     يتغيّر، ومش بيبعت fullscreenchange في الحالة دي. اللي بيتحفظ في sessionStorage
+     هو العكس: علامة إن المستخدم قفله بنفسه (الزرار أو Esc)، وساعتها مايرجعش لوحده.
    • Wake Lock بيتاخد لما الصفحة تبقى ظاهرة، وبيرجع تاني بعد ما المستخدم يرجع للتاب. */
 (function () {
   'use strict';
@@ -47,13 +47,13 @@
   };
   function lang() { return (document.documentElement.lang || 'ar').slice(0, 2) === 'en' ? 'en' : 'ar'; }
 
-  /* ── الحالة محفوظة: ملء الشاشة بيفضل شغال مع التنقل بين الصفحات ──
-     مفتاح واحد في sessionStorage. بيتكتب لما ملء الشاشة يتفتح (بالزرار أو من شاشة
-     البداية)، وبيتشال بس لما المستخدم يقفلها بنفسه. أي تحميل صفحة جديدة بيلاقيه
-     مكتوب ويرجّع الشاشة عند أول لمسة. */
-  var INTENT = 'anwarFsIntent';
-  function intentOn() { try { return sessionStorage.getItem(INTENT) === '1'; } catch (e) { return false; } }
-  function setIntent(v) { try { if (v) sessionStorage.setItem(INTENT, '1'); else sessionStorage.removeItem(INTENT); } catch (e) {} }
+  /* ── ملء الشاشة تلقائي، ويفضل شغال مع التنقل بين الصفحات ──
+     اللي بيتحفظ في sessionStorage علامة واحدة: إن المستخدم قفله بنفسه. طول ما
+     العلامة مش موجودة، الموقع بيرجّع ملء الشاشة عند أول لمسة في أي صفحة جديدة
+     (المتصفح بيرفض requestFullscreen من غير لمسة). المستخدم بس هو اللي بيقفله. */
+  var OFF_KEY = 'anwarFsOff';
+  function isOff() { try { return sessionStorage.getItem(OFF_KEY) === '1'; } catch (e) { return false; } }
+  function setOff(v) { try { if (v) sessionStorage.setItem(OFF_KEY, '1'); else sessionStorage.removeItem(OFF_KEY); } catch (e) {} }
 
   var GESTURES = ['pointerdown', 'touchstart', 'keydown', 'click'];
   var armed = false, tries = 0;
@@ -69,7 +69,7 @@
   }
   function onGesture() {
     if (!armed) return;
-    if (fsEl() || !intentOn()) { disarm(); return; }
+    if (fsEl() || isOff()) { disarm(); return; }
     if (tries >= 5) { disarm(); return; }          /* مش بنلفّ في حلقة لو المتصفح رفض */
     tries++;
     var p = requestFs();
@@ -78,12 +78,14 @@
   function armRestore() {
     if (armed || !req || !document.fullscreenEnabled) return;
     if (window.top !== window.self) return;        /* جوه أيفريم المناسبات: الشاشة شغل الصفحة الأم */
-    if (fsEl() || !intentOn()) return;
+    if (fsEl() || isOff()) return;
     armed = true; tries = 0;
     for (var i = 0; i < GESTURES.length; i++) document.addEventListener(GESTURES[i], onGesture, true);
   }
   function onFsChange() {
-    setIntent(!!fsEl());                           /* المستخدم هو اللي فتحها أو قفلها — مش تنقّل */
+    /* change بيحصل بس لما حد يفتح/يقفل جوه الصفحة — التنقّل بين الصفحات مش بيبعته.
+       فقفل هنا = المستخدم قفلها بنفسه: ما نرجّعهاش لوحده تاني. */
+    setOff(!fsEl());
     if (fsEl()) disarm();
     sync();
   }
