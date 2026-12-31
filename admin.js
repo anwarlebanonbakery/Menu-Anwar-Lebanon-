@@ -99,6 +99,7 @@ const titles = {
   media: ['مكتبة الصور', 'كل الصور المستخدمة في الموقع في مكان واحد'],
   backup: ['النسخ الاحتياطي', 'تصدير واستعادة بيانات الموقع بأمان'],
   siteSettings: ['الإعدادات', 'إعدادات الموقع والـ SEO والنسخ الاحتياطي'],
+  analytics: ['الإحصائيات', 'زيارات الموقع والأحداث اللي بتحصل فيه'],
 };
 
 setCallbacks({
@@ -168,7 +169,7 @@ function render() {
   $('#pageSub').textContent = sub;
   const crumb = $('#pageTitleCrumb'); if (crumb) crumb.textContent = title;
   const lastUpdate = $('#adminLastUpdate'); if (lastUpdate) lastUpdate.textContent = 'الآن';
-  $('#topSearchWrap').style.display = ['overview','hero','media','backup','siteSettings'].includes(currentView) ? 'none' : 'block';
+  $('#topSearchWrap').style.display = ['overview','hero','media','backup','siteSettings','analytics'].includes(currentView) ? 'none' : 'block';
   $('#topSearchInput').value = '';
   renderContentOnly();
 }
@@ -176,6 +177,7 @@ function render() {
 function renderContentOnly() {
   const content = $('#content');
   if (currentView === 'overview') content.innerHTML = renderOverview();
+  else if (currentView === 'analytics') { content.innerHTML = renderAnalytics(); setTimeout(loadAnalytics, 0); }
   else if (currentView === 'media') content.innerHTML = renderMediaLibrary();
   else if (currentView === 'backup') content.innerHTML = renderBackupPage();
   else if (currentView === 'siteSettings') { content.innerHTML = renderSiteSettings(); if (settingsSection === 'seo') setTimeout(loadSiteSettingsEditor, 0); }
@@ -2692,4 +2694,206 @@ function wirePagesSettings() {
       btn.disabled = false; btn.textContent = '💾 حفظ ونشر';
     }
   });
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   الإحصائيات (٣١ ديسمبر ٢٠٢٦)
+   ──────────────────────────────────────────────────────────────────
+   القراءة من عدّادات فايرستور: مستند stats_daily/YYYY-MM-DD لكل يوم،
+   جواه live (الموقع الحي) و test (نسخة التجربة) منفصلين.
+   قراءة واحدة لكل اللوحة (استعلام على آخر ٣١ يوم)، مفيش قراءة لكل صنف.
+   ══════════════════════════════════════════════════════════════════ */
+const STATS_FS_KEY = 'AIzaSyAKl1UlS80cxOAtGTsbtR_x-IB_oVemPk8';
+const STATS_FS_PROJECT = 'anwar-lebanon-test';
+const STATS_GA_URL = 'https://analytics.google.com/analytics/web/#/a406196478p572163517/reports/intelligenthome';
+let statsLoadToken = 0;
+
+function statsDayKey(offsetDays) {
+  const d = new Date(Date.now() - (offsetDays || 0) * 86400000);
+  try {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dubai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+  } catch (e) {
+    return d.toISOString().slice(0, 10);
+  }
+}
+function statsNum(v) {
+  if (!v || typeof v !== 'object') return 0;
+  if (v.integerValue != null) return Number(v.integerValue) || 0;
+  if (v.doubleValue != null) return Number(v.doubleValue) || 0;
+  return 0;
+}
+function statsFlat(v) {
+  const out = {};
+  if (!v || !v.mapValue || !v.mapValue.fields) return out;
+  const f = v.mapValue.fields;
+  Object.keys(f).forEach(k => { out[k] = statsNum(f[k]); });
+  return out;
+}
+function statsAdd(target, source) {
+  Object.keys(source || {}).forEach(k => { target[k] = (target[k] || 0) + source[k]; });
+  return target;
+}
+async function fetchStatsDocs(days) {
+  const from = 'projects/' + STATS_FS_PROJECT + '/databases/(default)/documents/stats_daily/' + statsDayKey(days - 1);
+  const body = JSON.stringify({ structuredQuery: {
+    from: [{ collectionId: 'stats_daily' }],
+    where: { fieldFilter: { field: { fieldPath: '__name__' }, op: 'GREATER_THAN_OR_EQUAL', value: { referenceValue: from } } },
+    orderBy: [{ field: { fieldPath: '__name__' }, direction: 'ASCENDING' }],
+    limit: days
+  } });
+  const url = 'https://firestore.googleapis.com/v1/projects/' + STATS_FS_PROJECT +
+    '/databases/(default)/documents:runQuery?key=' + STATS_FS_KEY;
+  const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const rows = await res.json();
+  return rows.filter(r => r && r.document).map(r => {
+    const f = r.document.fields || {};
+    return {
+      date: (r.document.name || '').split('/').pop(),
+      live: f.live || null,
+      test: f.test || null
+    };
+  });
+}
+/* اللوحة بتقرأ أرقام الموقع اللي هي مفتوحة عليه: الحي على الحي، والتجربة على التجربة.
+   كده أي تجربة على نسخة التجربة بتتشاف في اللوحة على طول، وأرقام الحي بتفضل نضيفة. */
+function statsSite() {
+  return String(location.hostname || '').toLowerCase().indexOf('anwarlebanonbakery') > -1 ? 'live' : 'test';
+}
+const STATS_SITE = statsSite();
+const STATS_OTHER = STATS_SITE === 'live' ? 'test' : 'live';
+function statsSide(side) {
+  const out = { visit: 0, pv: 0, ev: {}, cat: {}, prod: {}, q: {}, lang: {}, branch: {}, book: {}, view: {} };
+  const F = (side && side.mapValue && side.mapValue.fields) || null;
+  if (!F) return out;
+  out.visit = statsNum(F.visit);
+  out.pv = statsNum(F.pv);
+  ['ev', 'cat', 'prod', 'q', 'lang', 'branch', 'book', 'view'].forEach(k => { out[k] = statsFlat(F[k]); });
+  return out;
+}
+function statsBucket(doc) {
+  const own = statsSide(doc[STATS_SITE]);
+  const other = statsSide(doc[STATS_OTHER]);
+  own.otherVisit = other.visit || 0;
+  return own;
+}
+function statsMerge(list) {
+  const out = { visit: 0, pv: 0, ev: {}, cat: {}, prod: {}, q: {}, lang: {}, branch: {}, book: {}, view: {}, otherVisit: 0 };
+  list.forEach(d => {
+    const b = statsBucket(d);
+    out.visit += b.visit; out.pv += b.pv; out.otherVisit += b.otherVisit;
+    ['ev', 'cat', 'prod', 'q', 'lang', 'branch', 'book', 'view'].forEach(k => statsAdd(out[k], b[k]));
+  });
+  return out;
+}
+function statsTop(map, n) {
+  return Object.keys(map || {}).map(k => [k, map[k]]).sort((a, b) => b[1] - a[1]).slice(0, n || 6);
+}
+function statsBars(rows, color, emptyText) {
+  if (!rows.length) return '<div class="dsh-empty">' + (emptyText || 'مفيش بيانات لسه') + '</div>';
+  const max = Math.max.apply(null, rows.map(r => r[1])) || 1;
+  return '<div class="dsh-bars">' + rows.map(r =>
+    '<div class="dsh-bar"><div class="dsh-bar-top"><span>' + escAttr(r[0]) + '</span><b>' + r[1] + '</b></div>' +
+    '<div class="dsh-track"><i class="' + color + '" style="width:' + Math.max(4, Math.round(r[1] / max * 100)) + '%"></i></div></div>'
+  ).join('') + '</div>';
+}
+function statsCard(label, value, sub, color, icon) {
+  return '<div class="dsh-card"><div class="dsh-card-top"><span class="dsh-chip ' + color + '">' + dshIc(icon) + '</span></div>' +
+    '<h3>' + label + '</h3><p class="dsh-num">' + value + '</p><p class="dsh-sub">' + sub + '</p></div>';
+}
+function renderAnalytics() {
+  return `
+    <div class="erp-dashboard-head dsh-head">
+      <div><div class="eyebrow">ANWAR LEBANON • ANALYTICS</div><h2>الإحصائيات</h2><p>كل اللي بيحصل على الموقع: الزيارات، الأقسام، الأصناف، البحث، اللغة، البوت وواتساب.</p></div>
+      <div class="dashboard-actions">
+        <a class="btn ghost" href="${STATS_GA_URL}" target="_blank" rel="noopener noreferrer">فتح Google Analytics</a>
+        <button class="btn gold" type="button" id="statsReloadBtn">تحديث الأرقام</button>
+      </div>
+    </div>
+    <div id="statsBody"><div class="panel"><div class="loading-state">⏳ جاري تحميل الإحصائيات...</div></div></div>`;
+}
+async function loadAnalytics() {
+  const box = $('#statsBody');
+  if (!box) return;
+  const token = ++statsLoadToken;
+  const btn = $('#statsReloadBtn');
+  if (btn) btn.onclick = () => { box.innerHTML = '<div class="panel"><div class="loading-state">⏳ جاري التحديث...</div></div>'; loadAnalytics(); };
+  try {
+    const docs = await fetchStatsDocs(31);
+    if (token !== statsLoadToken || !$('#statsBody')) return;
+    const today = statsDayKey(0);
+    const docToday = docs.find(d => d.date === today);
+    const last7 = docs.filter(d => d.date >= statsDayKey(6));
+    const last30 = docs.filter(d => d.date >= statsDayKey(29));
+    const t = statsBucket(docToday || {});
+    const w = statsMerge(last7);
+    const m = statsMerge(last30);
+    const botOpens = (m.ev.open_bot || 0);
+    const waClicks = (m.ev.whatsapp_click || 0);
+    const langAr = m.lang.ar || 0, langEn = m.lang.en || 0;
+    const langTotal = langAr + langEn;
+    const langPct = langTotal ? Math.round(langEn / langTotal * 100) : 0;
+    const empty = !docs.length || (m.visit === 0 && m.pv === 0);
+    box.innerHTML = `
+      ${empty ? '<div class="panel" style="margin-bottom:14px"><div class="dsh-empty">مفيش أرقام لسه. الأرقام بتبدأ تظهر أول ما حد يفتح الموقع بعد نشر التحديث. جرّب تفتح الموقع بنفسك وبعدين اضغط «تحديث الأرقام».</div></div>' : ''}
+      <div class="dsh-stats">
+        ${statsCard('زيارات اليوم', t.visit, 'من نص الليل بتوقيت الإمارات', 'blue', 'gal')}
+        ${statsCard('زيارات آخر ٧ أيام', w.visit, 'زيارة (جلسة ٣٠ دقيقة)', 'green', 'cat')}
+        ${statsCard('زيارات آخر ٣٠ يوم', m.visit, 'زيارة (جلسة ٣٠ دقيقة)', 'purple', 'prod')}
+        ${statsCard('مشاهدات اليوم', t.pv, 'صفحة اتفتحت', 'orange', 'offer')}
+      </div>
+      <div class="dsh-grid">
+        <div class="dsh-panel">
+          <div class="dsh-panel-head"><h3>أكتر الأقسام اتفتحت</h3><span class="dsh-badge">آخر ٣٠ يوم</span></div>
+          ${statsBars(statsTop(m.cat, 8), 'blue', 'محدش فتح قسم لسه')}
+        </div>
+        <div class="dsh-side">
+          <div class="dsh-panel">
+            <div class="dsh-panel-head"><h3>أكتر الأصناف اتفتحت</h3></div>
+            ${statsBars(statsTop(m.prod, 8), 'green', 'محدش فتح صنف لسه')}
+          </div>
+        </div>
+      </div>
+      <div class="dsh-grid">
+        <div class="dsh-panel">
+          <div class="dsh-panel-head"><h3>أكتر كلمات البحث</h3></div>
+          ${statsBars(statsTop(m.q, 10), 'purple', 'مفيش بحث لسه')}
+        </div>
+        <div class="dsh-side">
+          <div class="dsh-panel">
+            <div class="dsh-panel-head"><h3>اللغة</h3></div>
+            <div class="dsh-bars">
+              <div class="dsh-bar"><div class="dsh-bar-top"><span>عربي</span><b>${langTotal ? 100 - langPct : 0}%</b></div><div class="dsh-track"><i class="green" style="width:${langTotal ? 100 - langPct : 0}%"></i></div></div>
+              <div class="dsh-bar"><div class="dsh-bar-top"><span>إنجليزي</span><b>${langPct}%</b></div><div class="dsh-track"><i class="blue" style="width:${langPct}%"></i></div></div>
+            </div>
+            <div class="dashboard-note">من عدد مرات تبديل اللغة (${langTotal} مرة في آخر ٣٠ يوم).</div>
+          </div>
+        </div>
+      </div>
+      <div class="dsh-grid">
+        <div class="dsh-panel">
+          <div class="dsh-panel-head"><h3>تفاعل الزوار</h3><span class="dsh-badge">آخر ٣٠ يوم</span></div>
+          <div class="dsh-feed">
+            <div class="dsh-row"><span class="dsh-chip sm purple">${dshIc('offer')}</span><div class="dsh-row-main"><p class="dsh-row-title">فتح البوت</p><p class="dsh-row-sub">مساعد المنيو</p></div><span class="dsh-time">${botOpens}</span></div>
+            <div class="dsh-row"><span class="dsh-chip sm green">${dshIc('gal')}</span><div class="dsh-row-main"><p class="dsh-row-title">ضغطات واتساب</p><p class="dsh-row-sub">من الفروع ومن الدرج</p></div><span class="dsh-time">${waClicks}</span></div>
+            <div class="dsh-row"><span class="dsh-chip sm blue">${dshIc('cat')}</span><div class="dsh-row-main"><p class="dsh-row-title">فتح كتب المناسبات</p><p class="dsh-row-sub">كل كتاب على حدة تحت</p></div><span class="dsh-time">${m.ev.open_occasion_book || 0}</span></div>
+            <div class="dsh-row"><span class="dsh-chip sm orange">${dshIc('prod')}</span><div class="dsh-row-main"><p class="dsh-row-title">فتح صفحة فرع</p><p class="dsh-row-sub">الفرع الرئيسي ومربح والرفاعة</p></div><span class="dsh-time">${m.ev.open_branch || 0}</span></div>
+          </div>
+        </div>
+        <div class="dsh-side">
+          <div class="dsh-panel">
+            <div class="dsh-panel-head"><h3>كتب المناسبات</h3></div>
+            ${statsBars(statsTop(m.book, 6), 'orange', 'محدش فتح كتاب لسه')}
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>ملاحظات</h3></div></div>
+        <div class="dashboard-note">الأرقام دي من عدّادات الموقع نفسه (توقيت الإمارات). للتفاصيل الكاملة — الجهاز، الشبكة، الصفحات، ومنين جت الزيارة — افتح Google Analytics من الزرار اللي فوق.</div>
+        <div class="dashboard-note">${STATS_SITE === 'live' ? 'الأرقام دي بتاعة الموقع الحي. نسخة التجربة بتتسجل لوحدها ومش داخلة هنا (' + m.otherVisit + ' زيارة تجربة في آخر ٣٠ يوم).' : 'الأرقام دي بتاعة نسخة التجربة (اللي إنت فاتحها دلوقتي). الموقع الحي بيتسجل لوحده (' + m.otherVisit + ' زيارة حي في آخر ٣٠ يوم).'}</div>
+      </div>`;
+  } catch (err) {
+    if (token !== statsLoadToken || !$('#statsBody')) return;
+    box.innerHTML = '<div class="panel"><div class="dsh-empty">مش قادرين نجيب الأرقام دلوقتي (' + escAttr(err && err.message ? err.message : 'خطأ') + '). اتأكد من النت وجرب «تحديث الأرقام».</div></div>';
+  }
 }

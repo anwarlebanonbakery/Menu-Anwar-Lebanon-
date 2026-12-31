@@ -947,6 +947,7 @@ function openCategory(catId) {
     return;
   }
   currentCategoryId = catId;
+  try { window.AnwarStats && window.AnwarStats.track('open_category', { category: cat.name || '', category_id: catId }); } catch (e) {}
 
   const innerView = document.getElementById('view-inner');
   const isGallery = cat.displayType === 'gallery';
@@ -1147,6 +1148,9 @@ function resetHomeView() {
   updateNavActive('home');
   window.scrollTo(0, 0);
   setTimeout(checkScrollIndicator, 200);
+  /* الرئيسية بتبدأ أنيميشن الهيرو من أول حالة، فاسم البراند يتزامن معاها في نفس اللحظة */
+  setTimeout(function () { if (typeof syncBrandAnim === 'function') syncBrandAnim(); }, 120);
+  setTimeout(function () { if (typeof syncBrandAnim === 'function') syncBrandAnim(); }, 900);
 }
 function goHome() {
   syncHashGuard('home');
@@ -1483,6 +1487,7 @@ function openProduct(id) {
   try { const sh = document.getElementById('itemSheet'); if (sh && sh.classList.contains('open')) closeItemSheet(); } catch (e) {}
   currentProductId = id;
   currentProductFav = false;
+  try { window.AnwarStats && window.AnwarStats.track('open_product', { product: nameFor(item) || '', category: (liveState.categories.find(c => c.id === item.categoryId) || {}).name || '' }); } catch (e) {}
 
   document.getElementById('pd-fav-btn').textContent = '🤍';
   document.getElementById('pd-fav-btn').classList.remove('active');
@@ -2196,6 +2201,7 @@ function runHomeSearch() {
   home.classList.toggle('is-searching', !!q);
   if (!q) { cards.forEach(c => c.classList.remove('search-hide')); res.hidden = true; res.innerHTML = ''; return; }
   rememberSearch(raw);
+  if (raw && raw.trim().length >= 2) { try { window.AnwarStats && window.AnwarStats.track('search', { search_term: raw.trim() }); } catch (e) {} }
 
   let catHits = 0;
   cards.forEach(c => {
@@ -3027,9 +3033,12 @@ function showSitePage(name, force) {
   document.getElementById('view-home').classList.remove('active');
   document.getElementById('view-' + name).classList.add('active');
   updateNavActive(name);
+  try { window.AnwarStats && window.AnwarStats.track('open_page', { page: name }); } catch (e) {}
   window.scrollTo(0, 0);
   /* خطوة تاريخ للصفحة، إلا لو إحنا أصلًا واقفين عليها (فتح من الهاش أو رجوع) */
   if (navViewNow() !== name) markNavView(name, 'push');
+  /* الرجوع للرئيسية بيعيد تشغيل أنيميشن الهيرو من أوله، فبنعيد مزامنة اسم البراند معاه */
+  setTimeout(function () { if (typeof syncBrandAnim === 'function') syncBrandAnim(); }, 120);
 }
 (function initSitePages() {
   document.getElementById('siteNav')?.addEventListener('click', (e) => {

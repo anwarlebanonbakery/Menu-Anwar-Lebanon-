@@ -4,6 +4,7 @@
 <script src="./kiosk-guard.js?v=20261218a"></script>
 <style>html.kiosk-started #kioskStartOverlay{display:none!important}html.boot-pending #navDrawer,html.boot-pending #navBackdrop{display:none!important}html.boot-pending #page-menu .menu-view{display:none!important}html.boot-pending.hash-social #view-social,html.boot-pending.hash-branches #view-branches,html.boot-pending.hash-catering #view-catering{display:block!important}html.boot-pending:not(.hash-page) #view-home{display:block!important}</style>
 <script src="./hash-route.js?v=20261214a"></script>
+<script src="./analytics.js?v=20261231a" defer></script>
 
 <script>/* language before first paint: always Arabic on a fresh load; ?lang=en|ar is the only override */
 (function(){try{var u=new URL(location.href).searchParams.get("lang");var l=(u==="en"||u==="ar")?u:"ar";if(l==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}})();
@@ -29,7 +30,7 @@ html.hash-branches #view-branches,
 html.hash-catering #view-catering{display:flex!important;flex-direction:column;min-height:100vh;background:#fff}
 </style>
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://www.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; frame-src 'self' https://www.google.com https://recaptcha.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://api.cloudinary.com https://firebasevertexai.googleapis.com https://generativelanguage.googleapis.com https://firebaseappcheck.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com https://www.gstatic.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://www.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; frame-src 'self' https://www.google.com https://recaptcha.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://script.google.com https://script.googleusercontent.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://api.cloudinary.com https://firebasevertexai.googleapis.com https://generativelanguage.googleapis.com https://firebaseappcheck.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com https://www.gstatic.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>منيو أنوار لبنان — شاشة الفرع</title>
@@ -3381,6 +3382,25 @@ body:has(#view-product.active) #appInstallWrap{display:none!important}
 html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY(12px)!important}
 @media (max-width:760px){html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY(8px)!important}}
 </style>
+<style>
+/* ── البانر الترويجي (الصفحة الرئيسية): الجملة الإنجليزية كانت 20.5px عند 820
+   جنب العربي 82px، يعني ربع الوزن. المقاسات تحت بتخلي صندوق السطر الإنجليزي
+   يساوي صندوق العربي (203px) على كل مقاس شاشة، بلفّ طبيعي متوازن بدل سطرين
+   nowrap. البانر ما بيتغيّرش مقاسه، والطبقة (pr-plate) ما بتتحركش، والعربي
+   زي ما هو (كل القواعد scoped على html[lang="en"]). */
+html[lang="en"] #view-home .pr-tag{font-size:26px!important;line-height:1.18!important;white-space:normal!important;text-wrap:balance}
+html[lang="en"] #view-home .pr-tag br{display:none!important}
+html[lang="en"] #view-home .pr-tag .pr-l{white-space:normal!important}
+@media (min-width:391px){html[lang="en"] #view-home .pr-tag{font-size:28px!important}}
+@media (min-width:521px){html[lang="en"] #view-home .pr-tag{font-size:40px!important}}
+@media (min-width:721px){html[lang="en"] #view-home .pr-tag{font-size:54px!important}}
+@media (min-width:801px){html[lang="en"] #view-home .pr-tag{font-size:58px!important}}
+@media (min-width:1101px){html[lang="en"] #view-home .pr-tag{font-size:60px!important}}
+@media (min-width:1201px){html[lang="en"] #view-home .pr-tag{font-size:66px!important}}
+@media (min-width:1301px){html[lang="en"] #view-home .pr-tag{font-size:72px!important}}
+@media (min-width:1601px){html[lang="en"] #view-home .pr-tag{font-size:86px!important}}
+html[lang="en"] #view-home .pr-tag br + .pr-l::before{content:"\00a0"}
+</style>
 </head>
 <body>
 
@@ -3592,6 +3612,7 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
       <div class="nav-group">
         <div class="nav-group-title">الرئيسية</div>
         <button class="nav-item active" data-view="overview"><span class="ic">▦</span><span class="nav-label">نظرة عامة</span><span class="nav-arrow">‹</span></button>
+        <button class="nav-item" data-view="analytics"><span class="ic">◔</span><span class="nav-label">الإحصائيات</span><span class="nav-arrow">‹</span></button>
       </div>
 
       <div class="nav-group">
@@ -3691,9 +3712,9 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
 <script type="module" src="./menu-bot.js?v=20261231c"></script>
 <script src="./bot-drag.js?v=20261210h3" defer></script>
 <script type="module" src="./firebase-app.js?v=20261231b"></script>
-<script type="module" src="./kiosk-app.js?v=20261232c"></script>
+<script type="module" src="./kiosk-app.js?v=20261232d"></script>
 <script type="module" src="./admin-bot.js?v=20261231e"></script>
-<script type="module" src="./admin.js?v=20261231d"></script>
+<script type="module" src="./admin.js?v=20261231e"></script>
 <script src="./enhancements.js?v=20261210h3" defer></script>
 <script src="./i18n.js?v=20261231d" defer></script>
 <!-- ── تحميل عند الطلب (٣١ ديسمبر): admin.js وadmin-bot.js (٢٧٩ كيلو) مش محتاجين

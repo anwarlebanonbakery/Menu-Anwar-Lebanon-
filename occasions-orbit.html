@@ -2934,6 +2934,7 @@ function openBook(i){
   warmBook(i);
   setTimeout(function(){ warmBook(i + 1); warmBook(i - 1); }, 400);
   S.focus = i;
+  try { window.AnwarStats && window.AnwarStats.track('open_occasion_book', { book: ((window.BOOKS && BOOKS[b.i]) || {}).title || '' }); } catch (e) {}
   b.openWanted = true;
   document.body.classList.add("focus", "noanim");
   if (!S.pushed){ try{ history.pushState({occ:1}, "", location.href); S.pushed = true; }catch(e){} }
@@ -3268,6 +3269,7 @@ function doRelease(){ if (released || !booted) return; released = true; releaseB
   });
 })();
 </script>
+<script src="./analytics.js?v=20261231a"></script>
 <script src="./i18n.js?v=20261212splang"></script>
 <style id="preview-books3d">
 /* PREVIEW ONLY - the card cover becomes the reference 3D book. Grid view only; nothing after entering a book changes.
