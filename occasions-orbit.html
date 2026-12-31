@@ -683,7 +683,8 @@ body.gridmode .cta{display:none}
 /* في وضع الشبكة المحتوى بيتسكرول جوه مساحة تنتهي فوق شريط السويتش، فمفيش نص بيعدي تحته */
 body.gridmode{overflow:hidden;height:100dvh;min-height:100dvh;background:#fff}
 html.gridmode{background:#fff;min-height:100dvh}
-body.gridmode .theater{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+/* 31 Dec: no inner scroll inside the theatre - the whole page scrolls (Moo) */
+body.gridmode .theater{overflow-y:visible;overscroll-behavior:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 /* سويتش «حلقة/شبكة» في وضع الشبكة بيقعد في شريط لوحده تحت، مش عايم فوق الكروت */
 body.gridmode .switch{left:0;right:0;transform:none;bottom:0;justify-content:center;
   border:0;border-top:1px solid var(--line);border-radius:0;background:var(--paper);backdrop-filter:none;
@@ -1312,8 +1313,20 @@ function ringFitBW(bw0, k, stageH, W){
   return Math.max(40, lo);
 }
 
+/* 31 Dec: inside the site the page is an iframe that grows to its content, so the
+   frame's own innerHeight is not the screen. The first measured height is the real
+   visible area and stays the layout reference - otherwise growing the frame would
+   grow the layout and the frame again, forever. */
+var EMBED = /(?:^|[?&])embed=1(?:&|$)/.test(location.search);
+var VH_LOCK = 0;
+function visibleH(){ if (EMBED && VH_LOCK) return VH_LOCK; return window.innerHeight; }
+function postHeight(){
+  if (!EMBED || !window.parent || window.parent === window) return;
+  try { window.parent.postMessage({ anwarOccHeight: Math.ceil(document.documentElement.scrollHeight) }, "*"); } catch(e){}
+}
 function measure(){
-  var vw = window.innerWidth, vh = window.innerHeight;
+  var vw = window.innerWidth, vh = visibleH();
+  if (EMBED && !VH_LOCK) VH_LOCK = window.innerHeight;
   /* عرض الحاوية الحقيقي من أول سطر: كل القرارات اللي بعد كده بتعتمد عليه،
      وكانت بتقرأ قيمة متخزنة من قياس قديم فتطلع الصفحة بشكل مختلف حسب مسار التحميل */
   var stageEl0 = stage;
@@ -1351,11 +1364,12 @@ function measure(){
   theaterEl.style.height = stageH + "px";
   stage.style.height = stageH + "px";
   if (S.layout === "grid"){
-    /* مفيش شريط سويتش خلاص: الشبكة تاخد المساحة كلها وتوصل لآخر الشاشة
-       (فرق 7px بس عشان ما يبقاش فيه حرف زيادة تحت آخر صف) */
-    var tTop = theaterEl.getBoundingClientRect().top;
-    theaterEl.style.maxHeight = Math.max(240, Math.round(vh - tTop - 7)) + "px";
-    theaterEl.style.overflowY = "auto";
+    /* ٣١ ديسمبر — مومو: «لما أجي أسكرول الصفحة كلها تسكرول مش الكروت بس».
+       قبل كده المسرح كان بيتقص على قد الشاشة وبيعمل سكرول جوه نفسه، فالهيرو
+       والعنوان بيفضلوا واقفين والكروت بس هي اللي بتتحرك. دلوقتي مفيش سكرول
+       جوه المسرح خالص: الصفحة كلها بطول محتواها والسكرول واحد على الويندو. */
+    theaterEl.style.maxHeight = "";
+    theaterEl.style.overflowY = "";
   } else {
     theaterEl.style.maxHeight = "";
     theaterEl.style.overflowY = "";
@@ -1374,6 +1388,7 @@ function measure(){
   }
   stageBox();
   S.W = Math.round(SR.w); S.H = Math.round(SR.h);
+  if (EMBED) setTimeout(postHeight, 0);
   var mobile = S.W <= 760;
   /* عمودين بس لما الشاشة أعرض من ارتفاعها فعلاً — التليفون في وضع الديسكتوب
      (عرض ~980 وارتفاع 1553) لازم ياخد نفس ترتيب الموبايل */
@@ -1816,7 +1831,7 @@ function computeGrid(actives){
     /* PREVIEW: لو الشاشة طولها أكبر من عرضها (تابلت بالطول) بنملا الارتفاع المتاح كله:
        بنختار عدد الصفوف اللي بيسيب أقل فراغ، والكارت بياخد أقصى مقاس يسمح بيه العرض والطول.
        في اللاندسكيب بنفضل صفّين والكارت بيكبر من عرض العمود زي ما هو معتمد. */
-    var vh = window.innerHeight || fitH;
+    var vh = visibleH() || fitH;
     if (vh > W){
       /* الارتفاع المتاح = الشاشة ناقص اللي فوق المسرح وناقص ٧px — نفس اللي measure()
          بيحدد بيه أقصى ارتفاع للمسرح. الحساب بارتفاع الشاشة كله كان بيسيب صف بره الكادر. */

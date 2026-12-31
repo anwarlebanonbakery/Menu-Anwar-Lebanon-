@@ -3494,7 +3494,7 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
 </div>
 
   <div class="menu-view" id="view-branches"><div class="site-page" id="pgBranches"></div></div>
-  <div class="menu-view" id="view-catering"><iframe id="occasionsFrame" src="./occasions-orbit.html?embed=1&amp;v=20261219d" title="المناسبات" loading="eager"></iframe></div>
+  <div class="menu-view" id="view-catering"><iframe id="occasionsFrame" src="./occasions-orbit.html?embed=1&amp;v=20261231a" title="المناسبات" loading="eager"></iframe></div>
   <div class="menu-view" id="view-social"><div class="site-page" id="pgSocial"></div></div>
 
   <div class="menu-view" id="view-inner">
@@ -4094,6 +4094,26 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
 <link rel="stylesheet" href="./splash-wall-20261212.css?v=8">
 <script src="./splash-wall-20261212.js?v=8" defer></script>
 
+
+<style id="occScrollFix20261231">
+/* 31 Dec (Moo): the Occasions frame must scroll with the whole site page, not inside itself.
+   The frame takes its content height and the parent page does the scrolling. */
+#view-catering iframe{height:auto;min-height:calc(100vh - 72px);flex:0 0 auto}
+@media(max-width:640px){#view-catering iframe{min-height:calc(100vh - 56px)}}
+</style>
+<script id="occScrollFix20261231js">
+(function(){
+  var f = document.getElementById('occasionsFrame');
+  if (!f) return;
+  window.addEventListener('message', function(e){
+    if (!e || e.source !== f.contentWindow) return;
+    var d = e.data;
+    if (!d || typeof d.anwarOccHeight !== 'number') return;
+    var h = Math.max(320, Math.ceil(d.anwarOccHeight));
+    if (Math.abs((parseInt(f.style.height, 10) || 0) - h) > 1) f.style.height = h + 'px';
+  });
+})();
+</script>
 </body>
 </html>
 
