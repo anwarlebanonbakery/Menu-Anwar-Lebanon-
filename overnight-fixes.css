@@ -1159,3 +1159,14 @@ html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-en{
   #pgSocial .pg-hero{ height:16vh!important; min-height:104px!important; }
   #pgSocial .pg-hero > img{ width:100%!important; height:100%!important; object-fit:cover!important; object-position:center!important; }
 }
+
+/* الصورة جوه <picture>: القاعدة فوق بتخلّي height:auto وcontain، فبنعيدها هنا
+   بنفس الـselector بالظبط (أحدث في الملف = بتكسب) عشان الصورة تملأ إطار الهيرو. */
+@media (min-width:700px) and (max-width:1200px) and (orientation:portrait){
+  #pgSocial .pg-hero > picture{ height:100%!important; }
+  #pgSocial .pg-hero > picture > img{ height:100%!important; object-fit:cover!important; object-position:center!important; }
+}
+@media (min-width:761px) and (orientation:landscape){
+  #pgSocial .pg-hero > picture{ height:100%!important; }
+  #pgSocial .pg-hero > picture > img{ height:100%!important; object-fit:cover!important; object-position:center!important; }
+}
