@@ -1129,3 +1129,18 @@ picture.pic-avif{display:contents}
     column-gap:clamp(20px,3.6vw,40px)!important;
   }
 }
+
+/* ── اسم الهيدر العربي في كل الصفحات، مش الرئيسية بس (٣١ ديسمبر) ──
+   مومو: «الاسم في البانر حطيته في الرئيسية بس، خليه في كلو».
+   السبب: الاسمين (.bn-ar و.bn-en) موجودين فوق بعض، والتبديل بينهم بالـopacity
+   من أنيميشن الهيرو. في الرئيسية الأنيميشن بيخلّي العربي ظاهر، وبعد التنقل
+   لصفحة تانية الحالة بتفضل على الإنجليزي (opacity:1) والعربي opacity:0،
+   فالهيدر يبقى «Anwar Lebanon» بخط Playfair. بنثبّت العربي في وضع اللغة العربية.
+   الرئيسية زي ما هي: قاعدة lang=ar بتوافق اللي هي بتعمله أصلاً. */
+html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-ar{
+  opacity:1!important; display:block!important;
+  font-family:'El Messiri','Cairo',sans-serif!important; font-weight:700!important;
+}
+html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-en{
+  opacity:0!important; display:none!important;
+}
