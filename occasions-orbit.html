@@ -1102,12 +1102,15 @@ var BOOKS = [
     shots:[{s:CDN+"v1794231998/xmuiomfbcnnu9o1yhfvp.jpg",t:"تشكيلة أساور وأعشاش"},
            {s:CDN+"v1794231893/ewop2r6rxqhwgfnstodz.png",t:"كيكة تهنئة"},
            {s:CDN+"v1788198619/nm1dattkqe271lh6ag0d.jpg",t:"بوكس عش البلبل"}],
-    rows:[{a:"١. اختر المنيو",b:"باقة أو طلب بحسب اختيارك"},
-          {a:"٢. أرسل الطلب",b:"التاريخ وعدد الضيوف والتفاصيل"},
-          {a:"٣. نؤكد لك",b:"فريقنا يؤكد ويجهّز الطلب"},
-          {a:"٤. تصلك طازجة",b:"في الوقت المناسب وتغليف يليق"}] }
+    steps:["اختر المنتجات التي ترغب بها من قائمة منتجاتنا.",
+           "تواصل معنا عبر الهاتف أو تطبيق طلبات.",
+           "حدّد الكمية والعنوان المناسب للتوصيل.",
+           "أكّد طلبك وانتظر تجهيز طلبك بعناية.",
+           "يصلك طلبك طازجًا حتى باب منزلك."],
+    closing:"أنوار لبنان.. نحن نهتم بتفاصيل طلبك ليصلك بأفضل جودة. 🧡",
+    rows:[] }
 ];
-var BOOKS_EN = [{"title": "Weddings and Engagements", "kicker": "Weddings & engagements", "kind": "Sweets", "note": "Elegant sweet and savoury tables for your big day.", "desc": "For a wedding or engagement we set up the sweet table: baklava, maamoul and kunafa from the oriental sweets, with wrapped boxes to hand to your guests, and trays of pastries and light savouries served before the sweets. The selection and tray sizes follow your guest count, and everything is prepared from what you choose on the menu.", "rows": null, "shots": ["Assorted oriental sweets", "Lotus kunafa", "Bulbul nest box"]}, {"title": "Corporate Events", "kicker": "Corporate & offices", "kind": "Hospitality", "note": "Breakfast boxes, meeting platters and office catering.", "desc": "For office meetings and events we prepare hospitality boxes and trays: assorted mini manakish, croissants and pies, with Turkish coffee and karak tea, plus assortments of nuts and petit four served with coffee. Quantities and selection are set by the number of guests and the time of your event.", "rows": null, "shots": ["Butter croissant", "Turkish coffee", "Karak tea"]}, {"title": "Birthdays and Parties", "kicker": "Birthdays & parties", "kind": "Cake", "note": "Cakes, pastries and light bites everyone loves.", "desc": "For birthdays we make the cake to order: the shape and design as you ask, and if your idea is different from what is on the menu, tell us and we will make it. The table is completed with pastries, light bites and jelly cups for the children.", "rows": null, "shots": ["Barbie cake", "Masha and the Bear cake", "Cheesecake"]}, {"title": "Family Gatherings", "kicker": "Family time", "kind": "Trays", "note": "Generous trays to share around the table.", "desc": "For family gatherings we prepare trays to share: meshaltet fatir, pizza and plates of assorted pies, with plates of oriental sweets, nuts and pickles. The tray is sized to your number of guests, and you can add anything you like from the menu.", "rows": null, "shots": ["Meshaltet fatir", "Cheese mix pizza", "Harissa plate"]}, {"title": "Ramadan and Eid", "kicker": "Ramadan & Eid", "kind": "Sweets", "note": "Eid sweets and iftar spreads on the tray.", "desc": "In Ramadan and Eid we make Eid sweets by the tray and by the kilo: maamoul with pistachio, walnut and dates, kunafa with Nutella and nuts, Syrian mushabbak, and wrapped assortments to hand to guests. For the table, trays of pastries, pies and pickles from the menu.", "rows": null, "shots": ["Kunafa with Nutella and nuts", "Syrian mushabbak", "Pistachio sweets assortment"]}, {"title": "Special Orders", "kicker": "Your way", "kind": "Cake", "note": "Tell us what you need and we will make it.", "desc": "If your occasion or design is not on the list, tell us the idea: a particular cake design or colours, a name or a congratulation plaque, a chocolate assortment for gifts, or a tray in a specific size. We make it to order and confirm every detail with you before we start.", "rows": null, "shots": ["Chocolate mirror cake", "Blue and gold chocolate plate", "Tiffany chocolate"]}, {"title": "Packages", "kicker": "Ready packages", "kind": "Packages", "note": "Choose your tray.", "desc": null, "rows": [{"a": "Classic", "b": "10-15 guests"}, {"a": "Premium", "b": "20-30 guests"}, {"a": "Royal", "b": "40-60 guests"}], "shots": ["Zaatar manakish", "Cheesecake", "Bulbul nest box"]}, {"title": "About Us", "kicker": "The branch", "kind": "Branch", "note": "3 branches, one fresh taste. Pick the closest to you.", "desc": null, "rows": [{"a": "Main branch - Dibba", "b": "0507082056"}, {"a": "Marbah branch", "b": "0527440118"}, {"a": "Al Rifaa branch", "b": "0526808029"}], "shots": ["Main branch - Dibba", "Marbah branch", "Al Rifaa branch"]}, {"title": "How to Order", "kicker": "Ordering", "kind": "Order", "note": "Order at least 24 hours ahead.", "desc": null, "rows": [{"a": "Choose the menu", "b": "A package or your own order"}, {"a": "Send the order", "b": "Date, guest count and details"}, {"a": "We confirm", "b": "Our team confirms and prepares it"}, {"a": "It arrives fresh", "b": "On time, in packaging that fits"}], "shots": ["Bracelet and nest assortment", "Congratulation cake", "Bulbul nest box"]}];
+var BOOKS_EN = [{"title": "Weddings and Engagements", "kicker": "Weddings & engagements", "kind": "Sweets", "note": "Elegant sweet and savoury tables for your big day.", "desc": "For a wedding or engagement we set up the sweet table: baklava, maamoul and kunafa from the oriental sweets, with wrapped boxes to hand to your guests, and trays of pastries and light savouries served before the sweets. The selection and tray sizes follow your guest count, and everything is prepared from what you choose on the menu.", "rows": null, "shots": ["Assorted oriental sweets", "Lotus kunafa", "Bulbul nest box"]}, {"title": "Corporate Events", "kicker": "Corporate & offices", "kind": "Hospitality", "note": "Breakfast boxes, meeting platters and office catering.", "desc": "For office meetings and events we prepare hospitality boxes and trays: assorted mini manakish, croissants and pies, with Turkish coffee and karak tea, plus assortments of nuts and petit four served with coffee. Quantities and selection are set by the number of guests and the time of your event.", "rows": null, "shots": ["Butter croissant", "Turkish coffee", "Karak tea"]}, {"title": "Birthdays and Parties", "kicker": "Birthdays & parties", "kind": "Cake", "note": "Cakes, pastries and light bites everyone loves.", "desc": "For birthdays we make the cake to order: the shape and design as you ask, and if your idea is different from what is on the menu, tell us and we will make it. The table is completed with pastries, light bites and jelly cups for the children.", "rows": null, "shots": ["Barbie cake", "Masha and the Bear cake", "Cheesecake"]}, {"title": "Family Gatherings", "kicker": "Family time", "kind": "Trays", "note": "Generous trays to share around the table.", "desc": "For family gatherings we prepare trays to share: meshaltet fatir, pizza and plates of assorted pies, with plates of oriental sweets, nuts and pickles. The tray is sized to your number of guests, and you can add anything you like from the menu.", "rows": null, "shots": ["Meshaltet fatir", "Cheese mix pizza", "Harissa plate"]}, {"title": "Ramadan and Eid", "kicker": "Ramadan & Eid", "kind": "Sweets", "note": "Eid sweets and iftar spreads on the tray.", "desc": "In Ramadan and Eid we make Eid sweets by the tray and by the kilo: maamoul with pistachio, walnut and dates, kunafa with Nutella and nuts, Syrian mushabbak, and wrapped assortments to hand to guests. For the table, trays of pastries, pies and pickles from the menu.", "rows": null, "shots": ["Kunafa with Nutella and nuts", "Syrian mushabbak", "Pistachio sweets assortment"]}, {"title": "Special Orders", "kicker": "Your way", "kind": "Cake", "note": "Tell us what you need and we will make it.", "desc": "If your occasion or design is not on the list, tell us the idea: a particular cake design or colours, a name or a congratulation plaque, a chocolate assortment for gifts, or a tray in a specific size. We make it to order and confirm every detail with you before we start.", "rows": null, "shots": ["Chocolate mirror cake", "Blue and gold chocolate plate", "Tiffany chocolate"]}, {"title": "Packages", "kicker": "Ready packages", "kind": "Packages", "note": "Choose your tray.", "desc": null, "rows": [{"a": "Classic", "b": "10-15 guests"}, {"a": "Premium", "b": "20-30 guests"}, {"a": "Royal", "b": "40-60 guests"}], "shots": ["Zaatar manakish", "Cheesecake", "Bulbul nest box"]}, {"title": "About Us", "kicker": "The branch", "kind": "Branch", "note": "3 branches, one fresh taste. Pick the closest to you.", "desc": null, "rows": [{"a": "Main branch - Dibba", "b": "0507082056"}, {"a": "Marbah branch", "b": "0527440118"}, {"a": "Al Rifaa branch", "b": "0526808029"}], "shots": ["Main branch - Dibba", "Marbah branch", "Al Rifaa branch"]}, {"title": "How to Order", "kicker": "Ordering", "kind": "Order", "note": "Order at least 24 hours ahead.", "desc": null, "rows": null, "shots": ["Bracelet and nest assortment", "Congratulation cake", "Bulbul nest box"], "steps": ["Choose the products you would like from our product list.", "Contact us by phone or through the Talabat app.", "Set the quantity and the delivery address.", "Confirm your order and let us prepare it with care.", "Your order arrives fresh at your door."], "closing": "Anwar Lebanon.. we look after every detail so your order reaches you at its best."}];
 
 function LANG(){ return document.documentElement.lang === "en" ? "en" : "ar"; }
 function BD(i){
@@ -1124,6 +1127,7 @@ function BD(i){
   var shots = b.shots.map(function(s,k){ return { s: s.s, t: (e.shots && e.shots[k]) || s.t }; });
   return { title:e.title||b.title, kicker:e.kicker||b.kicker, kind:e.kind||b.kind,
            note:e.note||b.note, desc:e.desc||b.desc, rows:rows||b.rows, shots:shots,
+           steps:e.steps||b.steps, closing:e.closing||b.closing,
            cover:b.coverEn||b.cover, c:b.c };
 }
 
@@ -1247,7 +1251,7 @@ function buildBooks(){
       '<div class="pc">' + b.kicker + '</div>' +
       '<div class="pt">' + b.title + '</div>' +
       '<div class="pn">' + b.note + '</div>' +
-      (b.desc ? '' : '<div class="pl">' + b.rows.slice(0,3).map(function(r){ return r.a; }).join(" · ") + '</div>') +
+      (b.desc || !b.rows ? '' : '<div class="pl">' + b.rows.slice(0,3).map(function(r){ return r.a; }).join(" · ") + '</div>') +
       '<div class="pa">أنوار لبنان · المناسبات</div>');
     var front = el("div","face front");
     var cv = el("div","cv");
@@ -1703,7 +1707,9 @@ function norm(s){
 }
 function haystack(d){
   var t = [d.title, d.kicker, d.kind, d.note].join(" ");
-  for (var i = 0; i < d.rows.length; i++) t += " " + d.rows[i].a + " " + (d.rows[i].b || "") + " " + (d.rows[i].d || "");
+  if (d.steps) t += " " + d.steps.join(" ") + " " + (d.closing || "");
+  var _rows = d.rows || [];
+  for (var i = 0; i < _rows.length; i++) t += " " + _rows[i].a + " " + (_rows[i].b || "") + " " + (_rows[i].d || "");
   return norm(t);
 }
 function matches(d){
@@ -2346,7 +2352,14 @@ function fillPanel(d){
   }
   descEl.hidden = true;
   rowsEl.hidden = false;
-  rowsEl.innerHTML = d.rows.map(function(r){
+  if (d.steps && d.steps.length){
+    var nums = ["١","٢","٣","٤","٥","٦","٧","٨"];
+    rowsEl.innerHTML = d.steps.map(function(t, k){
+      return '<li class="step"><b>' + (nums[k] || (k + 1)) + '</b><span>' + t + '</span></li>';
+    }).join("") + (d.closing ? '<li class="step-close">' + d.closing + '</li>' : "");
+    return;
+  }
+  rowsEl.innerHTML = (d.rows || []).map(function(r){
     var detail = r.phone ? '<a class="branch-number" dir="ltr" href="tel:+971' + r.b.slice(1) + '">' + r.b + '</a>' : '<span>' + r.b + '</span>';
     return '<li><b>' + r.a + (r.d ? '<i>' + r.d + '</i>' : '') + '</b>' + detail + '</li>';
   }).join("");
@@ -2770,6 +2783,13 @@ body.gridmode:not(.focus) .book .edge-b{display:none}
 <style id="occDrawer20261231">
 /* 31 Dec (Moo): the burger on this page opened nothing. Same menu items as the site's drawer,
    plus the fullscreen switch, and nothing new in the design language. */
+/* 31 Dec (Moo): the order steps are numbered sentences, and the last line is a closing note */
+.p-rows li.step{display:flex;gap:10px;align-items:baseline;direction:rtl}
+html[lang="en"] .p-rows li.step{direction:ltr}
+.p-rows li.step > b{flex:0 0 auto;font-weight:700;color:var(--ds-red);min-width:1.2em}
+.p-rows li.step > span{flex:1 1 auto}
+.p-rows li.step-close{margin-top:10px;padding-top:12px;border-top:1px solid var(--ds-line-soft);
+  font-size:.86em;line-height:1.7;color:var(--ds-muted)}
 #occDrawer{position:fixed;inset:0;z-index:300;display:none}
 #occDrawer.on{display:block}
 #occDrawer .od-back{position:absolute;inset:0;background:rgba(13,18,16,.45)}
@@ -2798,7 +2818,7 @@ html.embed #occDrawer{display:none!important}
     <nav class="od-list" aria-label="التنقل">
       <a href="./?v=20261231b">الرئيسية</a>
       <a href="./?v=20261231b#branches">الفروع</a>
-      <a class="on" href="./occasions-orbit.html?v=20261231m">المناسبات</a>
+      <a class="on" href="./occasions-orbit.html?v=20261231n">المناسبات</a>
       <a href="./?v=20261231b#social">تابعنا</a>
       <button class="od-fs" id="odFs" type="button"><span id="odFsLbl">ملء الشاشة</span></button>
     </nav>
