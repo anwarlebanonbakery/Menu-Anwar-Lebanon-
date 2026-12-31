@@ -1168,20 +1168,23 @@ picture.pic-avif{display:contents}
 
 
 
-/* ── اسم الهيدر ثابت مع لغة الصفحة (٣١ ديسمبر، مومو) ──
-   «في العربي أنوار لبنان ثابت دايمًا، وفي الإنجليزي Anwar Lebanon، مفيش تقليب».
-   بنلغي أي أنيميشن بيبدّل الاسمين وبنثبّت واحد بس حسب لغة الصفحة.
-   بيطبق على كل الصفحات لأن الملف ده مشترك (الرئيسية، الأقسام، الفروع، تابعنا، المناسبات). */
-html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-ar{
-  display:block!important; opacity:1!important; transform:none!important;
-  animation:none!important; font-family:'El Messiri','Cairo',sans-serif!important; font-weight:700!important;
+/* ── اسم البراند يتبدّل مع هيرو الرئيسية في نفس اللحظة (٣١ ديسمبر، مومو) ──
+   «الاسم يتبدّل عربي/إنجليزي مع كل تغيير في هيرو الرئيسية، نفس التوقيت بالظبط،
+   بنفس نعومة الهيرو (fade ٠.٥ ث)، من غير أي قفزة في المقاس».
+   الاسمين قاعدين فوق بعض في نفس الخلية (grid-area:1/1) فمفيش أي إزاحة،
+   والتبديل بيتحكم فيه JS من نفس دالة تغيير حالة الهيرو (hsGo) — مش مؤقّت تاني.
+   كلاس brand-en-on على <html> = الحالة الإنجليزية ظاهرة. */
+.site-header .brand .bt b.bt-name > .bn{
+  grid-area:1/1; display:block!important; white-space:nowrap;
+  transform:none!important; animation:none!important;
+  transition:opacity .5s ease;
 }
-html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-en{
-  display:none!important; opacity:0!important; animation:none!important;
-}
-html[lang="en"] .site-header .brand .bt b.bt-name > .bn-en{
-  display:block!important; opacity:1!important; transform:none!important; animation:none!important;
-}
-html[lang="en"] .site-header .brand .bt b.bt-name > .bn-ar{
-  display:none!important; opacity:0!important; animation:none!important;
-}
+html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-ar{opacity:1}
+html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-en{opacity:0}
+html[lang="ar"].brand-en-on .site-header .brand .bt b.bt-name > .bn-ar{opacity:0}
+html[lang="ar"].brand-en-on .site-header .brand .bt b.bt-name > .bn-en{opacity:1}
+html[lang="en"] .site-header .brand .bt b.bt-name > .bn-en{opacity:1}
+html[lang="en"] .site-header .brand .bt b.bt-name > .bn-ar{opacity:0}
+html[lang="en"].brand-en-on .site-header .brand .bt b.bt-name > .bn-en{opacity:0}
+html[lang="en"].brand-en-on .site-header .brand .bt b.bt-name > .bn-ar{opacity:1}
+
