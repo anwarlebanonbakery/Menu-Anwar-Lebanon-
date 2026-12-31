@@ -145,7 +145,8 @@
 
   /* ── 4. الردود ─────────────────────────────────────────────── */
   var ORDER_WORDS = /(اطلب|اوردر|أوردر|طلب|توصيل|دليفري|ديليفري|عايز اشتري|اشتري)/;
-  var GREET = /^(اهلا|هلا|هاي|هالو|سلام|السلام عليكم|صباح|مساء|ازيك|ازاي حالك)/;
+  var GREET = /^(اهلا|هلا|هاي|هالو|سلام|السلام عليكم|صباح|مساء|ازيك|ازاي حالك|كيفك|كيف حالك|كيف الحال|شلونك|شخبارك|اخبارك|أخبارك|عامل ايه|عامل إيه|ايه الاخبار|إيه الأخبار|how are you|how r u|hello|hi|hey)/;
+  var SMALLTALK = /(كيفك|كيف حالك|كيف الحال|شلونك|شخبارك|اخبارك|أخبارك|عامل ايه|عامل إيه|ايه الاخبار|إيه الأخبار|ازيك|إزيك|ازاي حالك|how are you|whats up|what's up|sup|كيفكم|شلونكم)/;
   var THANKS = /(شكرا|تسلم|ميرسي|thanks)/;
   var BYE = /(سلام|باي|مع السلامه|يلا باي)/;
   var ASK_CATS = /(عندكم ايه|عندكو ايه|الاقسام|اقسام|المنيو|منيو|القائمه|قائمه|بتعملوا ايه|في ايه|فيه ايه|كل حاجه|كل حاجة)/;
@@ -289,9 +290,8 @@
     /* إيه اللي بتعمله؟ */
     if (CAPS.test(nq)) {
       return {
-        text: 'أنا مساعد ' + SITE_NAME + ' — أجيب من قائمة المنيو فقط: أسعار الأصناف، والأقسام وما تحتويه، والعروض، والفروع.\n' +
-              'مثال: «بكم البقلاوة؟» أو «ماذا يوجد في الحلويات الشرقية؟» أو «اقترح لي شيئًا».\n' +
-              'لا أستقبل طلبات، لكنني أستطيع إعطاءك رقم الفرع.',
+        text: 'أنا مساعد ' + SITE_NAME + ' 😊 شغلتي المنيو: أسعار الأصناف، والأقسام، والعروض، والفروع.\n' +
+              'الموقع مش بيستقبل طلبات، بس أقدر أديك رقم الفرع على طول. تحب نبدأ بإيه — أشهر حاجة عندنا، ولا الأقسام؟',
         chips: [{ label: 'الأقسام', act: { type: 'ask', text: 'الأقسام' } },
                 { label: 'اقترح لي', act: { type: 'ask', text: 'اقترح لي شيئًا' } },
                 { label: 'العروض', act: { type: 'ask', text: 'العروض' } },
@@ -299,17 +299,36 @@
       };
     }
 
-    if (GREET.test(nq) && nq.length < 25 && !ASK_PRICE.test(nq) && !ASK_EXISTS.test(nq)) {
+    if (GREET.test(nq) && nq.length < 40 && !ASK_PRICE.test(nq) && !ASK_EXISTS.test(nq)) {
+      var hiw = [
+        'أهلًا بيك في ' + SITE_NAME + ' 😊 نورت. تحب أبدألك بحاجة حلوة ولا مالح؟',
+        'أهلًا وسهلًا 😄 أنا مساعد ' + SITE_NAME + '. تحب أشوفلك أحلى حاجة عندنا النهاردة، ولا تبدأ بالأقسام؟',
+        'يا هلا بيك 😊 قوللي بس نفسك في إيه — حلو، مالح، ولا حاجة ساقعة؟'
+      ];
       return {
-        text: 'أهلًا بك في ' + SITE_NAME + '. اسألني عن أي صنف أو سعر أو قسم، وسأجيب من قائمة المنيو.\nمثلًا: «بكم البقلاوة؟» أو «ماذا لديكم في الحلويات؟»',
+        text: hiw[Math.floor(Math.random() * hiw.length)],
         chips: startChips(st)
       };
     }
-    if (THANKS.test(nq) && nq.length < 20) return { text: 'العفو. تحت أمرك في أي سؤال عن المنيو.' };
-    if (BYE.test(nq) && nq.length < 20) return { text: 'مع السلامة.' };
+    /* «كيفك» وأخواتها — كلام عادي مش سؤال منيو، فالرد يكون كلام عادي وبعدها سؤال */
+    if (SMALLTALK.test(nq) && nq.length < 40 && !ASK_PRICE.test(nq) && !ASK_EXISTS.test(nq) && !ASK_CATS.test(nq)) {
+      var sm = [
+        'الحمد لله تمام 😄 وإنت؟ تحب أقولك أحلى حاجة عندنا النهاردة، ولا تفضل تشوف الأقسام الأول؟',
+        'تمام الحمد لله 😊 يومك سعيد. أبدألك بإيه — حلويات، معجنات، ولا مشروب؟',
+        'كله تمام 😄 تحت أمرك في أي حاجة من المنيو. تحب أقترحلك حاجة على مزاجك؟'
+      ];
+      return {
+        text: sm[Math.floor(Math.random() * sm.length)],
+        chips: [{ label: 'اقترح لي', act: { type: 'ask', text: 'اقترح لي شيئًا' } },
+                { label: 'الأقسام', act: { type: 'ask', text: 'الأقسام' } },
+                { label: 'العروض', act: { type: 'ask', text: 'العروض' } }]
+      };
+    }
+    if (THANKS.test(nq) && nq.length < 20) return { text: 'العفو 😊 تحت أمرك في أي وقت — تحب أسألك عن حاجة تانية في المنيو؟' };
+    if (BYE.test(nq) && nq.length < 20) return { text: 'مع السلامة 👋 نورت ' + SITE_NAME + '، وتيجي بالهنا.' };
     if (ACK.test(nq)) {
       return {
-        text: 'حسنًا. عن ماذا تريد أن تسأل؟ أستطيع إخبارك بسعر صنف، أو بما في قسم، أو بالعروض.',
+        text: 'تمام 👌 تحب أسألك عن إيه — سعر صنف معيّن، ولا أشوفلك حاجة من قسم، ولا العروض؟',
         chips: [{ label: 'الأقسام', act: { type: 'ask', text: 'الأقسام' } },
                 { label: 'اقترح لي', act: { type: 'ask', text: 'اقترح لي شيئًا' } },
                 { label: 'العروض', act: { type: 'ask', text: 'العروض' } }]
@@ -407,6 +426,25 @@
     var ph = closestScored(st.items, nq, function (x) { return x.p.name; });
     var strongCat = ch.s >= 55 ? ch.it : null;
     var strongProd = ph.s >= 55 ? ph.it : null;
+
+    /* «عندكم X؟»: لو الاسم اللي سأل عنه الزبون مش موجود كله في الصنف،
+       مينفعش نأكد وجوده. «عندكم بيتزا بالأناناس» كانت بترد «ميني بيتزا». */
+    if (ASK_EXISTS.test(nq) && strongProd) {
+      var qWords = nq.replace(/[؟?]/g, ' ').split(/\s+/).filter(function (w) {
+        return w.length >= 3 && !/(عندكم|عندكو|عندکم|عندك|هل|يوجد|تبيعون|تبيعوا|بتقدموا|بتقدمون|تقدمون|متوفر|موجود|فيه|منه|عندنا|3andok|3andoko|do|you|have)/.test(w);
+      });
+      var hay = norm(strongProd.p.name) + ' ' + norm(strongProd.cat.name);
+      var missingW = qWords.filter(function (w) { return hay.indexOf(w) === -1; });
+      if (missingW.length) {
+        var nearX = nearestItems(st, qWords.join(' '), 3);
+        var askedName = String(t || '').replace(/[؟?]/g, '').replace(ASK_EXISTS, '').replace(/^\s+/, '').trim();
+        return {
+          text: 'مفيش عندنا «' + askedName + '» في المنيو 🙈' +
+            (nearX.length ? '\nأقرب حاجة عندنا:\n' + nearX.map(function (x) { return productLine(x.p) + ' (' + x.cat.name + ')'; }).join('\n') + '\nتحب أقولك تفاصيل واحدة منهم؟' : '\nتحب أشوفلك حاجة تانية؟'),
+          chips: catChips(st, 4)
+        };
+      }
+    }
 
     /* أسئلة المتابعة: «وبكام؟» / «فيه منه كيلو؟» / «حاجة تانية زي كده» */
     var anyName = (ph.s >= 30 || ch.s >= 30);
@@ -582,7 +620,7 @@
     }
     /* سؤال مش عن المنيو ومش مفهوم: نرد عليه كلام عادي بدل «مش لاقي» */
     return {
-      text: 'لست متأكدًا من فهم قصدك. أنا أجيب على أسئلة المنيو: سعر صنف، وما في قسم، والعروض، والفروع.\nاسألني مثلًا: «بكم البيتزا؟» أو «ماذا يوجد في الحلويات الشرقية؟» أو «اقترح لي شيئًا».',
+      text: 'مش لاقي إجابة للسؤال ده عندي 🙈 أنا شغال على المنيو: الأسعار، الأقسام، العروض، والفروع.\nتحب أقولك أشهر حاجة عندنا، ولا نبدأ بالأقسام؟',
       chips: [{ label: 'الأقسام', act: { type: 'ask', text: 'الأقسام' } },
               { label: 'اقترح لي', act: { type: 'ask', text: 'اقترح لي شيئًا' } },
               { label: 'العروض', act: { type: 'ask', text: 'العروض' } }]
@@ -728,7 +766,7 @@
   var aiM = null;
   function aiModule() {
     if (aiM) return Promise.resolve(aiM);
-    return import('./menu-bot-ai.js?v=16').then(function (m) { aiM = m; return m; });
+    return import('./menu-bot-ai.js?v=17').then(function (m) { aiM = m; return m; });
   }
 
   function updateUsage(u) {
@@ -801,7 +839,7 @@
         answered = true;
         try { clearTimeout(guard); } catch (e) {}
         var out = reply(text, cat) || {
-          text: 'لست متأكدًا من فهم قصدك. أنا أجيب من قائمة المنيو: سعر صنف، وما في قسم، والعروض، والفروع.\nاسألني مثلًا: «بكم البقلاوة؟» أو «ماذا يوجد في الحلويات الشرقية؟» أو «اقترح لي شيئًا».',
+          text: 'مش لاقي إجابة للسؤال ده عندي 🙈 أنا شغال على المنيو: الأسعار، الأقسام، العروض، والفروع.\nتحب أقولك أشهر حاجة عندنا، ولا نبدأ بالأقسام؟',
           chips: aiChips(st)
         };
         typing(false);
@@ -821,7 +859,7 @@
         if (answered) return;
         answered = true;
         try { useRules(T('المساعد الذكي بطيء دلوقتي — جاوبتك من المنيو على طول.', 'The smart assistant is slow right now — answering you from the menu.')); }
-        catch (e) { typing(false); bubble('لست متأكدًا من فهم قصدك. أسألني عن صنف أو سعر أو قسم.', 'bot'); }
+        catch (e) { typing(false); bubble('معلش، حصلت مشكلة صغيرة عندي 🙈 اسألني تاني عن أي صنف أو سعر أو قسم وأنا أجاوبك.', 'bot'); }
       }, 13000);
       /* سقف زمني للموديل: لو ما ردّش في 9 ثواني، البوت يجاوب من القواعد
          فورًا بدل ما يسيب العميل قدام مؤشر كتابة ما بيخلصش. */
@@ -899,8 +937,8 @@
     if (!greeted) {
       greeted = true;
       bubble(isEn()
-        ? ('Welcome to ' + SITE_NAME_EN + '. Ask me about any item, price or section.')
-        : ('أهلًا بك في ' + SITE_NAME + '. اسألني عن أي صنف أو سعر أو قسم.'), 'bot');
+        ? ('Hey, welcome to ' + SITE_NAME_EN + ' 👋 Ask me about any item, price or section — or just say “surprise me”.')
+        : ('أهلًا بيك في ' + SITE_NAME + ' 👋 أنا مساعد المنيو — اسألني عن أي صنف أو سعر أو قسم، أو قوللي «اقترح لي» وأنا أختارلك.'), 'bot');
       appModule().then(function (m) { setChips(startChips(catalog(m.liveState || {}))); }).catch(function () {});
     }
   }
