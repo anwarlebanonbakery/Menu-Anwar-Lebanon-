@@ -2484,7 +2484,7 @@ function render(){
     var zi = String(Math.round(600 + p.z));
     if (c.zi !== zi){ st.zIndex = zi; c.zi = zi; }
     if (b.cap){
-      var showCap = (S.layout === "grid" && S.focus < 0 && b.active && b.capX != null);
+      var showCap = (S.layout === "grid" && S.focus < 0 && b.active && b.released && b.capX != null);
       if (b.capX != null){
         var cw = b.capW.toFixed(0) + "px";
         if (c.cw !== cw){ b.cap.style.width = cw; c.cw = cw; }
