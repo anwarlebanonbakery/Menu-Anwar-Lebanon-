@@ -2755,21 +2755,30 @@ async function fetchStatsDocs(days) {
     };
   });
 }
+/* اللوحة بتقرأ أرقام الموقع اللي هي مفتوحة عليه: الحي على الحي، والتجربة على التجربة.
+   كده أي تجربة على نسخة التجربة بتتشاف في اللوحة على طول، وأرقام الحي بتفضل نضيفة. */
+function statsSite() {
+  return String(location.hostname || '').toLowerCase().indexOf('anwarlebanonbakery') > -1 ? 'live' : 'test';
+}
+const STATS_SITE = statsSite();
+const STATS_OTHER = STATS_SITE === 'live' ? 'test' : 'live';
 function statsBucket(doc) {
+  const own = doc[STATS_SITE] || {};
+  const other = doc[STATS_OTHER] || {};
   return {
-    visit: doc.live.visit || 0,
-    pv: doc.live.pv || 0,
-    ev: doc.live.ev || {}, cat: doc.live.cat || {}, prod: doc.live.prod || {},
-    q: doc.live.q || {}, lang: doc.live.lang || {}, branch: doc.live.branch || {},
-    book: doc.live.book || {}, view: doc.live.view || {},
-    testVisit: doc.test.visit || 0
+    visit: own.visit || 0,
+    pv: own.pv || 0,
+    ev: own.ev || {}, cat: own.cat || {}, prod: own.prod || {},
+    q: own.q || {}, lang: own.lang || {}, branch: own.branch || {},
+    book: own.book || {}, view: own.view || {},
+    otherVisit: other.visit || 0
   };
 }
 function statsMerge(list) {
-  const out = { visit: 0, pv: 0, ev: {}, cat: {}, prod: {}, q: {}, lang: {}, branch: {}, book: {}, view: {}, testVisit: 0 };
+  const out = { visit: 0, pv: 0, ev: {}, cat: {}, prod: {}, q: {}, lang: {}, branch: {}, book: {}, view: {}, otherVisit: 0 };
   list.forEach(d => {
     const b = statsBucket(d);
-    out.visit += b.visit; out.pv += b.pv; out.testVisit += b.testVisit;
+    out.visit += b.visit; out.pv += b.pv; out.otherVisit += b.otherVisit;
     ['ev', 'cat', 'prod', 'q', 'lang', 'branch', 'book', 'view'].forEach(k => statsAdd(out[k], b[k]));
   });
   return out;
@@ -2813,7 +2822,7 @@ async function loadAnalytics() {
     const docToday = docs.find(d => d.date === today);
     const last7 = docs.filter(d => d.date >= statsDayKey(6));
     const last30 = docs.filter(d => d.date >= statsDayKey(29));
-    const t = statsBucket(docToday || { live: {}, test: {} });
+    const t = statsBucket(docToday || {});
     const w = statsMerge(last7);
     const m = statsMerge(last30);
     const botOpens = (m.ev.open_bot || 0);
@@ -2878,7 +2887,7 @@ async function loadAnalytics() {
       <div class="panel">
         <div class="panel-head"><div><h3>ملاحظات</h3></div></div>
         <div class="dashboard-note">الأرقام دي من عدّادات الموقع نفسه (توقيت الإمارات). للتفاصيل الكاملة — الجهاز، الشبكة، الصفحات، ومنين جت الزيارة — افتح Google Analytics من الزرار اللي فوق.</div>
-        <div class="dashboard-note">نسخة التجربة بتتسجل لوحدها: ${m.testVisit} زيارة تجربة في آخر ٣٠ يوم، ومش داخلة في الأرقام اللي فوق.</div>
+        <div class="dashboard-note">${STATS_SITE === 'live' ? 'الأرقام دي بتاعة الموقع الحي. نسخة التجربة بتتسجل لوحدها ومش داخلة هنا (' + m.otherVisit + ' زيارة تجربة في آخر ٣٠ يوم).' : 'الأرقام دي بتاعة نسخة التجربة (اللي إنت فاتحها دلوقتي). الموقع الحي بيتسجل لوحده (' + m.otherVisit + ' زيارة حي في آخر ٣٠ يوم).'}</div>
       </div>`;
   } catch (err) {
     if (token !== statsLoadToken || !$('#statsBody')) return;
