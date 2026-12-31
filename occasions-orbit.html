@@ -916,7 +916,7 @@ html.tallstack body.focus.stackview #panel{position:absolute;left:clamp(12px,3vw
 html.tallstack body.focus.stackview #panel .p-actions{margin-top:auto;padding-top:14px}
 html.tallstack body.focus.stackview .fnav{position:absolute}
 </style>
-<link rel="stylesheet" href="./overnight-fixes.css?v=20261232c">
+<link rel="stylesheet" href="./overnight-fixes.css?v=20261232d">
 <!-- 31 Dec (Moo): overnight-fixes.css rule 21 locks html,body to 100dvh with overflow:hidden for the
      menu page at >=700px, and because that file loads after this page's own styles it also froze the
      occasions page: no touch scrolling on iPad portrait (820) or landscape (1024). This keeps the
@@ -928,8 +928,16 @@ html.tallstack body.focus.stackview .fnav{position:absolute}
 body.focus{overflow:hidden!important}
 
 /* 31 Dec (Moo): صفحة البوستر في كتاب العروض + حركة تقليب الصفحات */
-.psheet.poster{padding:calc(var(--w)*.03);align-items:center;justify-content:center;background:#fff}
-.psheet.poster img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:calc(var(--w)*.012);box-shadow:0 2px 10px rgba(20,40,30,.14)}
+.psheet.poster{padding:0;overflow:hidden;background:#fff}
+.psheet.poster img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center top;border-radius:0;box-shadow:none}
+/* صفحة الإعلان: العنوان هو البطل — متوسّط رأسيًا، إطار ذهبي رفيع، خط قصير، والسعر صغير تحته */
+.psheet.adpage{padding:calc(var(--w)*.075);align-items:center;justify-content:center;text-align:center}
+.psheet.adpage::before{content:"";position:absolute;inset:calc(var(--w)*.072);border:1px solid rgba(168,112,63,.55);border-radius:calc(var(--w)*.01);pointer-events:none}
+.psheet.adpage .sk{display:none}
+.psheet.adpage .sth{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;margin:0;width:100%;flex-wrap:nowrap}
+.psheet.adpage .st{font-size:calc(var(--w)*.085);line-height:1.24;margin:0;max-width:94%;flex:0 0 auto}
+.psheet.adpage .st::after{content:"";display:block;width:calc(var(--w)*.16);height:1px;background:#a8703f;margin:calc(var(--w)*.05) auto calc(var(--w)*.035)}
+.psheet.adpage .sp{font-size:calc(var(--w)*.05);font-weight:600;color:#8c0f14;margin:0;flex:0 0 auto}
 .book .page1 .psheet, .book .inside .psheet{transition:opacity .17s linear, transform .17s ease}
 .book.turning .page1 .psheet{opacity:.2;transform:translateX(calc(var(--turn,1) * -7%)) scale(.985)}
 .book.turning .inside .psheet{opacity:.2;transform:translateX(calc(var(--turn,1) * -7%)) scale(.985)}
@@ -1313,7 +1321,8 @@ function stepsHTML(b, from, to, withClosing){
 function sheetHTML(p){
   if (!p) return '';
   if (p.img) return '<div class="psheet poster"><img src="' + p.img + '" alt="" loading="lazy" decoding="async"></div>';
-  var out = '<div class="psheet' + (p.big ? ' big' : '') + '">';
+  var adpage = (p.t && !p.rows && !p.desc && !p.steps) ? ' adpage' : '';
+  var out = '<div class="psheet' + (p.big ? ' big' : '') + adpage + '">';
   if (p.k) out += '<div class="sk">' + p.k + '</div>';
   if (p.t && p.p) out += '<div class="sth"><div class="st">' + p.t + '</div><div class="sp">' + p.p + '</div></div>';
   else {
