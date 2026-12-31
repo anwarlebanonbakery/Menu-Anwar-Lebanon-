@@ -424,7 +424,7 @@ a{color:inherit}
 /* 31 Dec (Moo): on iPad portrait the hero band ate the screen - keep it a thin strip there
    so the books get the room. Landscape, phone and desktop keep their own sizes. */
 @media (min-width:700px) and (max-width:1200px) and (orientation:portrait){
-  .pg-hero{height:clamp(92px,11vh,128px)!important;aspect-ratio:auto!important;max-height:none!important;min-height:0!important}
+  .pg-hero{height:clamp(176px,16vh,200px)!important;aspect-ratio:auto!important;max-height:none!important;min-height:0!important}
 }
 .pg-hero img{position:absolute;inset:0;margin:auto;width:auto;height:100%;max-width:100%;object-fit:contain;object-position:center;display:block;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .pg-hero::before{content:"";position:absolute;inset:0;background:url("img/pages/anwar-hero-occasions-v3-2a36dda0.webp") center 60%/cover;filter:blur(36px);opacity:.56;transform:scale(1.07)}
@@ -954,13 +954,13 @@ html.tallstack body.focus.stackview .fnav{position:absolute}
 <section class="theater" aria-label="مسرح الكتب">
 <div id="stage"></div>
 
-<div class="hints">اسحب الكتاب وارميه · دوس عليه يفتح</div>
+<div class="hints">اسحب الكتاب وارمِه · اضغط عليه ليفتح</div>
 
 </section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="tip" id="tip"></div>
 
-<button class="close" id="close" aria-label="اقفل الكتاب" data-en-aria="Close the book">
+<button class="close" id="close" aria-label="أغلق الكتاب" data-en-aria="Close the book">
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l10 10M13 3L3 13" stroke-linecap="round"/></svg>
 </button>
 
@@ -972,14 +972,14 @@ html.tallstack body.focus.stackview .fnav{position:absolute}
   <p class="p-desc" id="pDesc" hidden></p>
   <ul class="p-rows" id="pRows"></ul>
   <div class="p-actions">
-    <a class="btn btn-dark" id="pMenu" href="./?v=20261214f" data-en="See the full menu">شوف المنيو كامل</a>
+    <a class="btn btn-dark" id="pMenu" href="./?v=20261214f" data-en="See the full menu">اعرض المنيو كامل</a>
   </div>
 </aside>
 
 <div class="fnav" id="fnav">
   <span class="fcount" id="fcount" aria-live="polite"></span>
-  <button id="prev" aria-label="اللي قبله" data-en-aria="Previous occasion"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <button id="next" aria-label="اللي بعده" data-en-aria="Next occasion"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3 5 8l5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="prev" aria-label="السابق" data-en-aria="Previous occasion"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="next" aria-label="التالي" data-en-aria="Next occasion"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3 5 8l5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 
 
@@ -1032,7 +1032,7 @@ var BOOKS = [
     rows:[{a:"كيكة الفراولة",b:"كيك"},{a:"كيكة باربي",b:"كيك أطفال"},
           {a:"كيكة ماشا والدب",b:"كيك أطفال"},{a:"تشيز كيك",b:"حلويات غربية"}] },
 
-  { title:"التجمعات العائلية", kicker:"لمة العيلة", kind:"صواني",
+  { title:"التجمعات العائلية", kicker:"اجتماع العائلة", kind:"صواني",
     note:"صواني سخية للمشاركة حول المائدة.",
     cover:"cv-ar-04.webp", coverEn:"cv-en-04.webp",
     c:["#1d5545","#143f35","#f4ecd9"],
@@ -1054,7 +1054,7 @@ var BOOKS = [
     rows:[{a:"معمول بالفستق",b:"معمول"},{a:"كنافة بالنوتيلا والمكسرات",b:"كنافة"},
           {a:"مشبك سوري",b:"حلويات شرقية"},{a:"تشكيلة حلويات بالفستق",b:"تشكيلة"}] },
 
-  { title:"طلبات خاصة", kicker:"على مزاجك", kind:"كيك",
+  { title:"طلبات خاصة", kicker:"بحسب طلبك", kind:"كيك",
     note:"أخبرنا بما تحتاجه وسنحققه لك.",
     cover:"cv-ar-06.webp", coverEn:"cv-en-06.webp",
     c:["#0f3a30","#0a2b23","#f8ecd6"],
@@ -1076,8 +1076,8 @@ var BOOKS = [
           {a:"Premium",b:"٢٠–٣٠ ضيف",d:"كل Classic + مناقيش زعتر + تشيز كيك + تشكيلة حلويات"},
           {a:"Royal",b:"٤٠–٦٠ ضيف",d:"كل Premium + كنافة لايف + تغليف مخصص + توصيل مجاني"}] },
 
-  { title:"عننا", kicker:"الفرع", kind:"الفرع",
-    note:"٣ فروع، وطعم طازج واحد. اختار الأقرب ليك.",
+  { title:"نبذة", kicker:"الفرع", kind:"الفرع",
+    note:"٣ فروع، وطعم طازج واحد. اختر الأقرب إليك.",
     cover:"cv-ar-08.webp", coverEn:"cv-en-08.webp",
     c:["#123a30","#0c2a22","#f6ead2"],
     shots:[{s:"https://res.cloudinary.com/equ8tj7v/image/upload/v1796663470/fhgfcq6jwlintohufvrv.jpg",t:"الفرع الرئيسي - دبا"},
@@ -1094,10 +1094,10 @@ var BOOKS = [
     shots:[{s:CDN+"v1794231998/xmuiomfbcnnu9o1yhfvp.jpg",t:"تشكيلة أساور وأعشاش"},
            {s:CDN+"v1794231893/ewop2r6rxqhwgfnstodz.png",t:"كيكة تهنئة"},
            {s:CDN+"v1788198619/nm1dattkqe271lh6ag0d.jpg",t:"بوكس عش البلبل"}],
-    rows:[{a:"١. اختار المنيو",b:"باقة أو طلب على مزاجك"},
-          {a:"٢. ابعت الطلب",b:"التاريخ وعدد الضيوف والتفاصيل"},
-          {a:"٣. بنأكدلك",b:"فريقنا يأكد ويجهّز الطلب"},
-          {a:"٤. توصلك طازة",b:"في الوقت المظبوط وتغليف يليق"}] }
+    rows:[{a:"١. اختر المنيو",b:"باقة أو طلب بحسب اختيارك"},
+          {a:"٢. أرسل الطلب",b:"التاريخ وعدد الضيوف والتفاصيل"},
+          {a:"٣. نؤكد لك",b:"فريقنا يؤكد ويجهّز الطلب"},
+          {a:"٤. تصلك طازجة",b:"في الوقت المناسب وتغليف يليق"}] }
 ];
 var BOOKS_EN = [{"title": "Weddings and Engagements", "kicker": "Weddings & engagements", "kind": "Sweets", "note": "Elegant sweet and savoury tables for your big day.", "desc": "For a wedding or engagement we set up the sweet table: baklava, maamoul and kunafa from the oriental sweets, with wrapped boxes to hand to your guests, and trays of pastries and light savouries served before the sweets. The selection and tray sizes follow your guest count, and everything is prepared from what you choose on the menu.", "rows": null, "shots": ["Assorted oriental sweets", "Lotus kunafa", "Bulbul nest box"]}, {"title": "Corporate Events", "kicker": "Corporate & offices", "kind": "Hospitality", "note": "Breakfast boxes, meeting platters and office catering.", "desc": "For office meetings and events we prepare hospitality boxes and trays: assorted mini manakish, croissants and pies, with Turkish coffee and karak tea, plus assortments of nuts and petit four served with coffee. Quantities and selection are set by the number of guests and the time of your event.", "rows": null, "shots": ["Butter croissant", "Turkish coffee", "Karak tea"]}, {"title": "Birthdays and Parties", "kicker": "Birthdays & parties", "kind": "Cake", "note": "Cakes, pastries and light bites everyone loves.", "desc": "For birthdays we make the cake to order: the shape and design as you ask, and if your idea is different from what is on the menu, tell us and we will make it. The table is completed with pastries, light bites and jelly cups for the children.", "rows": null, "shots": ["Barbie cake", "Masha and the Bear cake", "Cheesecake"]}, {"title": "Family Gatherings", "kicker": "Family time", "kind": "Trays", "note": "Generous trays to share around the table.", "desc": "For family gatherings we prepare trays to share: meshaltet fatir, pizza and plates of assorted pies, with plates of oriental sweets, nuts and pickles. The tray is sized to your number of guests, and you can add anything you like from the menu.", "rows": null, "shots": ["Meshaltet fatir", "Cheese mix pizza", "Harissa plate"]}, {"title": "Ramadan and Eid", "kicker": "Ramadan & Eid", "kind": "Sweets", "note": "Eid sweets and iftar spreads on the tray.", "desc": "In Ramadan and Eid we make Eid sweets by the tray and by the kilo: maamoul with pistachio, walnut and dates, kunafa with Nutella and nuts, Syrian mushabbak, and wrapped assortments to hand to guests. For the table, trays of pastries, pies and pickles from the menu.", "rows": null, "shots": ["Kunafa with Nutella and nuts", "Syrian mushabbak", "Pistachio sweets assortment"]}, {"title": "Special Orders", "kicker": "Your way", "kind": "Cake", "note": "Tell us what you need and we will make it.", "desc": "If your occasion or design is not on the list, tell us the idea: a particular cake design or colours, a name or a congratulation plaque, a chocolate assortment for gifts, or a tray in a specific size. We make it to order and confirm every detail with you before we start.", "rows": null, "shots": ["Chocolate mirror cake", "Blue and gold chocolate plate", "Tiffany chocolate"]}, {"title": "Packages", "kicker": "Ready packages", "kind": "Packages", "note": "Choose your tray.", "desc": null, "rows": [{"a": "Classic", "b": "10-15 guests"}, {"a": "Premium", "b": "20-30 guests"}, {"a": "Royal", "b": "40-60 guests"}], "shots": ["Zaatar manakish", "Cheesecake", "Bulbul nest box"]}, {"title": "About Us", "kicker": "The branch", "kind": "Branch", "note": "3 branches, one fresh taste. Pick the closest to you.", "desc": null, "rows": [{"a": "Main branch - Dibba", "b": "0507082056"}, {"a": "Marbah branch", "b": "0527440118"}, {"a": "Al Rifaa branch", "b": "0526808029"}], "shots": ["Main branch - Dibba", "Marbah branch", "Al Rifaa branch"]}, {"title": "How to Order", "kicker": "Ordering", "kind": "Order", "note": "Order at least 24 hours ahead.", "desc": null, "rows": [{"a": "Choose the menu", "b": "A package or your own order"}, {"a": "Send the order", "b": "Date, guest count and details"}, {"a": "We confirm", "b": "Our team confirms and prepares it"}, {"a": "It arrives fresh", "b": "On time, in packaging that fits"}], "shots": ["Bracelet and nest assortment", "Congratulation cake", "Bulbul nest box"]}];
 
@@ -2180,7 +2180,7 @@ function toast(msg){
   toastT = setTimeout(function(){ toastEl.classList.remove("on"); }, 1900);
 }
 var tipEl = document.getElementById("tip");
-var THROWS = ["رمية حلوة.", "بيرجع تاني.", "الجاذبية اختيارية."];
+var THROWS = ["رمية رائعة.", "سيعود مرة أخرى.", "الجاذبية اختيارية."];
 
 function pick(x, y){
   var best = -1, bestD = 1e9;
@@ -2788,7 +2788,7 @@ html.embed #occDrawer{display:none!important}
     <nav class="od-list" aria-label="التنقل">
       <a href="./?v=20261231b">الرئيسية</a>
       <a href="./?v=20261231b#branches">الفروع</a>
-      <a class="on" href="./occasions-orbit.html?v=20261231c">المناسبات</a>
+      <a class="on" href="./occasions-orbit.html?v=20261231e">المناسبات</a>
       <a href="./?v=20261231b#social">تابعنا</a>
       <button class="od-fs" id="odFs" type="button"><span id="odFsLbl">ملء الشاشة</span></button>
     </nav>
