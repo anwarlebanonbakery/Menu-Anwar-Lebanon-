@@ -2594,9 +2594,20 @@ function branchOpenState(hours) {
 }
 /* صور الفروع بقت صح في البيانات نفسها (٣١ ديسمبر) — الجدول المؤقت اتشال
    عشان ما يبدلش الصور تاني. */
+/* ── تصحيح صور الفروع (مؤقت) ──────────────────────────────────────────
+   صورتي «فرع مربح» و«الرفاعة» متبادلتين في بيانات لوحة التحكم (Firestore)،
+   والصفحة الحية بتقرا الفرعين من هناك مش من pages.json. فبنعرض صورة كل فرع
+   الصح هنا لحد ما يتصلحوا من اللوحة نفسها، وبعدها الجدول ده يتشال.
+   مربوط بنص رابط الصورة، فلو صورة اتغيّرت في اللوحة الجدول مش بيلمسها. */
+const BRANCH_PHOTO_FIX = {
+  'https://res.cloudinary.com/equ8tj7v/image/upload/v1796663497/n1biamrzanbwowjgpjpx.png':
+    'https://res.cloudinary.com/equ8tj7v/image/upload/v1796663549/xmtrmktryeouothxybux.png',
+  'https://res.cloudinary.com/equ8tj7v/image/upload/v1796663549/xmtrmktryeouothxybux.png':
+    'https://res.cloudinary.com/equ8tj7v/image/upload/v1796663497/n1biamrzanbwowjgpjpx.png'
+};
 function branchPhoto(b) {
   const own = String((b && b.image) || '').trim();
-  return own;
+  return own ? (BRANCH_PHOTO_FIX[own] || own) : '';
 }
 /* كارت الفرع زي ما هو: الصورة على جنب، والاسم والهاتف والأزرار على الجنب التاني.
    اللي اتضاف جوه نفس الكارت: الساعات بخط كبير، وخريطة صغيرة، والأزرار بقت أصغر
