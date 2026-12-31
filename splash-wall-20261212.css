@@ -1,0 +1,46 @@
+/* splash-wall-20261212.css — حيطة صور المنتجات على شاشة البداية (١٢ ديسمبر) */
+/* الحيطة بقت خلفية شاشة البداية، فسلايدر صور الأقسام بيتشال هنا */
+#kioskStartOverlay #ksSlides{ display:none !important }
+
+/* مقاس الفاصل بين الصور: ٦ بكسل على الموبايل، ويكبر بالتناسب مع حجم الصورة */
+:root{ --ks-gap:6px }
+@media (min-width:600px){ :root{ --ks-gap:8px } }
+@media (min-width:1024px){ :root{ --ks-gap:10px } }
+
+.ks-wall{
+  /* الحيطة كلها متلفلفة كسطح واحد: الحيطة أكبر ١.٥× ومتمركزة، فمفيش أي ركن فاضي
+     بعد اللف. الميل موجب (مع عقارب الساعة) عشان الأعمدة تطلع مايلة زي "/" */
+  position:absolute; top:50%; left:50%; width:150%; height:150%;
+  transform:translate(-50%,-50%) rotate(var(--ks-tilt,12deg));
+  z-index:0; display:flex; gap:var(--ks-gap); overflow:hidden;
+  background:#123a30;            /* الفواصل تبان أخضر غامق، مش أبيض */
+  opacity:0; transition:opacity .9s ease; pointer-events:none;
+}
+.ks-wall.is-ready{ opacity:1 }
+.ks-wall-col{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; overflow:hidden }
+.ks-wall-strip{ display:flex; flex-direction:column; gap:var(--ks-gap); will-change:transform; animation:ksWallUp linear infinite }
+.ks-wall-col.alt .ks-wall-strip{ animation-name:ksWallDown }
+.ks-wall-strip img{
+  width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; display:block;
+  border:0; outline:0; border-radius:8px; background:#123a30;
+}
+/* المسافة اللي الشريط بيلف عليها بتيجي من JS بالبكسل (--shift) = طول مجموعة
+   صور كاملة بالظبط، عشان اللوب ميلفّش ناقص أو زيادة بكسل واحد */
+@keyframes ksWallUp{ from{ transform:translate3d(0,0,0) } to{ transform:translate3d(0,var(--shift,-50%),0) } }
+@keyframes ksWallDown{ from{ transform:translate3d(0,var(--shift,-50%),0) } to{ transform:translate3d(0,0,0) } }
+
+/* حجاب أقوى: الكلام الأبيض لازم يفضل مقروء فوق الصور */
+#kioskStartOverlay .ks-veil{
+  background:linear-gradient(180deg, rgba(5,16,11,.72) 0%, rgba(5,16,11,.60) 45%, rgba(5,16,11,.78) 100%) !important;
+  /* الغامق بيظهر مع الحيطة بالظبط: صورة الفريم الأول (الـposter) فيها الغامق جوّاها،
+     فلو الغامق اتفرض عليها كمان كانت أول لحظة هتبان أغمق من الشاشة المستقرة.
+     فالغامق بيبدأ شفاف وبيطلع مع الحيطة في نفس الـ0.9 ثانية. */
+  opacity:0; transition:opacity .9s ease;
+}
+#kioskStartOverlay:has(#ksWall.is-ready) .ks-veil{ opacity:1 }
+}
+#kioskStartOverlay .ks-content{ position:relative; z-index:3 }
+
+@media (prefers-reduced-motion: reduce){
+  .ks-wall-strip{ animation:none !important; transform:none !important }
+}

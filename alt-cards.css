@@ -1,0 +1,10 @@
+/* alt-cards.css — بديل (ب): صورة أكبر + اسم وسعر بخط أكبر، من غير أي بوكسات أو تغيير في التركيبة */
+#view-inner .prod-card .prod-img-wrap{
+  aspect-ratio:4 / 3 !important; min-height:0 !important;
+}
+#view-inner .prod-card .prod-name,
+#view-inner .prod-card.wide .prod-name{
+  font-size:18px !important; line-height:1.28 !important;
+}
+#view-inner .prod-card .prod-price-row{ font-size:16px !important }
+#view-inner .prod-card .prod-price{ font-size:18px !important; font-weight:900 !important }

@@ -1,0 +1,63 @@
+/* ══════════════════════════════════════════════════════════════
+   admin-layout.css — تعديلات تخطيط لوحة التحكم (7 ديسمبر 2026)
+   1) زرار البوت (وشات البوت) على اليمين بدل الشمال
+   2) شريط الحفظ/النشر ثابت تحت الشاشة وهو بيعمل scroll
+   ملف مستقل عشان مفيش داعي نلمس ملفات تانية.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 1) البوت يمين ─────────────────────────────────────────────
+   الشريط الجانبي في اللوحة نفسه على اليمين، وعرضه بيتغير (272px
+   مفتوح / 0 مطوي / شريط علوي على الموبايل). عشان كده admin-bot.js
+   بيقيس مكان الشريط ويحط الرقم في --abot-right، والزرار واللوحة
+   بيقعدوا على يمين المحتوى على طول من غير ما يغطوا الشريط.
+   لو المتغير مش موجود (لسه ما اتحسبش) بيرجع لـ 18px. */
+.anwar-abot-btn,
+.anwar-abot-panel {
+  left: auto !important;
+  right: var(--abot-right, 18px) !important;
+}
+.anwar-abot-panel {
+  width: min(400px, calc(100vw - 24px)) !important;
+}
+
+/* ── 2) شريط الحفظ ثابت ────────────────────────────────────────
+   #adminOverlay .content هو اللي بيعمل scroll، فالشريط بيلتصق
+   تحت الشاشة وبيفضل ظاهر لحد آخر الصفحة، وآخر حقل بيبقى فوقه
+   (الشريط في آخر التدفق مش فوق حقل). */
+#adminOverlay .content .hs2-actions,
+#adminOverlay #siteSettingsMount .settings-actions {
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 40;
+  background: var(--card, #fff);
+  border-top: 1px solid var(--line, rgba(0, 0, 0, .08));
+  box-shadow: 0 -10px 20px -14px rgba(20, 31, 25, .22);
+  padding-top: 12px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+}
+
+/* الـ .content سايب padding تحت (50/48/40/32px حسب المقاس) فبيسيب
+   فراغ تحت الشريط. بنشيله بس في الصفحات اللي فيها شريط حفظ عشان
+   الشريط يبقى ملزوق في آخر الشاشة. */
+#adminOverlay#adminOverlay #appRoot.show > .main .content:has(.hs2-actions),
+#adminOverlay#adminOverlay #appRoot.show > .main .content:has(#siteSettingsMount .settings-actions) {
+  padding-bottom: 0 !important;
+}
+
+@media (max-width: 650px) {
+  #adminOverlay .content .hs2-actions .btn,
+  #adminOverlay #siteSettingsMount .settings-actions .btn {
+    flex: 1;
+    justify-content: center;
+  }
+  /* على الموبايل أزرار الشريط بتاخد العرض كله، فالبوت بيطلع فوق
+     الشريط بدل ما يقعد على زرار الحفظ. */
+  #adminOverlay:has(.content .hs2-actions) .anwar-abot-btn,
+  #adminOverlay:has(#siteSettingsMount .settings-actions) .anwar-abot-btn {
+    bottom: 84px !important;
+  }
+  #adminOverlay:has(.content .hs2-actions) .anwar-abot-panel,
+  #adminOverlay:has(#siteSettingsMount .settings-actions) .anwar-abot-panel {
+    bottom: 136px !important;
+  }
+}

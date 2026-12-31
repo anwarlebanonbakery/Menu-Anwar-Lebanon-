@@ -1,0 +1,191 @@
+/* أنوار لبنان — language switch and the English typesetting.
+   Everything here is scoped to html[lang="en"] or to the switch itself, so the
+   Arabic site renders exactly as it did before. */
+
+/* ── the switch, next to the menu button ── */
+.lang-toggle{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:44px; height:44px; touch-action:manipulation; padding:0 10px;
+  border-radius:999px;
+  border:1px solid rgba(23,70,72,.22);
+  background:#fff;
+  color:#174648;
+  font:700 12.5px/1 'Cairo',system-ui,sans-serif;
+  letter-spacing:.04em;
+  cursor:pointer;
+  transition:border-color .2s, background .2s, color .2s, box-shadow .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.lang-toggle:hover{ border-color:rgba(254,199,78,.85); box-shadow:0 0 0 3px rgba(254,199,78,.16); }
+.lang-toggle:active{ opacity:.88; }
+.lang-toggle:focus-visible{ outline:none; border-color:#FEC74E; box-shadow:0 0 0 3px rgba(254,199,78,.35); }
+.lang-toggle[lang="ar"]{ font-family:'Aref Ruqaa','Cairo',serif; font-size:15px; padding:0 11px; }
+
+/* keep the header's left cluster tidy on the small screen */
+@media (max-width:600px){
+  .lang-toggle{ padding:0 8px; font-size:11.5px; }
+}
+
+/* ── English ── */
+html[lang="en"] body{ direction:ltr; }
+html[lang="en"] [dir="rtl"],
+html[lang="en"] [data-ar]{ direction:rtl; unicode-bidi:isolate; }
+
+/* Latin type: no calligraphic Arabic face, tighter display tracking */
+html[lang="en"] h1,
+html[lang="en"] h2,
+html[lang="en"] h3,
+html[lang="en"] h4,
+html[lang="en"] .pg-sc h3,
+html[lang="en"] .pg-rq h2,
+html[lang="en"] .pg-copy h1,
+html[lang="en"] .hero-title,
+html[lang="en"] .promo-line{
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif !important;
+  font-weight:700 !important;
+  letter-spacing:-.012em;
+  line-height:1.22;
+}
+html[lang="en"] .sh-nav a{ letter-spacing:.005em; }
+html[lang="en"] .ds-btn,
+html[lang="en"] button,
+html[lang="en"] input,
+html[lang="en"] textarea{ font-family:'Cairo',system-ui,sans-serif; }
+
+/* Latin runs read better a touch wider in the small caps labels */
+html[lang="en"] .pg-hd,
+html[lang="en"] .pg-bsub{ letter-spacing:.01em; }
+
+/* English header fits the same bar without crowding the brand */
+@media (max-width:600px){
+  html[lang="en"] .sh-nav{ gap:2px !important; }
+  html[lang="en"] .sh-nav a{ font-size:11px !important; padding:4px 5px !important; }
+}
+@media (max-width:430px){
+  html[lang="en"] .brand .bt{ display:none !important; }
+}
+
+/* الرأس على الموبايل: الزر الجديد خد مساحة، فالناف بار بيتظبط والاسم بيتشال تحت ٤٨٠px في اللغتين */
+@media (max-width:600px){
+  .sh-nav{ gap:0 !important; }
+  .sh-nav a{ font-size:11px !important; padding:4px 5px !important; }
+  .site-header .sh-left{ gap:6px !important; }
+}
+@media (max-width:480px){
+  .site-header .brand .bt{ display:none !important; }
+}
+
+/* وصف الصنف: الاتجاه والمحاذاة صريحين لكل لغة، مش موروثين من الكارت */
+#pd-desc-block,
+#pd-desc-block .pd-desc,
+#pd-desc-block .pd-details,
+#pd-desc-block .pd-details li{ text-align:start; }
+html[lang="ar"] #pd-desc-block,
+html[lang="ar"] #pd-desc-block .pd-desc,
+html[lang="ar"] #pd-desc-block .pd-details,
+html[lang="ar"] #pd-desc-block .pd-details li{ direction:rtl; text-align:right !important; }
+html[lang="en"] #pd-desc-block,
+html[lang="en"] #pd-desc-block .pd-desc,
+html[lang="en"] #pd-desc-block .pd-details,
+html[lang="en"] #pd-desc-block .pd-details li{ direction:ltr; text-align:left !important; }
+html[lang="en"] #pd-desc-block .pd-details li{ padding-inline-start:17px; padding-inline-end:0; }
+html[lang="en"] #pd-desc-block .pd-details li::before{ inset-inline-start:0; inset-inline-end:auto; }
+
+/* ══ El Messiri — the Arabic text face, self-hosted (١٠ ديسمبر) ══════════
+   One variable file (wght 400–700) per subset, same origin, preloaded from
+   index.html, so the Arabic page does not wait on a third-party font host
+   and does not shift when the font arrives. 22 KB arabic + 24 KB latin. */
+@font-face{
+  font-family:'El Messiri';font-style:normal;font-weight:400 700;font-display:swap;
+  src:url('./fonts/el-messiri-arabic.woff2') format('woff2');
+  unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face{
+  font-family:'El Messiri';font-style:normal;font-weight:400 700;font-display:swap;
+  src:url('./fonts/el-messiri-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+/* ══ Rakkas — display face for the Arabic hero sentence only (١٠ ديسمبر) ══
+   Rakkas ships one weight (400). Applied with font-weight:400 and
+   font-synthesis off so the browser never fakes a bold; the display size
+   carries it. Small Arabic text (card names, chips, counters, nav) stays on
+   El Messiri/Cairo because a display face at 12–17px reads badly. */
+/* == Katibeh - the Arabic banner heading (10 Dec, Moo's pick) =============
+   Katibeh is a display naskh, one weight 400. Moo picked it because its
+   letters are wide and long by nature: it fills the band at a sensible size
+   instead of being scaled up. Measured at 100px: longest line 638px with
+   93px ink, against Rakkas 617px with 112px ink, so Katibeh is ~24% wider at
+   the same ink height. */
+/* == Amiri - the Arabic banner heading (10 Dec, Moo's pick) ===============
+   Amiri is a classical naskh with 400 and 700. Both weights share the same
+   advance widths (measured: longest line 903.8px at 100px in either), so the
+   weight only changes the stroke; 700 carries a headline at this size where
+   400 goes thin. Ink is 1.59x the em, so the line box needs line-height 1.55
+   to keep the descenders off the small line under it. */
+/* ══ Arabic type scale ═════════════════════════════════════════════════════
+   Measured ١٠ ديسمبر at 820px: the Arabic boxes were already the same width
+   as the English ones (band 820, grid 820, cards 175.9 at the same x), so
+   nothing was "narrow" in the layout. The Arabic was small because it was
+   inheriting Latin-first stacks (Figtree / Aref Ruqaa) and falling back to
+   the device face, which draws Arabic glyphs small at the same px.
+   This block gives the Arabic page a designed Arabic family and sizes it
+   optically against the Latin page. Scoped to html[lang="ar"]: English is
+   untouched. Arabic never gets letter-spacing (it breaks the joins). */
+html[lang="ar"] #page-menu #view-home .home-promo-band .hpb-title{
+  /* Rakkas: display face, one weight only. font-weight 400 صريح + font-synthesis
+     off عشان المتصفح ما يصنّعش bold مزيف. المقاس ٤٦px و line-height ١.٣٥ بيخلّوا
+     صندوق السطر ٦٢px زي El Messiri بالظبط، فالشريط والمسافات ما بيتغيّروش،
+     والحبر أتقل ٢٢٪ (57.2px مقابل 47px) فالوزن البصري بيتحسّن. */
+  font-family:'El Messiri','Cairo',sans-serif !important;
+  font-weight:700 !important;
+  font-synthesis:none !important;
+  /* رجعنا للمقاس اللي Moo قبله (٨.٣vw = ٦٨px عند ٨٢٠، ٣٢px عند ٣٩٠).
+     التكبير لـ ١٤.١٥vw طلع «ضخم» بصرياً: Rakkas ضيّق بطبيعته، فتكبير
+     المقاس بيطوّل السطر بدل ما يخلي الحرف نفسه عريض. الحل الصح هو خط
+     عريض طبيعياً بنفس المقاس، مش مقاس أكبر. */
+  /* El Messiri 700 (the heaviest the variable file carries) at 4.4vw:
+     36.1px at 820 and 17.2px at 390, smaller than the Amiri 45.1px it
+     replaces. El Messiri is a wide face: the longest line (لحظة حلوة تستحق
+     أن تُحكى, 1232px per 100px) lands at 445px of 764 (58.2%) and 212px of
+     362 (58.5%), so it still carries the band at a smaller size.
+     line-height 1.4 keeps a 51px box at 820 and the band at its 136/88. */
+  font-size:clamp(16px,4.4vw,58px) !important;
+  line-height:1.4 !important;
+  letter-spacing:normal !important;
+}
+html[lang="ar"] #page-menu #view-home .home-promo-band .hpb-line{
+  font-family:'El Messiri','Cairo',sans-serif !important;
+  font-weight:600 !important;
+  font-size:clamp(15px,1.95vw,18px) !important;
+  line-height:1.7 !important;
+  letter-spacing:normal !important;
+}
+html[lang="ar"] #homeGrid .hg-card .name{
+  font-family:'El Messiri','Cairo',sans-serif !important;
+  font-weight:600 !important;
+  font-size:17px !important;
+  line-height:1.45 !important;
+  letter-spacing:normal !important;
+}
+html[lang="ar"] #homeGrid .hg-card .price.hg-count{
+  font-family:'El Messiri','Cairo',sans-serif !important;
+  font-weight:400 !important;
+  font-size:14.5px !important;
+  line-height:1.6 !important;
+  letter-spacing:normal !important;
+}
+html[lang="ar"] #view-home .hb-chip{
+  font-family:'El Messiri','Cairo',sans-serif !important;
+  font-weight:600 !important;
+  font-size:17px !important;
+  letter-spacing:normal !important;
+}
+html[lang="ar"] .site-header .sh-nav{ font-family:'El Messiri','Cairo',sans-serif !important; letter-spacing:normal !important; }
+html[lang="ar"] .site-header .sh-nav a{ font-weight:600; }
+@media (max-width:600px){
+  html[lang="ar"] #homeGrid .hg-card .name{ font-size:12.5px !important; }
+  html[lang="ar"] #homeGrid .hg-card .price.hg-count{ font-size:11px !important; }
+  html[lang="ar"] #view-home .hb-chip{ font-size:15px !important; }
+}
