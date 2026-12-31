@@ -2382,7 +2382,7 @@ function sitePagesKnown() {
 const PAGE_HERO_ART = avifDeep({
   branches: 'img/pages/anwar-hero-branches-1600x679-b082792a.jpg',
   catering: 'img/pages/anwar-hero-occasions-1600x680-v2-d35cb966.webp',
-  social: 'img/pages/anwar-hero-social-1600x680-428e00ae.webp'
+  social: 'img/pages/anwar-hero-social-1600x680-491561c0.webp'
 });
 const PAGE_HERO_NOCOPY = { catering: true };
 /* نفس مقاسات هيرو المناسبات: شريط عريض 2400×240 على الديسكت، وصورة 1600×680 على
@@ -2390,10 +2390,10 @@ const PAGE_HERO_NOCOPY = { catering: true };
    طريق media query في <picture> واللغة عن طريق AnwarI18n.lang. (١٣ ديسمبر) */
 const PAGE_HERO_SET = {
   social: {
-    ar: { wide: 'img/pages/anwar-hero-social-wide-2400x240-e0ff7675.webp',
-          narrow: 'img/pages/anwar-hero-social-1600x680-428e00ae.webp' },
-    en: { wide: 'img/pages/anwar-hero-social-en-wide-2400x240-5b7212c6.webp',
-          narrow: 'img/pages/anwar-hero-social-en-1600x680-41126b91.webp' }
+    ar: { wide: 'img/pages/anwar-hero-social-wide-2400x240-4ab95332.webp',
+          narrow: 'img/pages/anwar-hero-social-1600x680-491561c0.webp' },
+    en: { wide: 'img/pages/anwar-hero-social-en-wide-2400x240-90c4469f.webp',
+          narrow: 'img/pages/anwar-hero-social-en-1600x680-70842d48.webp' }
   }
 };
 function heroLangIsEn() {
