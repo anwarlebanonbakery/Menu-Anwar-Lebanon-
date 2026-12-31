@@ -2374,7 +2374,7 @@ function fillPanel(d){
   descEl.hidden = true;
   rowsEl.hidden = false;
   if (d.steps && d.steps.length){
-    var nums = ["١","٢","٣","٤","٥","٦","٧","٨"];
+    var nums = LANG() === "en" ? ["1","2","3","4","5","6","7","8"] : ["١","٢","٣","٤","٥","٦","٧","٨"];
     rowsEl.innerHTML = d.steps.map(function(t, k){
       return '<li class="step"><b>' + (nums[k] || (k + 1)) + '</b><span>' + t + '</span></li>';
     }).join("") + (d.closing ? '<li class="step-close">' + d.closing + '</li>' : "");
@@ -2852,7 +2852,7 @@ html.embed #occDrawer{display:none!important}
     <nav class="od-list" aria-label="التنقل">
       <a href="./?v=20261231b">الرئيسية</a>
       <a href="./?v=20261231b#branches">الفروع</a>
-      <a class="on" href="./occasions-orbit.html?v=20261231r">المناسبات</a>
+      <a class="on" href="./occasions-orbit.html?v=20261231s">المناسبات</a>
       <a href="./?v=20261231b#social">تابعنا</a>
       <button class="od-fs" id="odFs" type="button"><span id="odFsLbl">ملء الشاشة</span></button>
     </nav>
