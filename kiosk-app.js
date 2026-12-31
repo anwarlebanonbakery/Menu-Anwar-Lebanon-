@@ -144,6 +144,51 @@ const REPO_CAT_IMAGES = {
 function repoCatSlug(cat) {
   return REPO_CAT_IMAGES[String((cat && cat.name) || '').trim()] || '';
 }
+/* ── صور الأقسام بالإنجليزي (١ يناير ٢٠٢٧) ──
+   نفس رسمة كل قسم بالظبط — نفس الأخضر ونفس العنوان في مكانه — بس العنوان إنجليزي
+   جوّه الصورة نفسها، مش مكتوب فوقها. ملفات مستقلة جانب العربية في img/cat،
+   والعربي ما بيتغيّرش خالص ولا بيتحمّل أي ملف إنجليزي وهو في وضع العربي. */
+const CAT_ART_EN = {
+  'الحلويات الشرقية': 'oriental',
+  'فطائر ومعجنات': 'fatayer',
+  'قوالب الكيك': 'cakes',
+  'حلويات غربية': 'western',
+  'تشكيلة شوكولاتة': 'chocolate',
+  'البيتزا': 'pizza',
+  'فطير مشلتت': 'feteer',
+  'نواشف': 'nawashif',
+  'المكسرات': 'nuts',
+  'المشروبات والتحلية': 'drinks'
+};
+function catArtIsEn() {
+  try { if (window.AnwarI18n && window.AnwarI18n.lang) return window.AnwarI18n.lang === 'en'; } catch (e) {}
+  return document.documentElement.lang === 'en';
+}
+function catArtEnUrl(cat, kind) {
+  const slug = CAT_ART_EN[String((cat && cat.name) || '').trim()];
+  return slug ? `img/cat/${slug}-en-${kind === 'banner' ? '2200x934' : '500x375'}.webp` : '';
+}
+function catCardArUrl(cat) {
+  const slug = repoCatSlug(cat);
+  return slug ? avifUrl(`img/cat/${slug}-500x375.webp`) : cldOptimize((cat && cat.imageUrl) || '', 500);
+}
+function catBannerArUrl(cat) {
+  const slug = repoCatSlug(cat);
+  return slug ? avifUrl(`img/cat/${slug}-2200x934.webp`) : cldOptimize((cat && (cat.bannerImageUrl || cat.imageUrl)) || '', 900);
+}
+/* أول ما اللغة تتحوّل إنجليزي بنبدأ نحمّل صور الأقسام الإنجليزية قبل إعادة الرسم،
+   فالكروت ما بتفضلش فاضية مستنية التحميل. */
+let catArtEnWarmed = false;
+function warmCatArtEn() {
+  if (catArtEnWarmed || !catArtIsEn()) return;
+  catArtEnWarmed = true;
+  Object.keys(CAT_ART_EN).forEach(function (name) {
+    const im = new Image();
+    im.src = `img/cat/${CAT_ART_EN[name]}-en-500x375.webp`;
+  });
+}
+catArtEnWarmed = false;
+try { document.addEventListener('anwar:lang', function () { try { warmCatArtEn(); } catch (e) {} }); } catch (e) {}
 /* ═══ AVIF: نفس الصورة بصيغة أخف (٢٠ ديسمبر) ═══
    الصور اللي بتتبني في HTML بتلف في <picture> و<source type="image/avif">، والمتصفح
    اللي مابيفهمهاش بينزل الـWebP زي الأول. والصور اللي بتتحط بـ.src بتتحوّل للـAVIF
@@ -167,6 +212,9 @@ function avifPic(webpUrl, imgHTML) {
 }
 /* كارت القسم: 4:3 — 250×188 (1×) و500×375 (2×) من نفس الصورة */
 function catImgAttrs(cat) {
+  /* الإنجليزي: صورة القسم الإنجليزية بنفس مقاس ٤:٣، والعربي زي ما هو بالظبط */
+  const enUrl = catArtEnUrl(cat, 'card');
+  if (enUrl && catArtIsEn()) return ` src="${escapeHtml(enUrl)}" width="500" height="375"`;
   const slug = repoCatSlug(cat);
   if (!slug) return ` src="${escapeHtml(cldOptimize((cat && cat.imageUrl) || '', 500))}"`;
   /* صورة واحدة عادية بـsrc مباشر وبدون srcset: التابلت القديم في المحل كان بيسيب
@@ -175,14 +223,21 @@ function catImgAttrs(cat) {
 }
 /* لو المنتج مش ليه صورة، الكارت بياخد صورة القسم */
 function catCardImage(cat) {
-  const slug = repoCatSlug(cat);
-  return slug ? avifUrl(`img/cat/${slug}-500x375.webp`) : cldOptimize((cat && cat.imageUrl) || '', 500);
+  const enUrl = catArtEnUrl(cat, 'card');
+  if (enUrl && catArtIsEn()) return enUrl;
+  return catCardArUrl(cat);
 }
 /* بانر صفحة القسم */
 function catHeaderImage(cat, width) {
-  const slug = repoCatSlug(cat);
-  if (slug) return avifUrl(`img/cat/${slug}-2200x934.webp`);
-  return cldOptimize((cat && (cat.bannerImageUrl || cat.imageUrl)) || '', width || 900);
+  /* بانرات الأقسام الإنجليزية لسه بتتولّد — في الوضع الإنجليزي بنستخدم صورة الكارت الإنجليزية
+     في الهيرو (مفيش مربع فاضي، ومفيش صورة عربية في الإنجليزي) — بطلب مومو 2027-01-01 */
+  if (catArtIsEn()) {
+    const enCard = catArtEnUrl(cat, 'card');
+    if (enCard) return avifUrl(enCard);
+  }
+  const enUrl = catArtEnUrl(cat, 'banner');
+  if (enUrl && catArtIsEn()) return avifUrl(enUrl);
+  return catBannerArUrl(cat);
 }
 
 /* ── Skeleton: كروت رمادية بنفس مقاسات الكروت الحقيقية لحد ما البيانات توصل ── */
@@ -242,7 +297,16 @@ function setupImageLoading(img, fallback) {
         return;
       }
     }
-    // 2) still failing → neat placeholder, never a broken-image icon
+    // 2) قبل المربّع الفاضي: لو العنصر مسجّل بديل عربي (هيرو القسم الإنجليزي مش موجود في الريبو)
+    //    بنستخدمه بدل ما نعرض "الصورة غير متاحة" (مراجعة 2027-01-01)
+    if (img.dataset.fbAr && !img.dataset.fbArUsed && img.getAttribute('src') !== img.dataset.fbAr) {
+      img.dataset.fbArUsed = '1';
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', fail, { once: true });
+      img.src = img.dataset.fbAr;
+      return;
+    }
+    // 3) still failing → neat placeholder, never a broken-image icon
     if (img.src !== fallback) img.src = fallback;
     done();
   };
@@ -280,7 +344,7 @@ window.addEventListener('resize', () => {
 /* ══════════════════════════════════════
    عرض الصفحة الرئيسية (الأقسام)
 ══════════════════════════════════════ */
-const fallbackImg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23F5EDE3'/%3E%3Ccircle cx='200' cy='120' r='45' fill='%23EAD9C5'/%3E%3Ctext x='200' y='195' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%23B07040'%3Eالصورة غير متاحة%3C/text%3E%3C/svg%3E";
+const fallbackImg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23F5EDE3'/%3E%3Ccircle cx='200' cy='120' r='45' fill='%23EAD9C5'/%3E%3C/svg%3E"; /* بديل محايد بدون نص (مراجعة 2027-01-01) */
 
 
 /* ── Homepage Hero — driven by siteSettings/hero with safe defaults ── */
@@ -552,7 +616,7 @@ function renderHomeGrid() {
   const grid = document.getElementById('homeGrid');
   if (!grid) return;
   renderHomeChips();
-  grid.innerHTML = liveState.categories.map((cat, idx) => hgCategoryCard(cat, idx, idx)).join('') || '<div class="hg-empty">لا توجد أقسام بعد — انتظر لحظة وحاول مرة أخرى</div>';
+  grid.innerHTML = liveState.categories.map((cat, idx) => hgCategoryCard(cat, idx, idx)).join('') || '<div class="hg-empty">' + ((window.AnwarI18n && window.AnwarI18n.lang === 'en') ? 'No categories yet. Give it a moment and try again.' : 'لا توجد أقسام بعد — انتظر لحظة وحاول مرة أخرى') + '</div>';
   grid.querySelectorAll('.hg-img').forEach(img => setupImageLoading(img, CAT_FALLBACK));
   renderPromoBanner();
   runHomeSearch();
@@ -963,6 +1027,9 @@ function openCategory(catId) {
   const bannerImg = document.getElementById('inner-banner');
   bannerImg.classList.remove('img-loaded');
   bannerImg.src = catHeaderImage(cat, 900);
+  /* بديل عربي لو صورة الهيرو الإنجليزية ناقصة — ممنوع يظهر مربّع "الصورة غير متاحة" */
+  bannerImg.dataset.fbAr = catBannerArUrl(cat);
+  delete bannerImg.dataset.fbArUsed;
   setupImageLoading(bannerImg, fallbackImg);
   const innerTagEl = document.getElementById('inner-tag');
   const isWesternSweets = (cat.name || '').includes('حلويات غربية');
@@ -2434,6 +2501,12 @@ const PAGE_HERO_NOCOPY = { catering: true };
    الموبايل/التابلت بالطول، ونسخة عربي ونسخة إنجليزي لكل مقاس. التبديل بيحصل عن
    طريق media query في <picture> واللغة عن طريق AnwarI18n.lang. (١٣ ديسمبر) */
 const PAGE_HERO_SET = {
+  branches: {
+    ar: { wide: 'img/pages/branches-hero-ar-2400-20261231.webp',
+          narrow: 'img/pages/anwar-hero-branches-1600x679-b082792a.jpg' },
+    en: { wide: 'img/pages/branches-hero-en-2400-20261231.webp',
+          narrow: 'img/pages/branches-hero-en-1600x679-20270101.jpg' }
+  },
   social: {
     ar: { wide: 'img/pages/anwar-hero-social-wide-2400x240-4ab95332.webp',
           narrow: 'img/pages/anwar-hero-social-1600x680-491561c0.webp' },
@@ -2604,6 +2677,30 @@ function branchHours(b) {
   const own = String((b && b.hours) || '').trim();
   return own || BRANCH_HOURS_FALLBACK[_isEn() ? 'en' : 'ar'];
 }
+/* المواعيد بتتخزن عربي في البيانات، ولازم تتقرا إنجليزي في الوضع الإنجليزي:
+   «٦:٠٠ ص – ١٢:٠٠ ص» تبقى «6:00 AM – 12:00 AM». تحويل أرقام + ص/م بس. (١ يناير) */
+function branchHoursEn(txt) {
+  const s = String(txt || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s+/g, ' ').trim();
+  if (!s) return s;
+  const m = s.match(/^(\d{1,2})[:.](\d{2})\s*(ص|م|am|pm)?\s*(?:-|–|—|to|الى|إلى)\s*(\d{1,2})[:.](\d{2})\s*(ص|م|am|pm)?$/i);
+  if (!m) return s;
+  const mer = (x, def) => !x ? def : (/^(ص|am)$/i.test(x) ? 'AM' : (/^(م|pm)$/i.test(x) ? 'PM' : def));
+  return m[1] + ':' + m[2] + ' ' + mer(m[3], 'AM') + ' – ' + m[4] + ':' + m[5] + ' ' + mer(m[6], 'PM');
+}
+/* العناوين في البيانات عربي. لو الأدمن حط addressEn بنستخدمه، وإلا ترجمة أمينة
+   للعنوان العربي الموجود — مش عنوان جديد. (١ يناير) */
+const BRANCH_ADDR_EN = {
+  'شارع الشيخ محمد بن حمد الشرقي، وسط المدينة، دبا الفجيرة': 'Sheikh Mohammed bin Hamad Al Sharqi St, City Centre, Dibba Fujairah',
+  'مربح، الفجيرة': 'Murbah, Fujairah',
+  'الرفاعة، دبا الفجيرة': "Al Rifaa, Dibba Fujairah"
+};
+function branchAddr(b) {
+  if (!b) return '';
+  const ar = String(b.address || '').trim();
+  if (!_isEn()) return ar;
+  const own = String(b.addressEn || '').trim();
+  return own || BRANCH_ADDR_EN[ar] || ar;
+}
 /* «مفتوح الآن» من ساعات العمل نفسها. لو النص مش بصيغة مقروءة (٩:٠٠ ص - ١٢:٠٠ م)
    بنرجّع null ومانعرضش أي مؤشر، بدل ما نوري حالة غلط للزبون.
    التوقيت بتوقيت الإمارات (UTC+4) لأن كل الفروع هناك. */
@@ -2693,6 +2790,7 @@ function branchCardHtml(b, feat, multi) {
   const cid = branchCidDec(branchMapCid(b)) || branchCidFromEmbed(b.mapUrl);
   const mapsLink = branchMapsLink(b);
   const hours = branchHours(b);
+  const hoursTxt = _isEn() ? branchHoursEn(hours) : hours;
   const live = branchOpenState(hours);
   const onLbl = L2('Open now', 'مفتوح الآن'), offLbl = L2('Closed now', 'مغلق الآن');
   /* الحالة: لو الأدمن حط «مفتوح/مغلق» بنحترمه. لو لأ، بتتحسب من الساعات
@@ -2730,11 +2828,11 @@ function branchCardHtml(b, feat, multi) {
   const phoneBtn = tel
     ? `<a class="pg-bwa" href="${escapeHtml(tel)}"${isWa ? ' target="_blank" rel="noopener noreferrer"' : ''}>${isWa ? PG_WA_W : PG_PH_W}<span dir="ltr">${escapeHtml(shownPhone)}</span></a>`
     : '';
-  const chip = hours ? `<div class="pg-bhrs">${PG_CLOCK}<span class="lbl">${L2('every day', 'يوميًا')}</span><strong dir="auto">${escapeHtml(hours)}</strong></div>` : '';
+  const chip = hours ? `<div class="pg-bhrs">${PG_CLOCK}<span class="lbl">${L2('every day', 'يوميًا')}</span><strong dir="auto">${escapeHtml(hoursTxt)}</strong></div>` : '';
   return `<article class="${feat ? 'pg-feat' : 'pg-bcard'}"><div class="pg-bmap pg-bphoto">${photo}${tag}</div>
       <div class="pg-bhead">${st}
         <div class="pg-btop"><h3 dir="auto">${escapeHtml(nm)}</h3>${chip}</div>
-        ${b.address ? `<p class="pg-brow">${PG_ICON.pin}<span dir="auto">${escapeHtml(b.address)}</span></p>` : ''}
+        ${branchAddr(b) ? `<p class="pg-brow">${PG_ICON.pin}<span dir="auto">${escapeHtml(branchAddr(b))}</span></p>` : ''}
         ${phoneBtn}
       </div>
       ${chip.replace('class="pg-bhrs"', 'class="pg-bhrs pg-bhrs-m"').replace(/<span class="lbl">[^<]*<\/span>/, '')}
@@ -2762,6 +2860,19 @@ function wireBranchMaps() {
     }, true);
   }
 }
+const BRANCHES_FAN_COPY = {
+  eyebrow: 'ANWAR LEBANON · BRANCHES',
+  titleAr: ['فروعنا', 'قريبة منك'],
+  titleEn: ['Our branches', 'close to you'],
+  subAr: 'ثلاثة فروع في الفجيرة، ولكلٍّ منها عنوانه وساعات عمله ورقمٌ يجيبك على الواتساب. اختر الفرع الأقرب إليك، واعرف طريقه من هنا.',
+  subEn: 'Three branches across Fujairah, each with its own address, its hours, and a WhatsApp number that answers. Pick the nearest one and find your way there.',
+  chips: [
+    { ar: 'دبا الفجيرة', en: 'Dibba', go: 'dibba' },
+    { ar: 'الرفاعة', en: 'Al Rifa’a', go: 'rifaa' },
+    { ar: 'مربح', en: 'Mirbah', go: 'mirbah' },
+    { ar: 'يوميًا ٦ ص – ١٢ م', en: 'Daily 6 am – 12 midnight' }
+  ]
+};
 function renderBranchesPage(p) {
   p = pageHeroCopy('branches', p);
   const items = p.items || [];
@@ -2909,19 +3020,24 @@ function socialFanDecor() {
   return `<span class="pgsf-ring a" aria-hidden="true"></span><span class="pgsf-ring b" aria-hidden="true"></span>` +
     dots.map((d, i) => `<span class="pgsf-dot d${i + 1}" aria-hidden="true" style="left:${d[0]}%;top:${d[1]}%;width:${d[2]}px;height:${d[2]}px"></span>`).join('');
 }
-function socialFan() {
+function fanSection(copyCfg, slotHtml, opts) {
+  opts = opts || {};
   const en = _isEn();
-  const t = en ? SOCIAL_FAN_COPY.titleEn : SOCIAL_FAN_COPY.titleAr;
+  const t = en ? copyCfg.titleEn : copyCfg.titleAr;
+  const sub = en ? copyCfg.subEn : copyCfg.subAr;
+  // الشرائح (pills) اتشالت من الصفحتين — الكروت/الموبايل هي اللي بتفتح التفاصيل. (١ يناير)
   const copy = `<div class="pgsf-copy">` +
-    `<p class="pgsf-eyebrow">${escapeHtml(SOCIAL_FAN_COPY.eyebrow)}</p>` +
+    `<p class="pgsf-eyebrow">${escapeHtml(copyCfg.eyebrow)}</p>` +
     `<h2 class="pgsf-title"><span>${escapeHtml(t[0])}</span><em>${escapeHtml(t[1])}</em></h2>` +
-    `<p class="pgsf-sub">${escapeHtml(en ? SOCIAL_FAN_COPY.subEn : SOCIAL_FAN_COPY.subAr)}</p>` +
-    `<div class="pgsf-chips">${SOCIAL_CHIPS.map(c => `<span class="pgsf-chip">${escapeHtml(en ? c.en : c.ar)}</span>`).join('')}</div>` +
+    `<p class="pgsf-sub">${escapeHtml(sub)}</p>` +
     `</div>`;
   const fan = `<div class="pgsf${en ? ' is-en' : ''}" dir="${en ? 'ltr' : 'rtl'}" style="--flip:${en ? -1 : 1}">` +
     socialFanDecor() +
-    `<div class="pgsf-stage">${SOCIAL_FAN.map(socialFanCard).join('')}</div></div>`;
+    `<div class="${opts.stage || 'pgsf-stage'}">${slotHtml}</div></div>`;
   return `<section class="pgsf-lay${en ? ' is-en' : ''}" dir="${en ? 'ltr' : 'rtl'}">${copy}<div class="pgsf-slot">${fan}</div></section>`;
+}
+function socialFan() {
+  return fanSection(Object.assign({}, SOCIAL_FAN_COPY, { chips: SOCIAL_CHIPS }), SOCIAL_FAN.map(socialFanCard).join(''), {});
 }
 function socialCard(s) {
   const art = PG_SOCIAL_ART[s.kind];
@@ -3552,6 +3668,12 @@ function sizeNameFor(sp) {
     '\u062d\u0628\u0629': 'piece'
   };
   if (map[n]) return map[n];
+  /* أحجام بالأرقام العربية زي «٢٥ وسط ٥٠ كبير»: بنحوّل الأرقام والكلمات (مراجعة 2027-01-01) */
+  const latin = n.replace(/[\u0660-\u0669]/g, function(d){ return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)); });
+  if (latin !== n) {
+    const words = { '\u0648\u0633\u0637': 'medium', '\u0643\u0628\u064a\u0631': 'large', '\u0635\u063a\u064a\u0631': 'small', '\u062c\u0627\u0645\u0628\u0648': 'jumbo', '\u0639\u0627\u0626\u0644\u064a': 'family', '\u062d\u0628\u0629': 'piece', '\u0639\u0644\u0628\u0629': 'box', '\u0642\u0637\u0639\u0629': 'piece', '\u0643\u064a\u0644\u0648': 'kg' };
+    return latin.split(/\s+/).map(function(w){ return words[w] || w; }).join(' ');
+  }
   return n.replace(/\u0643\u064a\u0644\u0648/g, 'kg').replace(/\u0639\u0644\u0628\u0629/g, 'box').replace(/\u0642\u0637\u0639\u0629/g, 'piece');
 }
 function detailsFor(item) {
