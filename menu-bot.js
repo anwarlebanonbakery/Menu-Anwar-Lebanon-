@@ -287,6 +287,29 @@
       };
     }
 
+    /* «عندكم X؟»: لو فيه كلمة في السؤال ليها مطابقة وكلمة تانية ملهاش أي
+       مطابقة في المنيو كله، يعني الصنف المطلوب مش موجود — منأكدش وجوده
+       ومنقترحش حاجة قريبة كأنها هي. («بيتزا بالأناناس» مكانتش تطلع «ميني بيتزا») */
+    if (ASK_EXISTS.test(nq)) {
+      var exWords = nq.replace(/[؟?،,.]/g, ' ').split(/\s+/).filter(function (w) {
+        return w.length >= 3 && !/^(عندكم|عندكو|عندکم|عندك|هل|يوجد|تبيعون|تبيعوا|بتقدموا|بتقدمون|تقدمون|متوفر|موجود|فيه|منه|عندنا|3andok|3andoko|do|you|have)$/.test(w);
+      });
+      if (exWords.length) {
+        var allHay = st.items.map(function (x) { return norm(x.p.name) + ' ' + norm(x.cat.name); }).join(' | ') + ' | ' + st.cats.map(function (c) { return norm(c.name); }).join(' | ');
+        var hitW = exWords.filter(function (w) { return allHay.indexOf(w) !== -1; });
+        var missW = exWords.filter(function (w) { return allHay.indexOf(w) === -1; });
+        if (hitW.length && missW.length) {
+          var nearE = nearestItems(st, exWords.join(' '), 3);
+          var askedE = String(t || '').replace(/[؟?]/g, '').replace(ASK_EXISTS, '').replace(/^\s+/, '').trim();
+          return {
+            text: 'مفيش عندنا «' + askedE + '» في المنيو 🙈' +
+              (nearE.length ? '\nأقرب حاجة عندنا:\n' + nearE.map(function (x) { return productLine(x.p) + ' (' + x.cat.name + ')'; }).join('\n') + '\nتحب أقولك تفاصيل واحدة منهم؟' : '\nتحب أشوفلك حاجة تانية؟'),
+            chips: catChips(st, 4)
+          };
+        }
+      }
+    }
+
     /* إيه اللي بتعمله؟ */
     if (CAPS.test(nq)) {
       return {
