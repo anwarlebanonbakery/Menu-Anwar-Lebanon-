@@ -916,7 +916,7 @@ html.tallstack body.focus.stackview #panel{position:absolute;left:clamp(12px,3vw
 html.tallstack body.focus.stackview #panel .p-actions{margin-top:auto;padding-top:14px}
 html.tallstack body.focus.stackview .fnav{position:absolute}
 </style>
-<link rel="stylesheet" href="./overnight-fixes.css?v=20261232j">
+<link rel="stylesheet" href="./overnight-fixes.css?v=20261232k">
 <!-- 31 Dec (Moo): overnight-fixes.css rule 21 locks html,body to 100dvh with overflow:hidden for the
      menu page at >=700px, and because that file loads after this page's own styles it also froze the
      occasions page: no touch scrolling on iPad portrait (820) or landscape (1024). This keeps the
@@ -2100,7 +2100,7 @@ function growStage(h){
 }
 function computeGrid(actives){
   var W = S.W, mobile = W <= 760;
-  var cols = W <= 760 ? 3 : (W <= 1100 ? 4 : 5);
+  var cols = W <= 1100 ? 3 : 5; /* ٩ كتب: ٣×٣ على التابلت والطول، و٥+٤ على العروض الكبيرة — مفيش صف فيه كتاب لوحده */
   var rows = Math.ceil(actives.length / cols) || 1;
   var top = mobile ? 12 : 16; /* PREVIEW: هوامش أضيق عشان صفّين ياخدوا أكبر كارت */ /* PREVIEW: هوامش أضيق عشان صفّين ياخدوا أكبر كارت */
   var botPad = mobile ? 18 : 12; /* الشريط بقى بره المسرح، فمحتاجين بس هامش صغير */
@@ -2134,7 +2134,7 @@ function computeGrid(actives){
          until every row fit one screen - that is what made them tiny and left the page with
          nothing to scroll. Now the card size comes from the column width and the stage grows
          to its content, so the books are big and the whole page scrolls. */
-      cols = W <= 980 ? 3 : 4;
+      cols = 3; /* ٩ كتب في الطولي = ٣×٣ — مفيش صف فيه كتاب لوحده */
       rows = Math.ceil(actives.length / cols) || 1;
       gapX = availW / cols;
       effW = gapX * .94;
