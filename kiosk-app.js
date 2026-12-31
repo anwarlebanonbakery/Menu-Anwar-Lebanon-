@@ -1148,6 +1148,9 @@ function resetHomeView() {
   updateNavActive('home');
   window.scrollTo(0, 0);
   setTimeout(checkScrollIndicator, 200);
+  /* الرئيسية بتبدأ أنيميشن الهيرو من أول حالة، فاسم البراند يتزامن معاها في نفس اللحظة */
+  setTimeout(function () { if (typeof syncBrandAnim === 'function') syncBrandAnim(); }, 120);
+  setTimeout(function () { if (typeof syncBrandAnim === 'function') syncBrandAnim(); }, 900);
 }
 function goHome() {
   syncHashGuard('home');
@@ -3034,6 +3037,8 @@ function showSitePage(name, force) {
   window.scrollTo(0, 0);
   /* خطوة تاريخ للصفحة، إلا لو إحنا أصلًا واقفين عليها (فتح من الهاش أو رجوع) */
   if (navViewNow() !== name) markNavView(name, 'push');
+  /* الرجوع للرئيسية بيعيد تشغيل أنيميشن الهيرو من أوله، فبنعيد مزامنة اسم البراند معاه */
+  setTimeout(function () { if (typeof syncBrandAnim === 'function') syncBrandAnim(); }, 120);
 }
 (function initSitePages() {
   document.getElementById('siteNav')?.addEventListener('click', (e) => {
