@@ -2750,8 +2750,8 @@ async function fetchStatsDocs(days) {
     const f = r.document.fields || {};
     return {
       date: (r.document.name || '').split('/').pop(),
-      live: statsFlat(f.live),
-      test: statsFlat(f.test)
+      live: f.live || null,
+      test: f.test || null
     };
   });
 }
@@ -2762,17 +2762,20 @@ function statsSite() {
 }
 const STATS_SITE = statsSite();
 const STATS_OTHER = STATS_SITE === 'live' ? 'test' : 'live';
+function statsSide(side) {
+  const out = { visit: 0, pv: 0, ev: {}, cat: {}, prod: {}, q: {}, lang: {}, branch: {}, book: {}, view: {} };
+  const F = (side && side.mapValue && side.mapValue.fields) || null;
+  if (!F) return out;
+  out.visit = statsNum(F.visit);
+  out.pv = statsNum(F.pv);
+  ['ev', 'cat', 'prod', 'q', 'lang', 'branch', 'book', 'view'].forEach(k => { out[k] = statsFlat(F[k]); });
+  return out;
+}
 function statsBucket(doc) {
-  const own = doc[STATS_SITE] || {};
-  const other = doc[STATS_OTHER] || {};
-  return {
-    visit: own.visit || 0,
-    pv: own.pv || 0,
-    ev: own.ev || {}, cat: own.cat || {}, prod: own.prod || {},
-    q: own.q || {}, lang: own.lang || {}, branch: own.branch || {},
-    book: own.book || {}, view: own.view || {},
-    otherVisit: other.visit || 0
-  };
+  const own = statsSide(doc[STATS_SITE]);
+  const other = statsSide(doc[STATS_OTHER]);
+  own.otherVisit = other.visit || 0;
+  return own;
 }
 function statsMerge(list) {
   const out = { visit: 0, pv: 0, ev: {}, cat: {}, prod: {}, q: {}, lang: {}, branch: {}, book: {}, view: {}, otherVisit: 0 };
