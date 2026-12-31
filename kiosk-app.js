@@ -2592,21 +2592,11 @@ function branchOpenState(hours) {
   const nowMin = (nowUtc.getUTCHours() * 60 + nowUtc.getUTCMinutes() + 240) % 1440;
   return shifts.some(([a, z]) => (z > a ? (nowMin >= a && nowMin < z) : (nowMin >= a || nowMin < z)));
 }
-/* ── تصحيح صور الفروع (مؤقت) ──────────────────────────────────────────
-   المالك أكد إن صورتي «فرع مربح» و«فرع الرفاعة» متبادلتين في اللوحة
-   (١٠ ديسمبر)، فبنعرض صورة كل فرع الصح هنا. ده تصحيح محتوى وليس مكانه الكود:
-   أول ما الصورتين يتبدلوا في اللوحة (صفحات الموقع → الفروع → صورة الفرع)
-   الجدول ده لازم يتشال، وإلا الصور هتتبدل تاني. مربوط بنص رابط الصورة،
-   فلو صورة اتغيّرت في اللوحة الجدول مش بيلمسها. */
-const BRANCH_PHOTO_FIX = {
-  'https://res.cloudinary.com/equ8tj7v/image/upload/v1796663497/n1biamrzanbwowjgpjpx.png':
-    'https://res.cloudinary.com/equ8tj7v/image/upload/v1796663549/xmtrmktryeouothxybux.png',
-  'https://res.cloudinary.com/equ8tj7v/image/upload/v1796663549/xmtrmktryeouothxybux.png':
-    'https://res.cloudinary.com/equ8tj7v/image/upload/v1796663497/n1biamrzanbwowjgpjpx.png'
-};
+/* صور الفروع بقت صح في البيانات نفسها (٣١ ديسمبر) — الجدول المؤقت اتشال
+   عشان ما يبدلش الصور تاني. */
 function branchPhoto(b) {
   const own = String((b && b.image) || '').trim();
-  return own ? (BRANCH_PHOTO_FIX[own] || own) : '';
+  return own;
 }
 /* كارت الفرع زي ما هو: الصورة على جنب، والاسم والهاتف والأزرار على الجنب التاني.
    اللي اتضاف جوه نفس الكارت: الساعات بخط كبير، وخريطة صغيرة، والأزرار بقت أصغر
