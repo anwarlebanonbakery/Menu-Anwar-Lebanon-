@@ -1871,7 +1871,8 @@ const PROMO_PLATES = avifDeep({
   'حلويات غربية': 'img/hero/plates/norm/western.webp?v=20261208n20',
   'فطائر ومعجنات': 'img/hero/plates/norm/fatayer.webp?v=20261208n18'
 });
-const PROMO_ROT_INTERVAL = 7500;
+/* مصدر واحد للتوقيت: نفس --brand-swap اللي بيستخدمه اسم الهيدر (٧.٥ ث) */
+const PROMO_ROT_INTERVAL = Math.round((parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--brand-swap')) || 7.5) * 1000);
 const promoRot = { slides: [], idx: 0, front: 0, timer: null, busy: false, root: null, paused: false, fs: '', textTimer: null };
 function promoRotSlides() {
   const out = [];

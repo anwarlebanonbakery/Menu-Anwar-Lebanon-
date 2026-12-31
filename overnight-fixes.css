@@ -1130,20 +1130,7 @@ picture.pic-avif{display:contents}
   }
 }
 
-/* ── اسم الهيدر العربي في كل الصفحات، مش الرئيسية بس (٣١ ديسمبر) ──
-   مومو: «الاسم في البانر حطيته في الرئيسية بس، خليه في كلو».
-   السبب: الاسمين (.bn-ar و.bn-en) موجودين فوق بعض، والتبديل بينهم بالـopacity
-   من أنيميشن الهيرو. في الرئيسية الأنيميشن بيخلّي العربي ظاهر، وبعد التنقل
-   لصفحة تانية الحالة بتفضل على الإنجليزي (opacity:1) والعربي opacity:0،
-   فالهيدر يبقى «Anwar Lebanon» بخط Playfair. بنثبّت العربي في وضع اللغة العربية.
-   الرئيسية زي ما هي: قاعدة lang=ar بتوافق اللي هي بتعمله أصلاً. */
-html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-ar{
-  opacity:1!important; display:block!important;
-  font-family:'El Messiri','Cairo',sans-serif!important; font-weight:700!important;
-}
-html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-en{
-  opacity:0!important; display:none!important;
-}
+
 
 /* ── هيرو تابعنا بنفس مقاس هيرو المناسبات (٣١ ديسمبر) ──
    مومو: «عايزين في هيرو صفحة تابعنا الطولي نفس المقاس بتاع الهيرو الطولي في المناسبات».
@@ -1177,4 +1164,22 @@ html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-en{
    الآيباد الطولي عشان الكارت يفضل فوقه بمسافة. */
 @media (min-width:700px) and (max-width:1200px) and (orientation:portrait){
   #pgSocial .pgsf-slot{ padding-bottom:72px!important; }
+}
+
+/* ── اسم الهيدر يتبدّل عربي/إنجليزي بنفس إيقاع تنقلات الهيرو (٣١ ديسمبر) ──
+   مومو: «الاسم شغال عربي وإنجليزي، وبنفس وقت التنقلات — الهيرو والاسم يتنقلوا
+   بنفس الثواني». التوقيت بقى في متغير واحد --brand-swap (٧.٥ ث = حالة الهيرو)،
+   والدورة ٤ × المتغير = ٣٠ ث (٧.٥ عربي + ٧.٥ إنجليزي، زي ما كانت). */
+:root{ --brand-swap: 7.5s; }
+.site-header .brand .bt b.bt-name > .bn{ animation-duration: calc(var(--brand-swap) * 4) }
+/* وضع الإنجليزية: يبدأ بالإنجليزي ويتبدّل عربي بنفس الإيقاع (كان إنجليزي ثابت) */
+html[lang="en"] .site-header .brand .bt b.bt-name > .bn-ar{
+  display:block!important; opacity:0; transform:translateY(6px);
+  animation-name:brandFadeEn,brandRiseEn!important; animation-duration:calc(var(--brand-swap) * 4)!important;
+  animation-timing-function:linear; animation-iteration-count:infinite; animation-fill-mode:both;
+}
+html[lang="en"] .site-header .brand .bt b.bt-name > .bn-en{
+  opacity:0!important; transform:translateY(6px);
+  animation-name:brandFadeAr,brandRiseAr!important; animation-duration:calc(var(--brand-swap) * 4)!important;
+  animation-timing-function:linear; animation-iteration-count:infinite; animation-fill-mode:both;
 }
