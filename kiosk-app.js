@@ -2813,8 +2813,8 @@ const TINT_A = {"facebook": "26%", "instagram": "26%", "tiktok": "30%", "snapcha
    وبعده فيسبوك → إنستغرام → تيك توك → سناب شات → ثريدز. */
 const SOCIAL_FAN = [
   { kind: 'talabat', ar: 'طلبات', en: 'Talabat', hd: 'متوفر على طلبات', hdEn: 'Available on Talabat',
-    lineAr: 'اطلب من طلبات والتوصيل إلى باب المنزل.',
-    lineEn: 'Order on Talabat and get it delivered to your door.' },
+    lineAr: 'لطلباتكم والتوصيل إلى منزلكم، اطلبوا الآن عبر تطبيق طلبات.',
+    lineEn: 'For your orders and delivery to your door, order now on the Talabat app.' },
   { kind: 'facebook', ar: 'فيسبوك', en: 'Facebook', hd: 'مخبز وحلويات أنوار لبنان', hdEn: 'Anwar Lebanon Bakery' },
   { kind: 'instagram', ar: 'إنستغرام', en: 'Instagram', hd: 'anwarlebanon_bakery',
     lineAr: 'صور المنتجات الجديدة، وتفاصيل الكيك المصنوع على الطلب.',
