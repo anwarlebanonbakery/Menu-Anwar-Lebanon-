@@ -2809,12 +2809,16 @@ const TINT_A = {"facebook": "26%", "instagram": "26%", "tiktok": "30%", "snapcha
    الكروت اللي ورا متباعدة عمدًا (مسافة رأسية كبيرة) فكل كارت منها باين
    ككارت مستقل، مش شريحة رفيعة ورا اللي قدامه. المقاسات كلها نسبة من عرض
    الكارت (--cw) فالصفحة بتتظبط لوحدها على كل شاشة من غير مقاسات ثابتة. */
+/* الترتيب من الوش للورا (٣١ ديسمبر، طلب Moo): طلبات أول = الكارت اللي قدام،
+   وبعده فيسبوك → إنستغرام → تيك توك → سناب شات → ثريدز. */
 const SOCIAL_FAN = [
+  { kind: 'talabat', ar: 'طلبات', en: 'Talabat', hd: 'متوفر على طلبات', hdEn: 'Available on Talabat',
+    lineAr: 'اطلب من طلبات والتوصيل لحد باب البيت.',
+    lineEn: 'Order on Talabat and get it delivered to your door.' },
+  { kind: 'facebook', ar: 'فيسبوك', en: 'Facebook', hd: 'مخبز وحلويات أنوار لبنان', hdEn: 'Anwar Lebanon Bakery' },
   { kind: 'instagram', ar: 'إنستغرام', en: 'Instagram', hd: 'anwarlebanon_bakery',
     lineAr: 'صور المنتجات الجديدة، وتفاصيل الكيك المصنوع على الطلب.',
     lineEn: 'New products and the details of our made-to-order cakes.' },
-  { kind: 'facebook', ar: 'فيسبوك', en: 'Facebook', hd: 'مخبز وحلويات أنوار لبنان', hdEn: 'Anwar Lebanon Bakery' },
-  { kind: 'talabat', ar: 'طلبات', en: 'Talabat', hd: 'متوفر على طلبات', hdEn: 'Available on Talabat' },
   { kind: 'tiktok', ar: 'تيك توك', en: 'TikTok', hd: 'anwarlebanon' },
   { kind: 'snapchat', ar: 'سناب شات', en: 'Snapchat', hd: 'anwarlebanon' },
   { kind: 'threads', ar: 'ثريدز', en: 'Threads', hd: 'anwarlebanon_bakery' }
@@ -2837,7 +2841,7 @@ function socialFanCard(s, i) {
     (front ? '' : `<span class="pgsf-hd" dir="${hdDir}">${escapeHtml(hd)}</span>`) + '</span>';
   if (front) {
     inner += `<span class="pgsf-line">${escapeHtml(en ? s.lineEn : s.lineAr)}</span>` +
-      `<span class="pgsf-foot"><span class="pgsf-cta">${en ? 'Follow us' : 'تابعنا'}</span>` +
+      `<span class="pgsf-foot"><span class="pgsf-cta">${s.kind === 'talabat' ? (en ? 'Order now' : 'اطلب الآن') : (en ? 'Follow us' : 'تابعنا')}</span>` +
       `<span class="pgsf-hd pgsf-hd--front" dir="${hdDir}">${escapeHtml(hd)}</span></span>`;
   }
   return `<a class="pgsf-card${front ? ' is-front' : ''}" data-kind="${escapeHtml(s.kind)}" style="--i:${i};--tint:${TINT[s.kind] || '#174648'}" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(name + ' — ' + hd)}">${inner}</a>`;
@@ -2850,8 +2854,8 @@ const SOCIAL_FAN_COPY = {
   subEn: 'Six doors into the bakery, each with its own mood: photos, clips, moments, short threads, and delivery to your door.'
 };
 const SOCIAL_CHIPS = [
-  { ar: 'فيسبوك', en: 'Facebook' }, { ar: 'إنستغرام', en: 'Instagram' }, { ar: 'تيك توك', en: 'TikTok' },
-  { ar: 'سناب شات', en: 'Snapchat' }, { ar: 'ثريدز', en: 'Threads' }, { ar: 'طلبات', en: 'Talabat' }
+  { ar: 'طلبات', en: 'Talabat' }, { ar: 'فيسبوك', en: 'Facebook' }, { ar: 'إنستغرام', en: 'Instagram' },
+  { ar: 'تيك توك', en: 'TikTok' }, { ar: 'سناب شات', en: 'Snapchat' }, { ar: 'ثريدز', en: 'Threads' }
 ];
 /* حلقات ودقّات ذهبية في الخلفية — حركة هادية على transform بس، مفيش أي إعادة تخطيط */
 function socialFanDecor() {
