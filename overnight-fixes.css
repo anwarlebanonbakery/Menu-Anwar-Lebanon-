@@ -1413,14 +1413,23 @@ html,body{overflow-x:clip}
   #view-inner .products-grid:has(> .prod-card:only-child),
   #view-inner .products-grid:has(> .prod-card:nth-child(2):last-child),
   #view-inner .products-grid:has(> .prod-card:nth-child(3):last-child){
-    /* بنسيب نفس عرض الحاوية بتاع باقي الأقسام (١٢٠٠ على ١٩٢٠) عشان الصفوف
-       تفضل متراصة، والأعمدة بتتوزّع على العرض ده بدل ما تسيب فراغ على الجنب */
+    /* عرض الصف زي باقي الأقسام: كامل لحد ١٨٧٩، و١٢٠٠ من ١٨٨٠ (نفس عرض شبكة
+       الـ٨ أصناف) عشان الصفوف تفضل متراصة، والأعمدة بتتوزّع على العرض ده. */
+    max-width:none!important;
+    margin-inline:0!important;
     grid-template-columns:repeat(auto-fit,minmax(0,1fr))!important;
   }
   /* كارت واحد ما ياخدش الصفحة كلها (1420px) — سقف 720px في النص */
   #view-inner .products-grid:has(> .prod-card:only-child){
     grid-template-columns:minmax(0,720px)!important;
     justify-content:center;
+  }
+  @media (min-width:1880px){
+    #view-inner .products-grid:has(> .prod-card:only-child),
+    #view-inner .products-grid:has(> .prod-card:nth-child(2):last-child),
+    #view-inner .products-grid:has(> .prod-card:nth-child(3):last-child){
+      max-width:1200px!important;margin-inline:auto!important;
+    }
   }
   #view-inner .products-grid:has(> .prod-card:only-child) .prod-img-wrap,
   #view-inner .products-grid:has(> .prod-card:nth-child(2):last-child) .prod-img-wrap,
