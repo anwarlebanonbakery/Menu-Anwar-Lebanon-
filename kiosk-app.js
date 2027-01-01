@@ -2823,7 +2823,10 @@ function branchCardHtml(b, feat, multi) {
      والكارت مش ملفوف في <a>. الرسمة بتاعتنا قاعدة تحته كاحتياطي: بتفضل ظاهرة
      لحد ما الإطار يحمّل، وبتفضل مكانها لو الإطار فشل — مش هي الخريطة نفسها.
      (١٩ ديسمبر) */
-  const map = cid ? `<div class="pg-bmapmini">${PG_MAP_ART}<iframe class="pg-bmapframe" src="https://www.google.com/maps?cid=${cid}&output=embed&hl=${_isEn() ? 'en' : 'ar'}" loading="eager" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms" tabindex="-1" title="${escapeHtml(b.name || '')}"></iframe></div>` : '';
+  /* الخريطة بتتحوّل لإطار جوجل لما صفحة الفروع تظهر فعلًا — مش مع أول تحميل للرئيسية.
+     قبل كده كان الإطار بيتسحب مع الرئيسية (٣ إطارات خرائط × ~٦٠٠ms) وإحنا لسه على
+     الرئيسية قبل ما حد يفتح الفروع. الرسمة بتفضل مكانها لحد ما الإطار يتحمّل. (١ يناير) */
+  const map = cid ? `<div class="pg-bmapmini" data-map-cid="${escapeHtml(cid)}" data-map-hl="${_isEn() ? 'en' : 'ar'}" data-map-title="${escapeHtml(b.name || '')}">${PG_MAP_ART}</div>` : '';
   /* الاسم كامل: «الفرع الرئيسي - دبا» بدل ما المنطقة تبقى سطر لوحده بيتقص */
   const nm = b.area ? `${b.name} - ${b.area}` : b.name;
   const phoneDigits = String(b.phone || '').replace(/[^0-9]/g, '');
@@ -3068,6 +3071,33 @@ function renderSocialPage(p) {
   if (rows.length) h += `<section class="pg-rq"><div><h2>${escapeHtml(p.contactTitle || 'تواصل معنا')}</h2>${p.contactText ? `<p>${escapeHtml(p.contactText)}</p>` : ''}</div><div class="pg-contact">${rows.join('')}</div></section>`;
   return h + '</div>';
 }
+
+/* إطارات خرائط جوجل بتتحمّل لما الكارت يدخل الشاشة (يعني لما صفحة الفروع تتفتح فعلًا)،
+   مش مع أول تحميل للرئيسية. IntersectionObserver مابيطلقش على عنصر جوه view مخفي،
+   فأول ما الفروع تبان الإطارات بتتسحب ساعتها بس. (١ يناير) */
+let __mapIO = null;
+function hydrateBranchMaps(root) {
+  const nodes = (root || document).querySelectorAll('.pg-bmapmini[data-map-cid]:not([data-map-done])');
+  if (!nodes.length) return;
+  const mount = el => {
+    if (!el || el.dataset.mapDone) return;
+    el.dataset.mapDone = '1';
+    const f = document.createElement('iframe');
+    f.className = 'pg-bmapframe';
+    f.loading = 'lazy';
+    f.referrerPolicy = 'no-referrer-when-downgrade';
+    f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms');
+    f.tabIndex = -1;
+    f.title = el.dataset.mapTitle || '';
+    f.src = 'https://www.google.com/maps?cid=' + encodeURIComponent(el.dataset.mapCid) + '&output=embed&hl=' + (el.dataset.mapHl || 'ar');
+    el.appendChild(f);
+  };
+  if (!('IntersectionObserver' in window)) { nodes.forEach(mount); return; }
+  if (!__mapIO) __mapIO = new IntersectionObserver(list => {
+    list.forEach(e => { if (e.isIntersecting) { __mapIO.unobserve(e.target); mount(e.target); } });
+  }, { rootMargin: '200px' });
+  nodes.forEach(n => __mapIO.observe(n));
+}
 function renderSitePages() {
   /* أحدث نسخة فيها محتوى بتتحفظ محليًا — هي اللي بتظهر لو البيانات اتأخرت بعدين */
   const livePages = (liveState.heroSettings && liveState.heroSettings.pages) || {};
@@ -3085,6 +3115,7 @@ function renderSitePages() {
       else if (!known && name === 'social') { el.innerHTML = map[name][1](sitePageCfg(name)); safeInvoke(applyBwide, el); }
       else if (!known) showGridSkeleton(el, 3, { children: true }); // حالة تحميل بدل صفحة فاضية
       else el.innerHTML = '';
+      if (name === 'branches') safeInvoke(hydrateBranchMaps, el);   /* الخرائط لما الصفحة تبان بس */
     }
     const link = document.querySelector(`#siteNav a[data-v="${name}"]`);
     if (link) link.hidden = !ok;
