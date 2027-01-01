@@ -997,3 +997,31 @@
   var inner = document.getElementById('view-inner');
   if (inner) { try { new MutationObserver(function () { arm(); }).observe(inner, { childList: true, subtree: true }); } catch (e) {} }
 })();
+
+/* ── إطار المناسبات: تحميل مؤجل + prefetch بعد ما الصفحة تهدى (١ يناير) ──
+   الإطار كان loading="eager" جوه #view-catering المخفية، فبياخد ~٢٦ طلب و~٦٥٠KB
+   من أول تحميل من غير أي فايدة بصرية. الـsrc بقى data-src في index.html، وهنا
+   بنحمّله بعد ما الصفحة تخلص بـ٢.٥ ثانية (أو أول لحظة idle)، أو فورًا لو المستخدم
+   دوس على المناسبات. ملاحظة: CSP الموقع بيمنع السكربتات inline، فالكود لازم
+   يكون في ملف خارجي زي ده. */
+(function(){
+  function loadOcc(){
+    var f = document.getElementById('occasionsFrame');
+    if (!f) return;
+    var d = f.getAttribute('data-src');
+    if (!d || f.getAttribute('src')) return;
+    f.setAttribute('src', d);
+  }
+  function schedule(){
+    setTimeout(function(){
+      if ('requestIdleCallback' in window) { try { requestIdleCallback(loadOcc, { timeout: 2000 }); return; } catch (e) {} }
+      loadOcc();
+    }, 2500);
+  }
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule);
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (t && t.closest && t.closest('a[href*="catering"],a[href*="occasions"],[data-page="catering"]')) loadOcc();
+  }, true);
+})();
