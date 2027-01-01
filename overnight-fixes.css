@@ -161,7 +161,7 @@ html.app-shell,html.app-shell body{height:auto!important}
 #view-home .scroll-more-indicator{display:none!important}
 
 /* 9) the bot launcher must not sit on the last product row */
-#view-inner .products-wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+#view-inner .products-wrap{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
 
 /* 10) category-card labels use inline icons, never emoji (they render as empty boxes) */
 #homeGrid .hg-count .hg-ic{display:inline-block;vertical-align:-2px;margin-inline-end:4px;opacity:.95}
@@ -1394,3 +1394,11 @@ body:has(#appInstallWrap.is-on):not(:has(#view-catering.active)):not(.sheet-open
 @media (max-width:699px){
   #view-home .hb-chip{max-width:min(80vw,300px)!important}
 }
+
+
+/* ── صفحة تابعنا: الفراغ تحت المحتوى (١ يناير) ──
+   كان فيه padding-bottom 68px على .pg-wrap + margin على .pgsf-lay، فالفراغ تحت
+   آخر كارت كان 216px على 390 و124px على 1440. اتشال — آخر كارت بيخلص على
+   مسافة صغيرة من آخر الشاشة، والشريط الثابت مش بيتغطى. */
+#pgSocial .pg-wrap{padding-bottom:0!important}
+#pgSocial .pgsf-lay{margin-bottom:0!important}
