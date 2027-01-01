@@ -1416,7 +1416,13 @@ html,body{overflow-x:clip}
   #pgSocial .pgsf-eyebrow{margin-bottom:6px}
   #pgSocial .pgsf-title{font-size:clamp(28px,8.2vw,34px);line-height:1.22;margin-bottom:8px}
   #pgSocial .pgsf-sub{font-size:13px;line-height:1.7;margin:6px 0 10px}
-  #pgSocial .pgsf{--cw:min(calc(100cqw*.58),calc((100vh - 560px) / 1.615))}
+  /* الكروت: أكبر + مايلة أكتر (fan حقيقي) بدل ما تكون مرصوصة عمودي.
+     --sx اتزوّد (إزاحة أفقية) و--sy اتقلّل (إزاحة رأسية) فالكروت بتفرد على الجنب،
+     و--rz/--ry اتضاعفوا فالزاوية بانت. --fh أكبر شوية عشان الكارت الأمامي يبان كامل. */
+  #pgSocial .pgsf{--cw:min(calc(100cqw*.84),calc((100vh - 400px) / 1.45));
+    --sx:calc(var(--cw)*.055);--sy:calc(var(--cw)*.09);--rz:-3.6deg;--ry:-4.6deg;
+    --head:calc(var(--cw)*.05);--fh:calc(var(--ch)*1.12);
+    margin-top:49px!important;margin-bottom:0!important}
   /* المحتوى بقى ٦٢٣px، بس #pgSocial و#page-menu لسه عندهم min-height = الشاشة
      فبيسيبوا ~٢٢٠px فراغ تحت وبيخلّوا الصفحة تتسكرول ١١٩px من غير محتوى. */
   #pgSocial{min-height:0!important}
