@@ -1600,7 +1600,8 @@ body{padding-bottom:0!important}
    فراغ تحت آخر عنصر (الباقي ٧٤px مسافة شريط التطبيق). بنخلي الصفحة تاخد
    ارتفاع الفيو ناقص الـ٧٤، فالفراغ يبقى ٧٤ زي كل الصفحات — مفيش أي تغيير
    في الشكل، بس الصفحة بتتمدّد لآخر الشاشة. */
-#view-social #pgSocial{min-height:calc(100% - 74px);padding-bottom:74px;box-sizing:border-box}
+#view-social #pgSocial{flex:1 1 auto!important;min-height:0!important;box-sizing:border-box!important;padding-bottom:74px!important;display:flex!important;flex-direction:column!important}
+#view-social #pgSocial > .pg-wrap{margin-top:auto!important}
 #view-social{padding-bottom:0!important}
 
 /* (١ يناير) شريط جملة الرئيسية كان بيعتصّر في الطولي (flex-shrink) فالإنجليزي
