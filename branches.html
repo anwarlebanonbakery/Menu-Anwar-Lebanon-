@@ -117,9 +117,9 @@ body{font-family:'Cairo',system-ui,sans-serif;color:#174648;display:flex;flex-di
 /* (١ يناير، Moo) العرضي: المحتوى يبدأ من تحت الهيرو على طول، والموبايل ياخد الطول
    المتاح بس (الرسمة SVG بـmeet) فما بيتقطعش من تحت على أي ارتفاع شاشة. */
 @media (min-width:761px) and (orientation:landscape) and (max-width:1399px){
-  .wrap{padding-top:0;padding-bottom:10px;align-items:stretch;margin-top:0}
-  .lay{align-items:stretch;margin-top:0}
-  .copy{align-self:flex-start;padding-top:var(--page-hero-gap);margin-top:0}
+  .wrap{padding-top:0;padding-bottom:10px;align-items:stretch}
+  .lay{align-items:stretch}
+  .copy{align-self:flex-start;padding-top:var(--page-hero-gap)}
   .slot{align-items:center;justify-content:center}
   .art{width:100%;height:100%;aspect-ratio:auto}
 }
@@ -129,8 +129,8 @@ body{font-family:'Cairo',system-ui,sans-serif;color:#174648;display:flex;flex-di
   .art{width:100%}
 }
 @media (min-width:1400px) and (orientation:landscape){
-  .wrap{padding-top:0;margin-top:0}
-  .copy{align-self:flex-start;padding-top:var(--page-hero-gap);margin-top:0}
+  .wrap{padding-top:0}
+  .copy{align-self:flex-start;padding-top:var(--page-hero-gap)}
   .art{max-height:calc(100vh - 10vw - 24px)}
 }
 svg{display:block;width:100%;height:auto;font-family:'IBM Plex Sans Arabic',sans-serif}
