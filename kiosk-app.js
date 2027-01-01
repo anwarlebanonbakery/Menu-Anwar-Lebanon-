@@ -3833,3 +3833,56 @@ window.addEventListener('message', (e) => {
   if (!frame || e.source !== frame.contentWindow) return;
   safeInvoke(goHome);
 });
+
+/* ══════════════════════════════════════════════════════════════════
+   (١ يناير، Moo) توحيد موضع بلوك الكلام بين «تابعنا» و«الفروع»:
+   المسافة من آخر الهيرو لأول سطر كلام = رقم واحد، ومحسوبة من قياس
+   الهيرو الفعلي لكل مقاس — مش padding/clamp ثابت. وكمان: تابعنا على
+   الموبايل بتشيل الـ74px الزيادة اللي كانت بتعمل سكرول فاضي.
+   ══════════════════════════════════════════════════════════════════ */
+const PAGE_COPY_GAP = 132;   // عرضي: من آخر الهيرو لأول سطر كلام
+const PAGE_COPY_GAP_PORTRAIT = 0;
+
+function alignPageCopy() {
+  const landscape = window.innerWidth >= 761 && window.innerWidth > window.innerHeight;
+  const gap = landscape ? PAGE_COPY_GAP : PAGE_COPY_GAP_PORTRAIT;
+  const fix = (doc, heroSel, copySel, ebSel) => {
+    try {
+      if (!doc) return;
+      const hero = doc.querySelector(heroSel);
+      const copy = doc.querySelector(copySel);
+      const eb = doc.querySelector(ebSel);
+      if (!hero || !copy || !eb) return;
+      copy.style.paddingTop = '0px';
+      const actual = eb.getBoundingClientRect().top - hero.getBoundingClientRect().bottom;
+      const want = Math.max(0, Math.round(gap - actual));
+      if (Math.abs((parseFloat(copy.style.paddingTop) || 0) - want) > 0.5) copy.style.paddingTop = want + 'px';
+    } catch (e) {}
+  };
+  fix(document, '#pgSocial .pg-hero', '#pgSocial .pgsf-copy', '#pgSocial .pgsf-eyebrow');
+  const f = document.getElementById('branchesFrame');
+  if (f && f.contentDocument) fix(f.contentDocument, '.pg-hero', '.copy', '.eyebrow');
+}
+
+function socialPhoneBottomFix() {
+  try {
+    const socialOn = document.getElementById('view-social');
+    const active = socialOn && socialOn.classList.contains('active') && window.innerWidth <= 760;
+    document.body.style.paddingBottom = active ? '0px' : '';
+    if (socialOn) socialOn.style.paddingBottom = active ? '0px' : '';
+  } catch (e) {}
+}
+
+let pageCopyTimer = null;
+function schedulePageCopy() {
+  clearTimeout(pageCopyTimer);
+  pageCopyTimer = setTimeout(() => { alignPageCopy(); socialPhoneBottomFix(); }, 120);
+}
+window.addEventListener('load', schedulePageCopy);
+window.addEventListener('resize', schedulePageCopy);
+window.addEventListener('orientationchange', schedulePageCopy);
+document.addEventListener('click', () => setTimeout(schedulePageCopy, 400), true);
+const branchesFrameEl = document.getElementById('branchesFrame');
+if (branchesFrameEl) branchesFrameEl.addEventListener('load', schedulePageCopy);
+setTimeout(schedulePageCopy, 1200);
+setTimeout(schedulePageCopy, 2600);
