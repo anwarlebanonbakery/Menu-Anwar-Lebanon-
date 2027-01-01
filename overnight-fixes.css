@@ -1293,3 +1293,22 @@ body:has(#appInstallWrap.is-on):not(:has(#view-catering.active)):not(.sheet-open
    في ١٠٠% العنوان المطبوع بيختفي (ومكرر تحت الورقة)، والمكونات بتتقص من فوق
    ككروب طبيعي. القاعدة على ورقة المنتج بس. (١ يناير) */
 #itemSheet .is-media img{object-position:50% 100%!important}
+
+
+/* ── معرض العروض على الموبايل: كارت في كل سطر بعرض الشاشة، بدل شريط الأكورديون الأفقي ──
+   تحت ٦٤٠px الشريط الأفقي كان بيمد لـ٦٦١px جوه شاشة ٣٩٠ (سكرول أفقي ظاهر + فراغ ميت
+   تحت المعرض). الكروت بقت عمودية بعرض الشاشة وبارتفاعها الطبيعي، والأكورديون بيفضل
+   للشاشات الأكبر بس. (١ يناير) */
+@media (max-width:640px){
+  #view-inner.offers-mode .gallery-view{
+    columns:1!important;column-gap:0!important;
+    display:block!important;overflow-x:visible!important;height:auto!important;
+    padding:12px 14px 24px!important;scroll-snap-type:none!important;
+  }
+  #view-inner.offers-mode .gallery-item{
+    width:100%!important;max-width:100%!important;flex:none!important;
+    margin:0 0 12px!important;border-radius:16px!important;scroll-snap-align:none!important;
+  }
+  #view-inner.offers-mode .gallery-item img{width:100%!important;height:auto!important;object-fit:contain!important}
+  #view-inner.offers-mode .gallery-item::after{border-radius:16px!important}
+}

@@ -595,12 +595,16 @@
 /* شريط المعرض: لمسة على صورة توسّعها، ولمسة تانية عليها تفتحها بالحجم الكامل (نفس سلوك المعرض القديم). */
 (function () {
   'use strict';
+  function isNarrow() { return !!(window.matchMedia && window.matchMedia('(max-width: 640px)').matches); }
   function armGallery() {
     var g = document.getElementById('galleryView');
     if (!g || !g.querySelector('.gallery-item')) return;
     var inner = document.getElementById('view-inner');
     // معرض الصور العادي (زي حلويات غربية) بيرجع شبكة زي الأول. الأكورديون للعروض بس.
     if (!inner || !inner.classList.contains('offers-mode')) { g.classList.remove('acc-on'); return; }
+    // تحت ٦٤٠px الكروت بتبقى عمودية بعرض الشاشة (overnight-fixes.css)، فالأكورديون
+    // الأفقي مالوش لازمة وبيخلي اللمسة الأولى تضيّع على التوسيع. (١ يناير)
+    if (isNarrow()) { g.classList.remove('acc-on'); return; }
     g.classList.add('acc-on');
     if (!g.querySelector('.gallery-item.acc-open')) {
       var first = g.querySelector('.gallery-item');
@@ -626,6 +630,7 @@
     armGallery();
   });
   window.addEventListener('load', armGallery);
+  window.addEventListener('resize', armGallery);
 })();
 
 /* ═══ holo-card.js ═══ */
