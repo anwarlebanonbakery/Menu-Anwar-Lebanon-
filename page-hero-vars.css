@@ -1,0 +1,32 @@
+/* (١ يناير، Moo) متغيّرات واحدة لنصوص صفحتي «تابعنا» و«الفروع» — مصدر واحد للحجم،
+   الصفحتين بياخدوا منها، عشان ما يختلفوش تاني. المرجع = صفحة الفروع. */
+:root{
+  --page-eyebrow-size:10px;
+  --page-eyebrow-ls:.34em;
+  --page-title-size:clamp(24px,3.2vw,46px);
+  --page-title-lh:1.3;
+  --page-sub-size:clamp(13px,1.15vw,15.5px);
+  --page-sub-lh:1.95;
+  --page-copy-nudge:0px;
+}
+/* تابلت طولي */
+@media (min-width:700px) and (max-width:900px) and (orientation:portrait){
+  :root{
+    --page-title-size:clamp(30px,4.4vw,40px);
+    --page-sub-size:15px;
+    --page-sub-lh:1.85;
+    --page-copy-nudge:10px;
+  }
+}
+/* عرضي */
+@media (min-width:761px) and (orientation:landscape){
+  :root{
+    --page-eyebrow-size:12.5px;
+    --page-eyebrow-ls:.3em;
+    --page-title-size:clamp(34px,4.2vw,66px);
+    --page-title-lh:1.3;
+    --page-sub-size:clamp(17px,1.3vw,21.5px);
+    --page-sub-lh:1.85;
+    --page-copy-nudge:0px;
+  }
+}

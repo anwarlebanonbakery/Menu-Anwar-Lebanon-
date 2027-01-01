@@ -1474,3 +1474,12 @@ html,body{overflow-x:clip}
   #pgSocial .pgsf-sub{font-size:clamp(17px,1.3vw,21.5px);line-height:1.85;max-width:40ch}
   #pgSocial .pgsf-chip{font-size:clamp(14px,1.08vw,16px);padding:11px 18px}
 }
+
+/* (١ يناير، Moo) توحيد نصوص «تابعنا» مع «الفروع» على متغيّرات page-hero-vars.css.
+   الأحجام بس (eyebrow/عنوان/عنوان تاني/وصف) — زرار الكارت والشرايط مش جزء من التوحيد. */
+:is(#pgSocial,#pgBranches) .pgsf-eyebrow{font-size:var(--page-eyebrow-size)!important;letter-spacing:var(--page-eyebrow-ls)!important}
+:is(#pgSocial,#pgBranches) .pgsf-title{font-size:var(--page-title-size)!important;line-height:var(--page-title-lh)!important}
+:is(#pgSocial,#pgBranches) .pgsf-sub{font-size:var(--page-sub-size)!important;line-height:var(--page-sub-lh)!important}
+@media (min-width:700px) and (max-width:900px) and (orientation:portrait){
+  #pgSocial .pgsf-copy{padding-top:var(--page-copy-nudge)!important}
+}
