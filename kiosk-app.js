@@ -137,6 +137,7 @@ const REPO_CAT_IMAGES = {
   'نواشف': 'nawashif',
   'المكسرات': 'nuts',
   'عروضنا': 'offers',
+  'الحلويات الشرقية': 'oriental',
   'مواد غذائية': 'pantry',
   'البيتزا': 'pizza',
   'حلويات غربية': 'western'
