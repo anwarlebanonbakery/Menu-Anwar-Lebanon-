@@ -1419,8 +1419,8 @@ html,body{overflow-x:clip}
   /* الكروت: أكبر + مايلة أكتر (fan حقيقي) بدل ما تكون مرصوصة عمودي.
      --sx اتزوّد (إزاحة أفقية) و--sy اتقلّل (إزاحة رأسية) فالكروت بتفرد على الجنب،
      و--rz/--ry اتضاعفوا فالزاوية بانت. --fh أكبر شوية عشان الكارت الأمامي يبان كامل. */
-  #pgSocial .pgsf{--cw:min(calc(100cqw*.84),calc((100vh - 400px) / 1.45));
-    --sx:calc(var(--cw)*.055);--sy:calc(var(--cw)*.09);--rz:-3.6deg;--ry:-4.6deg;
+  #pgSocial .pgsf{--cw:min(calc(100cqw*.76),calc((100vh - 400px) / 1.45));
+    --sx:calc(var(--cw)*.055);--sy:calc(var(--cw)*.105);--rz:-3.6deg;--ry:-4.6deg;
     --head:calc(var(--cw)*.05);--fh:calc(var(--ch)*1.12);
     margin-top:49px!important;margin-bottom:0!important}
   /* المحتوى بقى ٦٢٣px، بس #pgSocial و#page-menu لسه عندهم min-height = الشاشة
@@ -1428,6 +1428,20 @@ html,body{overflow-x:clip}
   #pgSocial{min-height:0!important}
   #page-menu{min-height:0!important}
   #view-social{min-height:0!important}
+  /* (١ يناير) لمسة 3D: منظور حقيقي + عمق متدرّج لكل كارت + ميل خفيف للخلف
+     + ظل بيكبر مع القرب + لمعة على الحرف. كله transform/box-shadow، مفيش layout. */
+  #pgSocial .pgsf-stage{perspective:1000px;perspective-origin:50% 38%;transform-style:preserve-3d}
+  #pgSocial .pgsf-card{
+    transform-style:preserve-3d;will-change:transform;
+    transform:translate(-50%,-50%)
+      translate3d(calc(var(--flip) * var(--sx) * var(--i)),calc(var(--sy) * var(--i) * -1),calc(var(--i) * -22px))
+      rotateZ(calc(var(--rz) * var(--i) * var(--flip)))
+      rotateY(calc(var(--ry) * var(--i) * var(--flip)))
+      rotateX(6deg);
+    box-shadow:0 calc(20px + var(--i) * 3px) calc(36px + var(--i) * 7px) calc(-18px - var(--i) * 2px) rgba(12,42,44,.5),
+      inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  #pgSocial .pgsf-card.is-front{box-shadow:0 42px 72px -30px rgba(10,36,38,.72),inset 0 1px 0 rgba(255,255,255,.24)}
 }
 
 /* ── (١ يناير) زرار الرجوع للرئيسية على صفحة تابعنا ──
