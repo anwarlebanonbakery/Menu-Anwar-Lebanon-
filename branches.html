@@ -2,7 +2,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <!-- (١ يناير) نفس فونتات صفحة تابعنا بالحرف: Cairo + Aref Ruqaa (العنوان) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cormorant+Garamond:wght@400;700&family=Cairo:wght@400;500;600;700;900&family=Tajawal:wght@400;500;700;800;900&family=Playfair+Display:wght@600;700&family=Figtree:wght@400;500;600&family=Aref+Ruqaa:wght@400;700&display=swap">
-<link rel="stylesheet" href="./page-hero-vars.css?v=20270101c">
+<link rel="stylesheet" href="./page-hero-vars.css?v=20270101d">
 <style>
 html,body{margin:0;background:#fff;overflow-x:hidden}
 body{font-family:'Cairo',system-ui,sans-serif;color:#174648;display:flex;flex-direction:column;min-height:100vh}
@@ -187,7 +187,22 @@ dialog button{margin-top:16px;width:100%;padding:11px;border-radius:12px;border:
    آخر المحتوى، فبتعمل ارتفاع زيادة جوه الإطار وسكرول/قصّ. قصّها عند حدود
    السلت — الجزء اللي تحت الحد مش باين أصلًا، فالشكل ما بيتغيّرش. */
 .slot{overflow:clip}
-</style></head><body>
+</style><style>
+/* ═══ (١ يناير) مقياس الآيباد العرضي ١١٨٠×٨٢٠ جوه صفحة الفروع ═══════════
+   الحاوية والنصوص والزرار كانوا مسقوفين px، فالصفحة على ١٩٢٠ كانت بتفضل
+   بنفس مقاس الآيباد والفراغ حوالينها هو اللي بيكبر. مقاسات بس —
+   الـkeyframes والـSVG المتحرك (pin/drop/pop/float/ping/sweep) مش متلمسين. */
+@media (min-width:1180px){
+  html{--s:calc(100vw / 1180)}
+  .wrap{max-width:calc(1240 * var(--s))!important}
+  .back-home{width:calc(42 * var(--s))!important;height:calc(42 * var(--s))!important;top:calc(16 * var(--s))!important;right:calc(16 * var(--s))!important}
+  .chip{font-size:calc(16 * var(--s))!important;padding:calc(11 * var(--s)) calc(18 * var(--s))!important}
+  .sub{margin-bottom:calc(18 * var(--s))!important}
+  .title{margin-bottom:calc(12 * var(--s))!important}
+  .eyebrow{margin-bottom:calc(10 * var(--s))!important}
+}
+</style>
+</head><body>
 <button class="back-home" id="backHome" type="button" aria-label="رجوع للرئيسية">→</button>
 <section class="pg-hero"><picture><source media="(min-width:761px) and (orientation:landscape)" srcset="img/pages/branches-hero-ar-2400-20261231.webp"><img src="img/pages/anwar-hero-branches-1600x679-b082792a.jpg" alt="فروع أنوار لبنان"></picture></section>
 <main class="wrap"><section class="lay">
