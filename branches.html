@@ -91,7 +91,11 @@ svg{display:block;width:100%;height:auto;font-family:'IBM Plex Sans Arabic',sans
 .xp-x{position:absolute;top:12px;left:12px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,12,14,.55);color:#fff;font:400 20px/1 system-ui;cursor:pointer;z-index:2;display:grid;place-items:center;padding:0}
 .xp-x:hover{background:rgba(10,12,14,.8)}
 
-.card{cursor:pointer;transition:transform .3s}.card:hover,.card:focus-visible{transform:translateY(-10px);outline:0}.card:focus-visible .bd{stroke:#C8913F}
+/* (١ يناير) كان .bd بيتلوّن ذهبي على focus-visible فيبان إطار أصفر حوالين الكارت
+   لما تدوس عليه. الإطار اتشال، والرفع سايب زي ما هو، والهايلايت الافتراضي للمتصفح
+   اتقفل كمان. */
+.card{cursor:pointer;transition:transform .3s;-webkit-tap-highlight-color:transparent}
+.card:hover,.card:focus,.card:focus-visible{transform:translateY(-10px);outline:0}
 dialog{border:0;border-radius:18px;background:#0b0b0d;color:#fff;font:16px/2 'IBM Plex Sans Arabic',sans-serif;width:min(320px,80vw);padding:24px}dialog::backdrop{background:#0008}dialog a{color:#F2C078}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}.ph{animation:rise 1s cubic-bezier(.2,.8,.2,1) backwards}
 .pin{animation:drop .7s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:var(--d)}
