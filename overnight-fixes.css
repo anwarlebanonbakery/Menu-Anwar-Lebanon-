@@ -1544,3 +1544,54 @@ body{padding-bottom:0!important}
    بالظبط، فالشكل ما بيتغيّرش (الجزء اللي تحت الشاشة مش باين أصلًا) والسكرول
    الزيادة بيتشال. */
 #pgSocial .pgsf-slot{overflow:clip}
+
+/* ═══════════════════════════════════════════════════════════════════
+   (١ يناير ٢٠٢٧ — لستة مومو على الديسكتوب) مقاسات ومسافات بس.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* (١) هيرو الرئيسية كان بيكبر مع العرض: ٦١١px على ١٤٤٠ (٦٨٪) و٨١٥ على
+   ١٩٢٠ (٧٥٪)، فالجريد كله تحت الطية. الارتفاع جاي من إعداد في اللوحة
+   (--hero-h-desktop)، فبنحطه بسقف نسبة زي الآيباد العرضي (٤٤٪ من الشاشة). */
+@media (min-width:1180px){
+  html body #page-menu #view-home .menu-hero{
+    height:min(var(--hero-h-desktop,340px),44vh)!important;
+    aspect-ratio:auto!important;
+    max-height:44vh!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+  html body #page-menu #view-home .menu-hero > img,
+  html body #page-menu #view-home .menu-hero .menu-hero-bg{
+    height:100%!important;
+    object-fit:contain!important;
+    background-size:contain!important;
+    background-repeat:no-repeat!important;
+    background-position:center center!important;
+  }
+}
+
+/* (٢) شريط الشيبس على ١١٨٠+ كان بيسكرول والشيب الأول (البحث) بيطلع بره
+   الشاشة (-٢٥١px على ١٤٤٠). بيرجع لحاوية ١٢٠٠ متمركزة، والشيبس بتلفّ
+   صفّين بدل ما تتقص، والسهم ما لوش لزمة لما مفيش سكرول. */
+@media (min-width:1180px){
+  #page-menu #homeBar{max-width:1200px!important;margin:0 auto!important;padding-left:0!important;padding-right:0!important;display:block!important}
+  #page-menu #view-home .hb-chips{flex-wrap:wrap!important;overflow:visible!important;padding-inline-end:0!important}
+  #page-menu #hbMore{display:none!important}
+}
+
+/* (٤) جريد الأصناف على الديسكتوب كان max-width:none فالكروت بقت لازقة في
+   حدود الشاشة (أول كارت وآخر كارت مقصوصين). بيرجع لسقف عرض متمركز. */
+@media (min-width:601px) and (max-width:1499px){
+  #view-inner .products-grid.products-grid{max-width:1320px!important;margin-left:auto!important;margin-right:auto!important}
+}
+
+/* (٥) تابات القسم على الطولي: الشريط بيسكرول أفقياً فآخر تاب بيتقص عند الحد.
+   بتلفّ صفّين على الطولي بدل القص. العرضي (١١٨٠+) زي ما هو. */
+@media (max-width:1179px){
+  html body #view-inner .section-tabs-bar{
+    flex-wrap:wrap!important;
+    overflow:visible!important;
+    justify-content:center!important;
+    row-gap:8px!important;
+  }
+}
