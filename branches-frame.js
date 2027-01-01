@@ -14,11 +14,12 @@
   /* (١ يناير) كان فيه min-height = الشاشة، فالصفحة الداخلية كانت بتتوسّط المحتوى
      وتسيب ~٧٥px فراغ فوق و~٨٥px تحت. الارتفاع بقى على قد المحتوى بالظبط
      (postMessage بيحدّده)، فمفيش فراغ داخلي. */
-  st.textContent = '#view-branches iframe{flex:0 0 auto;width:100%;border:0;display:block;background:#fff;height:auto;min-height:0}';
+  st.textContent = '#view-branches iframe{flex:0 0 auto;width:100%;border:0;display:block;background:#fff;height:auto;min-height:calc(100vh - 72px)}' +
+                   '@media(max-width:640px){#view-branches iframe{min-height:calc(100vh - 56px)}}';
   document.head.appendChild(st);
 
   var lang = function () { return document.documentElement.lang === 'en' ? 'en' : 'ar'; };
-  var src = function () { return './branches.html?embed=1&v=20270101e' + (lang() === 'en' ? '&lang=en' : ''); };
+  var src = function () { return './branches.html?embed=1&v=20270101f' + (lang() === 'en' ? '&lang=en' : ''); };
 
   host.innerHTML = '<iframe id="branchesFrame" src="' + src() + '" title="الفروع" loading="eager"></iframe>';
   var f = document.getElementById('branchesFrame');
