@@ -3860,8 +3860,26 @@ function alignPageCopy() {
     } catch (e) {}
   };
   fix(document, '#pgSocial .pg-hero', '#pgSocial .pgsf-copy', '#pgSocial .pgsf-eyebrow');
+  /* الفروع في iframe بارتفاع/موضع مختلف شوية — فبنحاذي على نفس الـY المطلق
+     بتاع تابعنا، مش على هيرو الفروع، عشان السطور تطلع على خط واحد في اللقطتين. */
   const f = document.getElementById('branchesFrame');
-  if (f && f.contentDocument) fix(f.contentDocument, '.pg-hero', '.copy', '.eyebrow');
+  const socialHero = document.querySelector('#pgSocial .pg-hero');
+  if (f && f.contentDocument && socialHero) {
+    try {
+      const target = socialHero.getBoundingClientRect().bottom + gap;   // إحداثي الصفحة الأم
+      const d = f.contentDocument;
+      const copy = d.querySelector('.copy'), eb = d.querySelector('.eyebrow');
+      const fTop = f.getBoundingClientRect().top;
+      if (copy && eb) {
+        copy.style.setProperty('padding-top', '0px', 'important');
+        const cur = fTop + eb.getBoundingClientRect().top;
+        const want = Math.max(0, Math.round(copy.getBoundingClientRect().top ? (parseFloat(getComputedStyle(copy).paddingTop) || 0) + (target - cur) : 0));
+        copy.style.setProperty('padding-top', want + 'px', 'important');
+      }
+    } catch (e) {}
+  } else if (f && f.contentDocument) {
+    fix(f.contentDocument, '.pg-hero', '.copy', '.eyebrow');
+  }
 }
 
 function socialPhoneBottomFix() {
