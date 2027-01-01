@@ -1483,3 +1483,11 @@ html,body{overflow-x:clip}
 @media (min-width:700px) and (max-width:900px) and (orientation:portrait){
   #pgSocial .pgsf-copy{padding-top:var(--page-copy-nudge)!important}
 }
+
+/* (١ يناير، Moo) تابعنا على الموبايل: ارتفاع الصفحة كان ٩١٨ على شاشة ٨٤٤ — مش من الكروت،
+   من padding-bottom 74px على body والـview (مساحة الأزرار العائمة) وبيزوّد سكرول فاضي.
+   بنشيله بس لما تابعنا تكون الصفحة النشطة، والأزرار العائمة بتفضل فوق الكروت. */
+@media (max-width:760px){
+  .menu-view.active:has(> #pgSocial){padding-bottom:0!important}
+  body:has(.menu-view.active > #pgSocial){padding-bottom:0!important}
+}
