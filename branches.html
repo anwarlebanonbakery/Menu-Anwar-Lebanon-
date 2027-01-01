@@ -138,7 +138,7 @@ svg{display:block;width:100%;height:auto;font-family:'IBM Plex Sans Arabic',sans
 /* ── كارت الفرع بيفتح بأنيميشن من مكانه على الموبايل ── */
 .xw{position:fixed;inset:0;z-index:60;display:none}
 .xw.on{display:block}
-.xbd{position:absolute;inset:0;background:rgba(12,32,33,.42);opacity:0;transition:opacity .4s}
+.xbd{position:absolute;inset:0;background:rgba(12,32,33,.42);opacity:0;transition:opacity .5s}
 .xw.on .xbd{opacity:1}
 .xp{position:fixed;transform-origin:top left;transition:transform .5s cubic-bezier(.2,.85,.2,1),box-shadow .4s;border-radius:26px;overflow:hidden;background:linear-gradient(160deg,#0b0b0d,#111518);box-shadow:0 40px 80px -30px rgba(10,30,30,.7),inset 0 1px 0 rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;will-change:transform}
 .xp .xp-ph{position:relative;flex:0 0 44%;overflow:hidden}
@@ -182,6 +182,12 @@ dialog .row{display:flex;gap:10px;align-items:baseline;margin:0 0 11px;font-size
 dialog .row b{color:#F2C078;font-weight:700;flex:0 0 auto;min-width:70px}
 dialog .row span{color:#e9e4dc}
 dialog button{margin-top:16px;width:100%;padding:11px;border-radius:12px;border:1px solid #ffffff26;background:#17171a;color:#fff;font:600 15px/1 'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
+
+/* ═══ (١ يناير ٢٠٢٧) رجوع كروت الفروع بأنيميشن بعد قفل شيت الفرع ═══
+   نفس @keyframes cardIn بالحرف ونفس المدة والمنحنى اللي في صفحة الصنف
+   (index.html: cardIn .5s ease). إضافة بس: مفيش أي قاعدة موجودة اتغيّرت. */
+@keyframes cardIn { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+.card.return-in { animation: cardIn .5s ease both; }
 </style></head><body>
 <button class="back-home" id="backHome" type="button" aria-label="رجوع للرئيسية">→</button>
 <section class="pg-hero"><picture><source media="(min-width:761px) and (orientation:landscape)" srcset="img/pages/branches-hero-ar-2400-20261231.webp"><img src="img/pages/anwar-hero-branches-1600x679-b082792a.jpg" alt="فروع أنوار لبنان"></picture></section>
@@ -295,8 +301,15 @@ const rowsOf=b=>{
   return r.join('');
 };
 let lastFocus=null;
+const replayCards=()=>{document.querySelectorAll('.card').forEach(c=>{
+  c.classList.remove('return-in'); void c.getBoundingClientRect();
+  c.classList.add('return-in');
+  setTimeout(()=>c.classList.remove('return-in'),620);});};
 const closeXp=()=>{xp.classList.remove('in');xw.classList.remove('on');xp.style.transform='none';xp.style.width='0px';xp.style.height='0px';
-  setTimeout(()=>{xw.style.display='none';},420); if(lastFocus&&lastFocus.focus)lastFocus.focus();};
+  setTimeout(()=>{xw.style.display='none';},420);
+  /* إعادة cardIn بعد ما البانل يخلص يرجع (٠.٥s) — مش وهو بيتحرك */
+  setTimeout(replayCards,520);
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();};
 const open=e=>{
   const k=e.dataset.k, b=BRSD[k]||{name:e.dataset.n};
   const g=e.closest('g'); const r=(g||e).getBoundingClientRect();
