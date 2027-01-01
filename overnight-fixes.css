@@ -1384,3 +1384,13 @@ body:has(#appInstallWrap.is-on):not(:has(#view-catering.active)):not(.sheet-open
     min-height:3.75em!important;
   }
 }
+
+/* ── أسماء الشيبس في شريط الرئيسية على الموبايل (١ يناير) ──
+   الشيب كان مسقوف على ١٩٠px (design-system)، والاسم جواه ١٢٦px بس، فخمس أسماء
+   إنجليزي واتنين عربي كانوا مقصوصين بـ«…»: «Graduation Chocolate B…».
+   السقف بقى ٣٠٠px (أو ٨٠٪ من عرض الشاشة، الأصغر) — الشيب بياخد عرض محتواه
+   لحد السقف ده، والشريط بيسكرول أفقي زي ما هو. شكل الشيب والصور اللي جواه
+   وارتفاعه ما اتلمسوش، و٧٠٠px+ زي ما هو. */
+@media (max-width:699px){
+  #view-home .hb-chip{max-width:min(80vw,300px)!important}
+}
