@@ -954,3 +954,46 @@
     window.addEventListener('resize', function () { size(); draw(reduce.matches ? 12.0 : (performance.now() - t0) / 1000); });
   }
 })();
+
+
+/* ═══ شريط تابات القسم: إشارة إن فيه تابات مخفية على الجنب ═══ */
+/* تلاشي على الحرف اللي لسه فيه محتوى ناقص بس، وبيتشال لما توصل لآخر الشريط.
+   تغيير بصري بحت — مفيش أي تغيير في السلوك أو في ترتيب التابات. (١ يناير) */
+(function () {
+  'use strict';
+  var bar = null;
+  function paint(el) {
+    var max = el.scrollWidth - el.clientWidth;
+    if (max < 4) { el.classList.remove('tabfade-l', 'tabfade-r'); return; }
+    var sl = Math.abs(el.scrollLeft);
+    var rtl = getComputedStyle(el).direction === 'rtl';
+    var atStart = sl < 3, atEnd = sl >= max - 3;
+    el.classList.toggle('tabfade-l', rtl ? !atEnd : !atStart);
+    el.classList.toggle('tabfade-r', rtl ? !atStart : !atEnd);
+  }
+  function arm() {
+    var b = document.getElementById('sectionTabsBar');
+    if (!b) return false;
+    if (b !== bar) {
+      bar = b;
+      b.addEventListener('scroll', function () { paint(b); }, { passive: true });
+      try { new MutationObserver(function () { paint(b); }).observe(b, { childList: true, subtree: true }); } catch (e) {}
+    }
+    paint(b);
+    return true;
+  }
+  /* الشريط بيترسم بعد ما الداتا توصل، فبنستنى ظهوره بدل ما نفترض إنه موجود */
+  function waitForBar() {
+    if (arm()) return;
+    var mo = new MutationObserver(function () { if (arm()) mo.disconnect(); });
+    try { mo.observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+    setTimeout(function () { mo.disconnect(); arm(); }, 15000);
+  }
+  document.addEventListener('DOMContentLoaded', waitForBar);
+  window.addEventListener('load', waitForBar);
+  window.addEventListener('resize', arm);
+  setTimeout(arm, 1200);
+  /* الشريط بيتبني تاني مع كل رسم للقسم (ومع تبديل اللغة)، فبنعيد الربط على العنصر الجديد */
+  var inner = document.getElementById('view-inner');
+  if (inner) { try { new MutationObserver(function () { arm(); }).observe(inner, { childList: true, subtree: true }); } catch (e) {} }
+})();

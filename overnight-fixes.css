@@ -1312,3 +1312,24 @@ body:has(#appInstallWrap.is-on):not(:has(#view-catering.active)):not(.sheet-open
   #view-inner.offers-mode .gallery-item img{width:100%!important;height:auto!important;object-fit:contain!important}
   #view-inner.offers-mode .gallery-item::after{border-radius:16px!important}
 }
+
+
+/* ── شريط تابات القسم على الموبايل: تلاشي على الحرف اللي لسه فيه تابات مخفية ──
+   i18n.css كان بيحط تلاشي ١٦px على الطرفين دايمًا — خافت أوي (التاب التالت كان بيتقص
+   في نص الكلمة من غير أي إشارة) وبيوحي بسكرول في الاتجاه اللي خلص أصلاً. دلوقتي التلاشي
+   ٤٨px على الحرف اللي فيه محتوى ناقص بس، وبيتشال لما توصل لآخر الشريط. (١ يناير) */
+@media (max-width:899px){
+  #sectionTabsBar{-webkit-mask-image:none;mask-image:none}
+  #sectionTabsBar.tabfade-r{
+    -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 48px),transparent 100%);
+    mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 48px),transparent 100%);
+  }
+  #sectionTabsBar.tabfade-l{
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 48px,#000 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 48px,#000 100%);
+  }
+  #sectionTabsBar.tabfade-l.tabfade-r{
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 48px,#000 calc(100% - 48px),transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 48px,#000 calc(100% - 48px),transparent 100%);
+  }
+}
