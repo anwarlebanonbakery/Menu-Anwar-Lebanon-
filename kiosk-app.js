@@ -231,14 +231,18 @@ function catCardImage(cat) {
 }
 /* بانر صفحة القسم */
 function catHeaderImage(cat, width) {
-  /* بانرات الأقسام الإنجليزية لسه بتتولّد — في الوضع الإنجليزي بنستخدم صورة الكارت الإنجليزية
-     في الهيرو (مفيش مربع فاضي، ومفيش صورة عربية في الإنجليزي) — بطلب مومو 2027-01-01 */
+  /* الإنجليزي: بانر القسم لو موجود ياخد الهيرو؛ لو لسه ما اتولّدش نرجع لصورة الكارت
+     الإنجليزية (مفيش مربع فاضي، ومفيش صورة عربية في الإنجليزي). (مراجعة 2027-01-01) */
+  if (catArtIsEn()) {
+    const enBanner = catArtEnUrl(cat, 'banner');
+    if (enBanner) return avifUrl(enBanner);
+  }
+  const enUrl = catArtEnUrl(cat, 'banner');
+  if (enUrl) return avifUrl(enUrl);
   if (catArtIsEn()) {
     const enCard = catArtEnUrl(cat, 'card');
     if (enCard) return avifUrl(enCard);
   }
-  const enUrl = catArtEnUrl(cat, 'banner');
-  if (enUrl && catArtIsEn()) return avifUrl(enUrl);
   return catBannerArUrl(cat);
 }
 
@@ -461,7 +465,7 @@ function countLabelHtml(cat){ const l = countLabel(cat); return l.charAt(0) === 
 function countLabel(cat) {
   if (cat.displayType === 'image') return '<svg class="hg-ic" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg> اضغط لعرض المنيو';
   if (cat.displayType === 'gallery') return '<svg class="hg-ic" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.6" cy="9.8" r="1.5"/><path d="M21 15.2l-4.6-4.6-5.6 5.6"/></svg> معرض الصور';
-  if (cat.displayType === 'offers') return '<svg class="hg-ic" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M2 8h20v3.6H2zM12 11.6V21"/><path d="M12 8S8.6 7 8.6 5.3A1.85 1.85 0 0 1 12 4a1.85 1.85 0 0 1 3.4 1.3C15.4 7 12 8 12 8z"/></svg> عروضنا';
+  if (cat.displayType === 'offers') return ''; /* العنوان نفسه «عروضنا» — مفيش سطر فرعي مكرر (مراجعة 2027-01-01) */
   const n = (liveState.products[cat.id] || []).length;
   /* العدد بالعربي: صنف واحد / صنفان / 3–10 أصناف / 11 وطالع صنف */
   if (n === 1) return 'صنف واحد';
