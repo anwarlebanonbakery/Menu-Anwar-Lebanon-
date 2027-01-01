@@ -1368,3 +1368,19 @@ body:has(#appInstallWrap.is-on):not(:has(#view-catering.active)):not(.sheet-open
   #pgSocial .pgsf-mark{width:22px!important;height:22px!important}
   #pgSocial .pgsf-ring,#pgSocial .pgsf-dot{display:none!important}
 }
+
+/* ── أسماء الأصناف على الموبايل: ٣ أسطر محجوزة و٤ لو احتاجت (١ يناير) ──
+   على ٣٩٠ إنجليزي كان الاسم محبوس في سطرين (‎-webkit-line-clamp:2‎) وارتفاع محجوز
+   ٣٧px، فـ١٥ اسم من ٤٣ في القسم كانوا مقصوصين: «Beef and / Vegetable…».
+   هنا السقف بقى ٤ أسطر، والمساحة المحجوزة ٣ أسطر (3.75em = ٥٦px عند خط ١٥px)،
+   فالاسم اللي محتاج ٣ أسطر بياخدها كاملة، واللي محتاج رابعة بياخدها والصف كله
+   بيتساوى معاه (الجريد بيمدّ الكروت). الخط زي ما هو، والكارت زي ما هو،
+   و٧٠٠px+ (تابلت وديسكتوب) مالهمش دعوة. */
+@media (max-width:699px){
+  #view-inner .prod-card .prod-name,
+  #view-inner .prod-card.wide .prod-name{
+    -webkit-line-clamp:4!important;
+    line-clamp:4!important;
+    min-height:3.75em!important;
+  }
+}
