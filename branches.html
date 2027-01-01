@@ -48,17 +48,6 @@ body{font-family:'Cairo',system-ui,sans-serif;color:#174648;display:flex;flex-di
 .chip.plain:hover{transform:none;border-color:#0e3637;background:linear-gradient(180deg,#1c5254 0%,#174648 100%)}
 .chip.plain svg{stroke:#F2C86A}
 @media (max-width:699px){.chip{padding:8px 12px}}
-/* (١ يناير، Moo) ١٩٢٠: الرسمة جوه الشاشة بالكامل ومفيش قص ولا سكرول.
-   قاعدة الرسمة ١٢٨٪ من عمودها كانت بتطلّعها ١٦١px برّه الشمال وبتزوّد ٤٠px تحت.
-   فوق ١٦٠٠ بس: العمود بيوسّع شوية والرسمة ١٠٠٪ من عمودها. */
-@media (min-width:1600px){
-  .lay{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}
-  .art{width:100%}
-}
-/* (١ يناير، Moo) ١٤٠٠–١٥٩٩: ندخّل الفون ٢٦px لجوه من غير ما نغيّر حجمه */
-@media (min-width:1400px) and (max-width:1599px){
-  .art{transform:translateX(26px)}
-}
 /* (١ يناير، Moo) العرضي: نفس أحجام تابعنا بالحرف — عنوان/وصف/شرايط أكبر خطوة واضحة */
 @media (min-width:761px) and (orientation:landscape){
   .eyebrow{font-size:12.5px;letter-spacing:.3em}
@@ -116,6 +105,17 @@ body{font-family:'Cairo',system-ui,sans-serif;color:#174648;display:flex;flex-di
   .chips{justify-content:center}
   .slot{justify-content:center;width:100%}
   .art{width:100%}
+}
+/* (١ يناير، Moo) ١٩٢٠: الرسمة جوه الشاشة بالكامل ومفيش قص ولا سكرول.
+   قاعدة الرسمة ١٢٨٪ من عمودها كانت بتطلّعها ١٦١px برّه الشمال وبتزوّد ٤٠px تحت.
+   فوق ١٦٠٠ بس: العمود بيوسّع شوية والرسمة ١٠٠٪ من عمودها. */
+@media (min-width:1600px){
+  .lay{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}
+  .art{width:100%}
+}
+/* (١ يناير، Moo) ١٤٠٠–١٥٩٩: ندخّل الفون ٢٦px لجوه من غير ما نغيّر حجمه */
+@media (min-width:1400px) and (max-width:1599px){
+  .art{transform:translateX(26px)}
 }
 svg{display:block;width:100%;height:auto;font-family:'IBM Plex Sans Arabic',sans-serif}
 @media (prefers-reduced-motion:reduce){.slot .pgsf-ring,.slot .pgsf-dot{animation:none}}
