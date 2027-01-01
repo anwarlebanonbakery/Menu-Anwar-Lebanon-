@@ -1429,3 +1429,9 @@ html,body{overflow-x:clip}
   #page-menu{min-height:0!important}
   #view-social{min-height:0!important}
 }
+
+/* ── (١ يناير) زرار الرجوع للرئيسية على صفحة تابعنا ──
+   نفس زرار باقي الصفحات بالحرف (.gallery-back-btn + data-act="goHome")، بس متثبّت
+   تحت الهيدر فوق الهيرو الأخضر. */
+#view-social .social-back-btn{display:flex;top:88px;right:16px}
+@media (max-width:640px){#view-social .social-back-btn{top:68px;right:12px;width:38px;height:38px}}

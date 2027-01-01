@@ -66,6 +66,14 @@ body{font-family:'Cairo',system-ui,sans-serif;color:#174648;display:flex;flex-di
 .slot .pgsf-dot.d6{animation-duration:10s;animation-delay:-3s;opacity:.35}
 .slot .pgsf-dot.d7{animation-duration:14s;animation-delay:-6s;opacity:.3}
 .slot .pgsf-dot.d8{animation-duration:9s;animation-delay:-2.5s;opacity:.45}
+/* (١ يناير) زرار الرجوع للرئيسية — نفس زرار باقي الموقع بالحرف، جوه الإطار فوق الهيرو. */
+.back-home{position:fixed;top:16px;right:16px;z-index:250;width:42px;height:42px;border-radius:50%;
+  background:rgba(8,17,13,0.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(212,168,48,0.32);color:#F2C86A;display:flex;align-items:center;justify-content:center;
+  font-size:16px;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,0.45),inset 0 0 0 1px rgba(255,255,255,0.04);
+  transition:transform .2s ease,border-color .25s ease}
+.back-home:active{transform:scale(0.92);border-color:rgba(212,168,48,0.55)}
+@media (max-width:640px){.back-home{top:12px;right:12px;width:38px;height:38px;font-size:15px}}
 .art{position:relative;z-index:1;flex:0 0 auto;width:128%;height:auto;aspect-ratio:1850/1255;max-width:none}
 .art svg{width:100%;height:100%}
 @media (max-width:900px){.art{width:100%;aspect-ratio:auto}}
@@ -119,6 +127,7 @@ dialog .row b{color:#F2C078;font-weight:700;flex:0 0 auto;min-width:70px}
 dialog .row span{color:#e9e4dc}
 dialog button{margin-top:16px;width:100%;padding:11px;border-radius:12px;border:1px solid #ffffff26;background:#17171a;color:#fff;font:600 15px/1 'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
 </style></head><body>
+<button class="back-home" id="backHome" type="button" aria-label="رجوع للرئيسية">→</button>
 <section class="pg-hero"><picture><source media="(min-width:761px) and (orientation:landscape)" srcset="img/pages/branches-hero-ar-2400-20261231.webp"><img src="img/pages/anwar-hero-branches-1600x679-b082792a.jpg" alt="فروع أنوار لبنان"></picture></section>
 <main class="wrap"><section class="lay">
 <div class="copy">
@@ -256,4 +265,11 @@ cards.forEach(e=>key(e,()=>open(e)));
    كله وتكبر قد ما تقدر من غير ما تتقطع أي كارت أو دبوس. */
 const postHeight=()=>{try{parent.postMessage({anwarBranchHeight:Math.ceil(document.documentElement.scrollHeight)},'*')}catch(e){}};
 addEventListener('load',postHeight);addEventListener('resize',postHeight);setTimeout(postHeight,600);
-</script></body></html>
+</script><script>
+(function(){var b=document.getElementById('backHome');
+ if(!b)return;
+ b.addEventListener('click',function(e){e.preventDefault();
+   try{parent.postMessage({anwarGoHome:true},'*');}catch(err){location.href='./index.html';}
+ });})();
+</script>
+</body></html>

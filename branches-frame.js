@@ -19,11 +19,19 @@
   document.head.appendChild(st);
 
   var lang = function () { return document.documentElement.lang === 'en' ? 'en' : 'ar'; };
-  var src = function () { return './branches.html?embed=1&v=20270101j' + (lang() === 'en' ? '&lang=en' : ''); };
+  var src = function () { return './branches.html?embed=1&v=20270101k' + (lang() === 'en' ? '&lang=en' : ''); };
 
   host.innerHTML = '<iframe id="branchesFrame" src="' + src() + '" title="الفروع" loading="eager"></iframe>';
   var f = document.getElementById('branchesFrame');
 
+  /* زرار الرجوع جوّه الإطار: بيبعت anwarGoHome، وهنا بنشغّل نفس زرار الموقع. */
+  window.addEventListener('message', function (e) {
+    if (e && e.source === f.contentWindow && e.data && e.data.anwarGoHome) {
+      var g = document.getElementById('galleryBackBtn');
+      if (g) g.click();
+      return;
+    }
+  });
   window.addEventListener('message', function (e) {
     if (!e || e.source !== f.contentWindow) return;
     var d = e.data;
