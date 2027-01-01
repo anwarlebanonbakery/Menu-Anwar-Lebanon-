@@ -2636,6 +2636,7 @@ stageEl.addEventListener("pointermove", function(e){
     S.drag.vy = S.drag.vy * .6 + vy * .4;
     S.drag.lastX = e.clientX; S.drag.lastY = e.clientY; S.drag.t = now;
     if (Math.abs(e.clientX - S.drag.sx) + Math.abs(e.clientY - S.drag.sy) > 6) S.drag.moved = true;
+    if (lastTap && (Math.abs(e.clientX - lastTap.x) > 10 || Math.abs(e.clientY - lastTap.y) > 10)) lastTap.moved = true;
     b.target.x = e.clientX - SR.l; b.target.y = e.clientY - SR.t;
     b.target.z = 110; b.target.s = 1.1; b.target.o = 1;
     b.target.rz = b.tilt + S.drag.vx * 2.2;
@@ -2666,15 +2667,19 @@ stageEl.addEventListener("pointermove", function(e){
   }
 });
 
+/* (١ يناير) حارس الضغطة: الكتاب بيفتح بس لو اللمسة حركتها أقل من ١٠px وعمرها
+   أقل من ٥٠٠ms. أي حركة أكبر = المستخدم بيسكرول، مش بيفتح كتاب. */
+var lastTap = null;
 stageEl.addEventListener("pointerdown", function(e){
   stageBox(); /* PREVIEW FIX: المسرح بيتحرك مع السكرول — لازم نقرأ مكانه قبل الحساب */
+  lastTap = { x: e.clientX, y: e.clientY, t0: performance.now(), moved: false };
   try { if (stageEl.setPointerCapture) stageEl.setPointerCapture(e.pointerId); } catch (err) {}
   var idx = pick(e.clientX - SR.l, e.clientY - SR.t);
   if (idx > -1 && S.focus < 0){
     var b = books[idx];
     b.dragging = true;
     S.drag = { b: b, sx: e.clientX, sy: e.clientY, lastX: e.clientX, lastY: e.clientY,
-      t: performance.now(), vx: 0, vy: 0, moved: false };
+      t: performance.now(), t0: performance.now(), vx: 0, vy: 0, moved: false };
     tipEl.classList.remove("on");
     b.v.x = b.v.y = 0;
   } else if (idx === -1 && S.focus < 0){
@@ -2682,11 +2687,13 @@ stageEl.addEventListener("pointerdown", function(e){
   }
 });
 
-window.addEventListener("pointerup", function(){
+window.addEventListener("pointerup", function(e){
   if (S.drag){
     var b = S.drag.b, d = S.drag;
     b.dragging = false;
-    if (!d.moved){
+    var dtUp = performance.now() - (d.t0 || d.t);
+    var distUp = Math.hypot((e && e.clientX != null ? e.clientX : d.sx) - d.sx, (e && e.clientY != null ? e.clientY : d.sy) - d.sy);
+    if (!d.moved && dtUp < 500 && distUp < 10){
       lastOpenAt = performance.now();
       openBook(b.i);
     } else {
@@ -2708,6 +2715,8 @@ window.addEventListener("pointercancel", function(){
 stageEl.addEventListener("click", function(e){
   if (S.focus >= 0 || S.drag) return;
   if (performance.now() - lastOpenAt < 600) return;
+  /* نفس الحارس: لمسة طويلة أو متحركة (سكرول) مش بتفتح كتاب */
+  if (!lastTap || lastTap.moved || (performance.now() - lastTap.t0) > 500) return;
   stageBox();
   var idx = pick(e.clientX - SR.l, e.clientY - SR.t);
   if (idx > -1){ lastOpenAt = performance.now(); openBook(idx); }
