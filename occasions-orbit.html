@@ -1016,6 +1016,20 @@ body.focus.sideview .p-shots.posters .p-shot img{bottom:26px;height:calc(100% - 
 html[lang="ar"] .site-header .bt b{font-family: "El Messiri", "Cairo", serif; font-weight: 700; letter-spacing: 0;}
 html[lang="ar"] .site-header .bt span{font-family: "El Messiri", "Cairo", serif; letter-spacing: .08em;}
 </style>
+<style>
+/* ═══ (١ يناير) مقياس الآيباد العرضي ١١٨٠×٨٢٠ على صفحة المناسبات ═════════
+   العنوان والتحتاني والبانر كانوا مسقوفين (58px / 18px / 440px) فالصفحة على
+   ١٩٢٠ كانت بتفضل بنفس مقاس الآيباد. مقاسات بس — الأنيميشن (orbit/keyframes)
+   مش متلمس. */
+@media (min-width:1180px){
+  html{--s:calc(100vw / 1180)}
+  .pg-copy h1{font-size:calc(58 * var(--s))!important;margin-bottom:calc(14 * var(--s))!important}
+  .pg-copy .pg-sub{font-size:calc(18 * var(--s))!important}
+  .pg-hero{height:34vw!important}
+  body.orbitmode .headblock h1.head{font-size:calc(40 * var(--s))!important}
+  body.orbitmode .headblock .subline{font-size:calc(12.5 * var(--s))!important}
+}
+</style>
 </head>
 <body>
 <script>if(location.search.indexOf("embed=1")>-1)document.documentElement.classList.add("embed");</script>
