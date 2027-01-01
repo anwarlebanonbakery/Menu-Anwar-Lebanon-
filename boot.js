@@ -37,6 +37,10 @@
         else window.addEventListener('load', check);
         // coming back to the tab (kiosk/tablet left open for hours) is a good moment to look again
         document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
+        window.addEventListener('focus', check);
+        window.addEventListener('online', check);
+        // كشك/تابلت مفتوح أيام: فحص دوري كل ٧ دقايق — أي نشر جديد يوصل لوحده (Moo, ١ يناير)
+        setInterval(check, 7 * 60 * 1000);
       })
       .catch(function () {});
   }
