@@ -9,8 +9,10 @@ body{font-family:'Cairo',system-ui,sans-serif;color:#174648;display:flex;flex-di
 .pg-hero img{display:block;width:100%;height:auto}
 @media (min-width:761px) and (orientation:landscape){.pg-hero{height:16vh;min-height:104px}.pg-hero img{height:100%;object-fit:cover;object-position:center}}
 @media (min-width:700px) and (max-width:1200px) and (orientation:portrait){.pg-hero{height:clamp(200px,20vh,240px)}.pg-hero img{height:100%;object-fit:cover;object-position:center}}
-.wrap{width:100%;max-width:1240px;margin:0 auto;padding:clamp(8px,1.6vw,26px) clamp(16px,4vw,44px) clamp(18px,3vw,40px);flex:1 1 auto;display:flex;align-items:center;overflow:visible}
-@media (min-width:901px){.wrap{min-height:calc(84vh - 8px)}}
+.wrap{box-sizing:border-box;width:100%;max-width:1240px;margin:0 auto;padding:clamp(8px,1.6vw,26px) clamp(16px,4vw,44px) clamp(18px,3vw,40px);flex:1 1 auto;display:flex;align-items:center;overflow:visible}
+/* (١ يناير) كان min-height 84vh بيسيب ~٣٤٠px فراغ فاضي فوق المحتوى وتحت
+   (المحتوى متوسّط في صندوق أطول منه). الفراغ ده اتشال — الارتفاع بقى على قد المحتوى. */
+@media (min-width:901px){.wrap{min-height:0}}
 @media (min-width:1600px){.wrap{max-width:1560px}}
 .lay{width:100%}
 /* ── نفس شبكة صفحة تابعنا: كلام على اليمين، الصورة على الشمال ── */
