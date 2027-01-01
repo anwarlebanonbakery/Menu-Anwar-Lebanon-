@@ -1480,8 +1480,14 @@ html,body{overflow-x:clip}
 :is(#pgSocial,#pgBranches) .pgsf-eyebrow{font-size:var(--page-eyebrow-size)!important;letter-spacing:var(--page-eyebrow-ls)!important}
 :is(#pgSocial,#pgBranches) .pgsf-title{font-size:var(--page-title-size)!important;line-height:var(--page-title-lh)!important}
 :is(#pgSocial,#pgBranches) .pgsf-sub{font-size:var(--page-sub-size)!important;line-height:var(--page-sub-lh)!important}
+/* (١ يناير، Moo) كلام تابعنا لازم يقع على نفس خط كلام الفروع: صفر مسافة بعد الهيرو */
+@media (max-width:900px){
+  #pgSocial .pg-wrap{padding-top:0!important}
+  #pgSocial .pgsf-lay{margin-top:0!important;padding-top:0!important}
+  #pgSocial .pgsf-copy{margin-top:0!important;padding-top:0!important}
+}
 @media (min-width:700px) and (max-width:900px) and (orientation:portrait){
-  #pgSocial .pgsf-copy{padding-top:var(--page-copy-nudge)!important}
+  #pgSocial .pgsf-copy{padding-top:0!important}
 }
 
 /* (١ يناير، Moo) تابعنا على الموبايل: ارتفاع الصفحة كان ٩١٨ على شاشة ٨٤٤ — مش من الكروت،
