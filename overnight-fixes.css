@@ -1671,3 +1671,15 @@ body{padding-bottom:0!important}
   #page-menu #view-home .hb-bar{max-width:calc(1200 * var(--s))!important}
   #page-menu #view-home #homeChips{max-width:100%!important}
 }
+
+/* خامس: حشو الكارت ونصّه كانوا ثابتين فالكارت بيتسايز ١.٥٥× بدل ١.٦٣× */
+@media (min-width:1180px){
+  #page-menu #view-home #homeGrid .hg-card{
+    padding:calc(10 * var(--s)) calc(10 * var(--s)) 0!important;
+    border-radius:calc(22 * var(--s))!important;
+  }
+  #page-menu #view-home #homeGrid .hg-card > *{margin-left:calc(2 * var(--s));margin-right:calc(2 * var(--s))}
+  #page-menu #view-home #homeGrid .hg-card .hg-go{
+    bottom:calc(5 * var(--s))!important;inset-inline-end:calc(5 * var(--s))!important;
+  }
+}
