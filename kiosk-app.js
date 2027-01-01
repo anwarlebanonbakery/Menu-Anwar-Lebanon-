@@ -795,11 +795,30 @@ function renderSectionedCategory(wrap, cat, items) {
   });
 
   const tabsBar = wrap.querySelector('#sectionTabsBar');
+  /* (١ يناير، Moo) صفحة فيها أقسام فرعية: الحاوية/الصفحة بس هي اللي بتتسكرول.
+     scrollIntoView على تاب جوه شريط أفقي بيخلي سفاري يحرّك نافذة الصفحة كمان،
+     فالسكرول كان بيتلخبط بين قسم وقسم. بنحرّك شريط التابات أفقي بس،
+     والقفزة لقسم بنعملها على الحاوية نفسها. */
+  const scrollTabsTo = (tab) => {
+    if (!tab || !tabsBar || !tabsBar.getBoundingClientRect().width) return;
+    const br = tabsBar.getBoundingClientRect(), tr = tab.getBoundingClientRect();
+    const delta = (tr.left - br.left) - (br.width - tr.width) / 2;
+    try { tabsBar.scrollTo({ left: tabsBar.scrollLeft + delta, behavior: reducedMotionMQ.matches ? 'auto' : 'smooth' }); } catch (e) { tabsBar.scrollLeft = tabsBar.scrollLeft + delta; }
+  };
+  const scrollSectionTo = (target) => {
+    if (!target) return;
+    const scroller = document.getElementById('view-inner');
+    const barH = tabsBar ? tabsBar.getBoundingClientRect().height : 0;
+    const beh = reducedMotionMQ.matches ? 'auto' : 'smooth';
+    if (scroller && scroller.scrollHeight > scroller.clientHeight + 2) {
+      const top = target.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - barH - 10;
+      try { scroller.scrollTo({ top: Math.max(0, top), behavior: beh }); } catch (e) { scroller.scrollTop = Math.max(0, top); }
+    } else {
+      window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - barH - 10), behavior: beh });
+    }
+  };
   tabsBar.querySelectorAll('.section-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      const target = document.getElementById('sec-' + tab.dataset.section);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    tab.addEventListener('click', () => scrollSectionTo(document.getElementById('sec-' + tab.dataset.section)));
   });
 
   if (sectionObserver) sectionObserver.disconnect();
@@ -809,7 +828,7 @@ function renderSectionedCategory(wrap, cat, items) {
       const id = entry.target.id.replace('sec-', '');
       tabsBar.querySelectorAll('.section-tab').forEach(t => t.classList.toggle('active', t.dataset.section === id));
       const activeTab = tabsBar.querySelector('.section-tab.active');
-      if (activeTab) activeTab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      if (activeTab) scrollTabsTo(activeTab);
     });
   }, { rootMargin: '-160px 0px -65% 0px', threshold: 0 });
   wrap.querySelectorAll('.section-block').forEach(block => sectionObserver.observe(block));
