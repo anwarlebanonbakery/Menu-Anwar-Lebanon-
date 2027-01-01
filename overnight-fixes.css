@@ -1507,4 +1507,7 @@ html,body{overflow-x:clip}
 
 /* (١ يناير، Moo) صف الشيبس في الرئيسية: مساحة تحت (عشان شريط «ثبّت التطبيق»
    ما يغطيش شيب) ومساحة على الطرف (عشان سهم السكرول ما يقفش فوق آخر شيب). */
-#view-home .hb-chips{padding-bottom:56px!important;padding-inline-end:56px!important}
+#page-menu #view-home .hb-chips{padding-inline-end:56px!important}
+@media (min-width:1200px){
+  #page-menu #view-home .hb-chips{padding-bottom:56px!important}
+}
