@@ -3868,8 +3868,11 @@ function socialPhoneBottomFix() {
   try {
     const socialOn = document.getElementById('view-social');
     const active = socialOn && socialOn.classList.contains('active') && window.innerWidth <= 760;
-    document.body.style.paddingBottom = active ? '0px' : '';
-    if (socialOn) socialOn.style.paddingBottom = active ? '0px' : '';
+    [document.body, socialOn].forEach(el => {
+      if (!el) return;
+      if (active) el.style.setProperty('padding-bottom', '0px', 'important');
+      else el.style.removeProperty('padding-bottom');
+    });
   } catch (e) {}
 }
 
