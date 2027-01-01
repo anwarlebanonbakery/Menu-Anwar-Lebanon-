@@ -198,7 +198,7 @@ html[lang="en"] #page-menu #view-home #homePromoBand .hpb-line > span:first-chil
 #page-menu #view-home .home-promo-band .hpb-line{max-height:2.6em!important;overflow:hidden!important}
 /* 5) هيرو صفحة القسم أرفع عشان المنتجات تبان فوق الفولد — هيرو الرئيسية ممنوع */
 #view-inner:not(.gallery-mode):not(.offers-mode) .inner-banner-wrap.pg-hero{
-  height:clamp(150px,calc(24vw + 20px),420px)!important;min-height:150px!important;max-height:420px!important;
+  height:clamp(150px,calc(24vw + 20px),480px)!important;min-height:150px!important;max-height:480px!important;
 }
 /* 13) النقطة الخضراء تظهر بس لما الاتصال يتقطع */
 #connStatusDot{display:none!important}
