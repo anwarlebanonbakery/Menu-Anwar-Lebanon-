@@ -188,6 +188,11 @@ dialog button{margin-top:16px;width:100%;padding:11px;border-radius:12px;border:
    (index.html: cardIn .5s ease). إضافة بس: مفيش أي قاعدة موجودة اتغيّرت. */
 @keyframes cardIn { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
 .card.return-in { animation: cardIn .5s ease both; }
+
+/* (١ يناير) نفس مشكلة تابعنا: حلقة .pgsf-ring.b الديكورية بتطلع ~٦٠px تحت
+   آخر المحتوى، فبتعمل ارتفاع زيادة جوه الإطار وسكرول/قصّ. قصّها عند حدود
+   السلت — الجزء اللي تحت الحد مش باين أصلًا، فالشكل ما بيتغيّرش. */
+.slot{overflow:clip}
 </style></head><body>
 <button class="back-home" id="backHome" type="button" aria-label="رجوع للرئيسية">→</button>
 <section class="pg-hero"><picture><source media="(min-width:761px) and (orientation:landscape)" srcset="img/pages/branches-hero-ar-2400-20261231.webp"><img src="img/pages/anwar-hero-branches-1600x679-b082792a.jpg" alt="فروع أنوار لبنان"></picture></section>
@@ -332,8 +337,17 @@ document.getElementById('chips').addEventListener('click',ev=>{const b=ev.target
 cards.forEach(e=>key(e,()=>open(e)));
 /* كادر عمودي: نقصّ الهامش الفاضي من شمال الصورة (نفس اللون) فالرسمة تاخد العرض
    كله وتكبر قد ما تقدر من غير ما تتقطع أي كارت أو دبوس. */
-const postHeight=()=>{try{parent.postMessage({anwarBranchHeight:Math.ceil(document.documentElement.scrollHeight)},'*')}catch(e){}};
-addEventListener('load',postHeight);addEventListener('resize',postHeight);setTimeout(postHeight,600);
+/* (١ يناير) كان بيبعت documentElement.scrollHeight، وده بيساوي ارتفاع الإطار
+   نفسه (body عنده min-height:100vh) — فالإطار ما بيكبرش للمحتوى الحقيقي،
+   ويفضل جواه سكرول زيادة (body.scrollHeight أعلى من ارتفاع الإطار). */
+const postHeight=()=>{try{
+  const h=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight,Math.ceil(document.body.getBoundingClientRect().height));
+  parent.postMessage({anwarBranchHeight:h},'*');}catch(e){}};
+addEventListener('load',postHeight);addEventListener('resize',postHeight);
+setTimeout(postHeight,600);setTimeout(postHeight,1800);setTimeout(postHeight,3200);
+/* الصور/الخطوط بتوصل بعد أول قياس، فالإطار كان بيفضل أقصر من المحتوى ويتقص
+   جواه. المراقب ده بيبعت الارتفاع الحقيقي كل ما المحتوى يتغيّر. */
+try{ new ResizeObserver(postHeight).observe(document.body); }catch(e){}
 </script><script>
 (function(){var b=document.getElementById('backHome');
  if(!b)return;

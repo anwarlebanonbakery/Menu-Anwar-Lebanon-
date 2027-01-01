@@ -1527,11 +1527,20 @@ body{padding-bottom:0!important}
 #view-branches{padding-bottom:0!important}
 /* (٣) سهم الأقسام (٤٠px، absolute على يمين .hb-bar) كان قاعد فوق آخر شيب.
    بنقصّ عرض منطقة السكرول بقدر السهم + فاصل، فآخر شيب يبقى ظاهر كامل. */
-#homeBar{padding-left:52px!important;padding-right:80px!important}
-/* السهم (٤٠px) بيتحط على حرف منطقة السكرول — فبيغطي الشيب اللي على الطرف.
-   بنزحقه برّه المنطقة في الحارات اللي حجزناها فوق، فما يغطيش أي شيب. */
-#hbMore[data-side="right"]{margin-left:44px!important}
-#hbMore[data-side="left"]{margin-left:-44px!important}
+/* (١ يناير، مراجعة مومو) السهم بيقى عمود مستقل جوه .hb-bar: الشريط نفسه
+   بياخد باقي العرض والسهم بياخد ٤٠px لوحده. فمستحيل أي شيب يقع تحت السهم
+   في أي حالة سكرول — مش حجز padding ولا حسابات. */
+#homeBar{display:flex!important;align-items:center!important;gap:8px!important}
+#page-menu #view-home .hb-chips{flex:1 1 auto!important;min-width:0!important}
+#hbMore{position:static!important;transform:none!important;flex:0 0 40px!important;align-self:center;margin:0!important}
+#hbMore[data-side="right"]{order:2}
+#hbMore[data-side="left"]{order:-1}
 
 /* الصفحات اللي محتواها داخل الشاشة أصلًا: مفيش مساحة زيادة، فمفيش سكرول فاضي. */
 .menu-view.fit-nopad{padding-bottom:0!important}
+
+/* (١ يناير) حلقة .pgsf-ring الديكورية بتطلع ٢٣px تحت آخر الصفحة في تابعنا،
+   فبتعمل سكرول زيادة من غير أي محتوى. قصّها عند حدود السلت = عند حد الشاشة
+   بالظبط، فالشكل ما بيتغيّرش (الجزء اللي تحت الشاشة مش باين أصلًا) والسكرول
+   الزيادة بيتشال. */
+#pgSocial .pgsf-slot{overflow:clip}

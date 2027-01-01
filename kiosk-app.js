@@ -3946,10 +3946,14 @@ setInterval(schedulePageCopy, 2000);
   window.addEventListener('resize',soon);
   window.addEventListener('orientationchange',soon);
   setTimeout(fit,600); setTimeout(fit,1800); setTimeout(fit,3200);
+  /* إعادة الفحص مش بس لما الفيو يتغيّر: صورة/خط بيوصل بعدين بيغيّر ارتفاع
+     المحتوى، وساعتها الـ74px تتحوّل لسكرول فاضي من غير ما حد يلمس حاجة. */
+  var lastSig='';
   setInterval(function(){
     var v=document.querySelector('.menu-view.active');
     if(!v) return;
-    var key=v.id+'|'+window.innerWidth+'x'+window.innerHeight;
-    if(key!==lastKey) fit();
-  },1200);
+    var pad=parseFloat(getComputedStyle(v).paddingBottom)||0;
+    var sig=v.id+'|'+window.innerWidth+'x'+window.innerHeight+'|'+v.scrollHeight+'|'+v.clientHeight+'|'+pad;
+    if(sig!==lastSig){ lastSig=sig; fit(); }
+  },500);
 })();
