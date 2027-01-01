@@ -2,7 +2,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <!-- (١ يناير) نفس فونتات صفحة تابعنا بالحرف: Cairo + Aref Ruqaa (العنوان) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cormorant+Garamond:wght@400;700&family=Cairo:wght@400;500;600;700;900&family=Tajawal:wght@400;500;700;800;900&family=Playfair+Display:wght@600;700&family=Figtree:wght@400;500;600&family=Aref+Ruqaa:wght@400;700&display=swap">
-<link rel="stylesheet" href="./page-hero-vars.css?v=20270101b">
+<link rel="stylesheet" href="./page-hero-vars.css?v=20270101c">
 <style>
 html,body{margin:0;background:#fff;overflow-x:hidden}
 body{font-family:'Cairo',system-ui,sans-serif;color:#174648;display:flex;flex-direction:column;min-height:100vh}
@@ -117,9 +117,9 @@ body{font-family:'Cairo',system-ui,sans-serif;color:#174648;display:flex;flex-di
 /* (١ يناير، Moo) العرضي: المحتوى يبدأ من تحت الهيرو على طول، والموبايل ياخد الطول
    المتاح بس (الرسمة SVG بـmeet) فما بيتقطعش من تحت على أي ارتفاع شاشة. */
 @media (min-width:761px) and (orientation:landscape) and (max-width:1399px){
-  .wrap{padding-top:10px;padding-bottom:10px;align-items:stretch}
+  .wrap{padding-top:0;padding-bottom:10px;align-items:stretch}
   .lay{align-items:stretch}
-  .copy{align-self:center}
+  .copy{align-self:flex-start;padding-top:var(--page-hero-gap)}
   .slot{align-items:center;justify-content:center}
   .art{width:100%;height:100%;aspect-ratio:auto}
 }
@@ -129,6 +129,8 @@ body{font-family:'Cairo',system-ui,sans-serif;color:#174648;display:flex;flex-di
   .art{width:100%}
 }
 @media (min-width:1400px) and (orientation:landscape){
+  .wrap{padding-top:0}
+  .copy{align-self:flex-start;padding-top:var(--page-hero-gap)}
   .art{max-height:calc(100vh - 10vw - 24px)}
 }
 svg{display:block;width:100%;height:auto;font-family:'IBM Plex Sans Arabic',sans-serif}

@@ -1498,3 +1498,10 @@ html,body{overflow-x:clip}
   .menu-view.active:has(> #pgSocial){padding-bottom:0!important}
   body:has(.menu-view.active > #pgSocial){padding-bottom:0!important}
 }
+
+/* (١ يناير، Moo) العرضي: كلام تابعنا والفروع على نفس الـY — نفس المسافة من الهيرو */
+@media (min-width:761px) and (orientation:landscape){
+  #pgSocial .pg-wrap{padding-top:0!important}
+  #pgSocial .pgsf-lay{align-items:flex-start!important}
+  #pgSocial .pgsf-copy{align-self:flex-start!important;padding-top:var(--page-hero-gap)!important;margin-top:0!important}
+}

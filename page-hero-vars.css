@@ -8,6 +8,7 @@
   --page-sub-size:clamp(13px,1.15vw,15.5px);
   --page-sub-lh:1.95;
   --page-copy-nudge:0px;
+  --page-hero-gap:0px;
 }
 /* تابلت طولي */
 @media (min-width:700px) and (max-width:900px) and (orientation:portrait){
@@ -28,5 +29,6 @@
     --page-sub-size:clamp(17px,1.3vw,21.5px);
     --page-sub-lh:1.85;
     --page-copy-nudge:0px;
+    --page-hero-gap:132px;
   }
 }
