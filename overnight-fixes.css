@@ -1504,3 +1504,7 @@ html,body{overflow-x:clip}
   #pgSocial .pg-wrap{padding-top:0!important}
   #pgSocial .pgsf-copy{align-self:flex-start!important;padding-top:var(--page-hero-gap)!important;margin-top:0!important}
 }
+
+/* (١ يناير، Moo) صف الشيبس في الرئيسية: مساحة تحت (عشان شريط «ثبّت التطبيق»
+   ما يغطيش شيب) ومساحة على الطرف (عشان سهم السكرول ما يقفش فوق آخر شيب). */
+#view-home .hb-chips{padding-bottom:56px!important;padding-inline-end:56px!important}

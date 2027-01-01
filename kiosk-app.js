@@ -461,7 +461,14 @@ function renderHero() {
 function countLabelHtml(cat){ const l = countLabel(cat); return l.charAt(0) === String.fromCharCode(60) ? l : escapeHtml(l); }
 function countLabel(cat) {
   if (cat.displayType === 'image') return '<svg class="hg-ic" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg> اضغط لعرض المنيو';
-  if (cat.displayType === 'gallery') return '<svg class="hg-ic" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.6" cy="9.8" r="1.5"/><path d="M21 15.2l-4.6-4.6-5.6 5.6"/></svg> معرض الصور';
+  /* (١ يناير، Moo) كارت المعرض بيعرض عدد الأصناف زي باقي الكروت، مش «معرض الصور» */
+  if (cat.displayType === 'gallery') {
+    const gn = (cat.galleryImages || []).length;
+    if (!gn) return '';
+    if (gn === 1) return 'صنف واحد';
+    if (gn === 2) return 'صنفان';
+    return gn + (gn >= 3 && gn <= 10 ? ' أصناف' : ' صنف');
+  }
   if (cat.displayType === 'offers') return ''; /* العنوان نفسه «عروضنا» — مفيش سطر فرعي مكرر (مراجعة 2027-01-01) */
   const n = (liveState.products[cat.id] || []).length;
   /* العدد بالعربي: صنف واحد / صنفان / 3–10 أصناف / 11 وطالع صنف */
@@ -3857,6 +3864,11 @@ function alignPageCopy() {
       const actual = eb.getBoundingClientRect().top - hero.getBoundingClientRect().bottom;
       const want = Math.max(0, Math.round(gap - actual));
       copy.style.setProperty('padding-top', want + 'px', 'important');
+      /* (١ يناير، Moo) لو المحاذاة خلت الصفحة أطول من الشاشة، بناخد من الـpadding
+         بنفس مقدار الزيادة — الصفحة ما بتسكرولش عشان تظبيط شكل. */
+      const de = doc.documentElement;
+      const over = de.scrollHeight - de.clientHeight;
+      if (over > 0 && want > 0) copy.style.setProperty('padding-top', Math.max(0, want - over) + 'px', 'important');
     } catch (e) {}
   };
   fix(document, '#pgSocial .pg-hero', '#pgSocial .pgsf-copy', '#pgSocial .pgsf-eyebrow');
@@ -3864,11 +3876,28 @@ function alignPageCopy() {
   if (f && f.contentDocument) fix(f.contentDocument, '.pg-hero', '.copy', '.eyebrow');
 }
 
+/* (١ يناير، Moo) صفحة الأقسام كانت بتطلع بسكرول بارين: واحد للنافذة وواحد جوه
+   #view-inner. القاعدة: لو الحاوية نفسها بتتسكرول، النافذة ما بتسكرولش. */
+function singleScrollerFix() {
+  try {
+    const inner = document.getElementById('view-inner');
+    const ownScroller = !!(inner && inner.classList.contains('active') &&
+      inner.scrollHeight > inner.clientHeight + 4);
+    const root = document.documentElement;
+    if (ownScroller) { root.style.setProperty('overflow', 'hidden', 'important'); }
+    else { root.style.removeProperty('overflow'); }
+  } catch (e) {}
+}
+
 function socialPhoneBottomFix() {
   try {
     const socialOn = document.getElementById('view-social');
-    const active = socialOn && socialOn.classList.contains('active') && window.innerWidth <= 760;
-    [document.body, socialOn].forEach(el => {
+    const homeOn = document.getElementById('view-home');
+    /* (١ يناير، Moo) الرئيسية: البانر الأخير هو آخر الصفحة — مفيش فراغ أبيض ولا سكرول بعده */
+    const active = (socialOn && socialOn.classList.contains('active') && window.innerWidth <= 760) ||
+                   (homeOn && homeOn.classList.contains('active'));
+    const viewEl = (homeOn && homeOn.classList.contains('active')) ? homeOn : socialOn;
+    [document.body, viewEl].forEach(el => {
       if (!el) return;
       if (active) el.style.setProperty('padding-bottom', '0px', 'important');
       else el.style.removeProperty('padding-bottom');
@@ -3879,7 +3908,7 @@ function socialPhoneBottomFix() {
 let pageCopyTimer = null;
 function schedulePageCopy() {
   clearTimeout(pageCopyTimer);
-  pageCopyTimer = setTimeout(() => { alignPageCopy(); socialPhoneBottomFix(); }, 120);
+  pageCopyTimer = setTimeout(() => { alignPageCopy(); socialPhoneBottomFix(); singleScrollerFix(); }, 120);
 }
 window.addEventListener('load', schedulePageCopy);
 window.addEventListener('resize', schedulePageCopy);
