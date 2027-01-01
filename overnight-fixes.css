@@ -1240,11 +1240,15 @@ body:has(#appInstallWrap.is-on):not(:has(#view-catering.active)):not(.sheet-open
   object-position:50% 0%!important;
 }
 
-/* ── شريط أقسام القسم: يلفّ على سطرين على الشاشات الكبيرة ─────────────
+/* ── شرايط الأقسام: تلفّ بدل السكرول على الشاشات الكبيرة ────────────────
    آخر شيبس كان بيتقص؛ فوق ٩٠٠px بنلفّ بدل السكرول، وتحت ٩٠٠px السكرول
-   الطبيعي للموبايل زي ما هو. */
+   الطبيعي للموبايل زي ما هو. (١ يناير)
+   شريط تابات القسم جوه الصفحة اسمه #sectionTabsBar مش .hb-chips، وكان لسه
+   بيتقص ١١٨px على ١٤٤٠ و٢٨٧px على ١٠٢٤ (آخر تاب مش قابل للوصول)، فبياخد
+   نفس القاعدة. */
 @media (min-width:900px){
   .hb-chips{flex-wrap:wrap!important;justify-content:center!important;overflow-x:visible!important}
+  #sectionTabsBar.section-tabs-bar{flex-wrap:wrap!important;justify-content:center!important;overflow-x:visible!important}
 }
 
 /* ── صف سعر المقاسين على الموبايل: سطرين بدل ما يزنق ──────────────────
