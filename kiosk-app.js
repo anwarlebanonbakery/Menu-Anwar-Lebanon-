@@ -232,14 +232,10 @@ function catCardImage(cat) {
 /* بانر صفحة القسم */
 function catHeaderImage(cat, width) {
   /* الإنجليزي: بانر القسم لو موجود ياخد الهيرو؛ لو لسه ما اتولّدش نرجع لصورة الكارت
-     الإنجليزية (مفيش مربع فاضي، ومفيش صورة عربية في الإنجليزي). (مراجعة 2027-01-01) */
+     الإنجليزية. العربي: بانره العربي دايمًا — ممنوع نرجع بانر إنجليزي في وضع عربي. (مراجعة 2027-01-01) */
   if (catArtIsEn()) {
     const enBanner = catArtEnUrl(cat, 'banner');
     if (enBanner) return avifUrl(enBanner);
-  }
-  const enUrl = catArtEnUrl(cat, 'banner');
-  if (enUrl) return avifUrl(enUrl);
-  if (catArtIsEn()) {
     const enCard = catArtEnUrl(cat, 'card');
     if (enCard) return avifUrl(enCard);
   }
