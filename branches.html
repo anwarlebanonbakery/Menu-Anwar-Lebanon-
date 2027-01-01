@@ -48,6 +48,14 @@ body{font-family:'Cairo',system-ui,sans-serif;color:#174648;display:flex;flex-di
 .chip.plain:hover{transform:none;border-color:#0e3637;background:linear-gradient(180deg,#1c5254 0%,#174648 100%)}
 .chip.plain svg{stroke:#F2C86A}
 @media (max-width:699px){.chip{padding:8px 12px}}
+/* (١ يناير، Moo) العرضي: نفس أحجام تابعنا بالحرف — عنوان/وصف/شرايط أكبر خطوة واضحة */
+@media (min-width:761px) and (orientation:landscape){
+  .eyebrow{font-size:12.5px;letter-spacing:.3em}
+  .title{font-size:clamp(30px,3.3vw,54px)}
+  .sub{font-size:clamp(16px,1.28vw,21px);line-height:1.85;max-width:40ch}
+  .chip{font-size:clamp(13px,1.05vw,15.5px);padding:11px 18px}
+  .chip svg{width:15px;height:15px}
+}
 /* ── دواير ونقط الخلفية (نفس حركة تابعنا) ورا الموبايل ── */
 .slot{position:relative;min-width:0;isolation:isolate;display:flex;align-items:center;justify-content:flex-start}
 /* (١ يناير) الحركة دي منقولة من صفحة تابعنا بالحرف: نفس الكلاسات pgsf-ring/pgsf-dot
@@ -90,8 +98,13 @@ body{font-family:'Cairo',system-ui,sans-serif;color:#174648;display:flex;flex-di
    متوسّط رأسيًا والموبايل أصغر شوية. */
 @media (min-width:700px) and (max-width:900px) and (orientation:portrait){
   .wrap{align-items:center;padding-top:0;padding-bottom:0}
-  .slot{justify-content:center}
-  .art{width:110%}
+  /* (١ يناير، Moo) الطولي: الكلام فوق والموبايل تحته بعرض كامل — نفس ترتيب تابعنا */
+  .lay{grid-template-columns:minmax(0,1fr);gap:clamp(10px,2vh,22px);justify-items:center}
+  .copy{text-align:center;max-width:min(640px,100%)}
+  .sub{margin-inline:auto}
+  .chips{justify-content:center}
+  .slot{justify-content:center;width:100%}
+  .art{width:100%}
 }
 svg{display:block;width:100%;height:auto;font-family:'IBM Plex Sans Arabic',sans-serif}
 @media (prefers-reduced-motion:reduce){.slot .pgsf-ring,.slot .pgsf-dot{animation:none}}
