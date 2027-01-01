@@ -3661,28 +3661,32 @@ function descFor(item) {
   if (_isEn()) return item.descriptionEn || item.descriptionAr || item.description || '';
   return item.descriptionAr || item.description || '';
 }
+/* خريطة مقاسات واحدة (عربي → إنجليزي). بيستخدمها المطابقة المباشرة وترجمة الكلمات
+   جوه الاسم المركّب، عشان مايبقاش فيه خريطتين متفرقتين (مراجعة 2027-01-01). */
+const SIZE_WORDS_EN = {
+  '\u0648\u0633\u0637': 'medium',
+  '\u0643\u0628\u064a\u0631': 'large',
+  '\u0635\u063a\u064a\u0631': 'small',
+  '\u062c\u0627\u0645\u0628\u0648': 'jumbo',
+  '\u0639\u0627\u0626\u0644\u064a': 'family',
+  '\u0643\u064a\u0644\u0648': 'kg',
+  '\u0646\u0635 \u0643\u064a\u0644\u0648': 'half kg',
+  '\u0631\u0628\u0639 \u0643\u064a\u0644\u0648': 'quarter kg',
+  '\u0639\u0644\u0628\u0629': 'box',
+  '\u0642\u0637\u0639\u0629': 'piece',
+  '\u062d\u0628\u0629': 'piece'
+};
 function sizeNameFor(sp) {
   const raw = (typeof sp === 'string') ? sp : ((sp && sp.name) ? String(sp.name) : '');
   if (!_isEn() || !raw) return raw;
   const n = raw.trim();
-  const m = n.match(/^\u0643\u064a\u0644\u0648\s+([\d.]+)$/);
-  if (m) return m[1] + ' kg';
-  const map = {
-    '\u0643\u064a\u0644\u0648': 'kg',
-    '\u0646\u0635 \u0643\u064a\u0644\u0648': 'half kg',
-    '\u0631\u0628\u0639 \u0643\u064a\u0644\u0648': 'quarter kg',
-    '\u0639\u0644\u0628\u0629': 'box',
-    '\u0642\u0637\u0639\u0629': 'piece',
-    '\u062d\u0628\u0629': 'piece'
-  };
-  if (map[n]) return map[n];
-  /* أحجام بالأرقام العربية زي «٢٥ وسط ٥٠ كبير»: بنحوّل الأرقام والكلمات (مراجعة 2027-01-01) */
+  if (SIZE_WORDS_EN[n]) return SIZE_WORDS_EN[n];
+  /* أرقام عربية (٢٥) → لاتينية، عشان تتترجم صح في الإنجليزي (مراجعة 2027-01-01) */
   const latin = n.replace(/[\u0660-\u0669]/g, function(d){ return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)); });
-  if (latin !== n) {
-    const words = { '\u0648\u0633\u0637': 'medium', '\u0643\u0628\u064a\u0631': 'large', '\u0635\u063a\u064a\u0631': 'small', '\u062c\u0627\u0645\u0628\u0648': 'jumbo', '\u0639\u0627\u0626\u0644\u064a': 'family', '\u062d\u0628\u0629': 'piece', '\u0639\u0644\u0628\u0629': 'box', '\u0642\u0637\u0639\u0629': 'piece', '\u0643\u064a\u0644\u0648': 'kg' };
-    return latin.split(/\s+/).map(function(w){ return words[w] || w; }).join(' ');
-  }
-  return n.replace(/\u0643\u064a\u0644\u0648/g, 'kg').replace(/\u0639\u0644\u0628\u0629/g, 'box').replace(/\u0642\u0637\u0639\u0629/g, 'piece');
+  if (SIZE_WORDS_EN[latin]) return SIZE_WORDS_EN[latin];
+  const m = latin.match(/^\u0643\u064a\u0644\u0648\s+([\d.]+)$/);
+  if (m) return m[1] + ' kg';
+  return latin.split(/\s+/).filter(Boolean).map(function(w){ return SIZE_WORDS_EN[w] || w; }).join(' ');
 }
 function detailsFor(item) {
   if (!item) return [];
