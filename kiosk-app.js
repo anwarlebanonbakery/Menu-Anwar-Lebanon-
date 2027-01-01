@@ -3920,3 +3920,36 @@ setTimeout(schedulePageCopy, 1200);
 setTimeout(schedulePageCopy, 2600);
 /* الصفحة ممكن تتغيّر بعد كده (تاب/راوت) — فحص دوري رخيص بيخلي المحاذاة تلحق أي حالة */
 setInterval(schedulePageCopy, 2000);
+
+/* (١ يناير، مراجعة مومو المستقلة) مساحة شريط «ثبّت التطبيق» (٧٤px) كانت بتتحسب
+   على body وعلى الحاوية اللي بتسكرول مع بعض — سكرول زيادة وسكرولبار مزدوج.
+   دلوقتي مرة واحدة بس على الحاوية، وكمان بنشيلها لما المحتوى أصلًا داخل الشاشة
+   عشان scrollHeight يبقى == clientHeight (مفيش سكرول فاضي). */
+(function(){
+  var lastKey='';
+  function fit(){
+    var v=document.querySelector('.menu-view.active');
+    if(!v) return;
+    var key=v.id+'|'+window.innerWidth+'x'+window.innerHeight;
+    var again=(key!==lastKey); lastKey=key;
+    v.style.removeProperty('padding-bottom');
+    var cs=getComputedStyle(v), pad=parseFloat(cs.paddingBottom)||0;
+    if(pad>0 && (v.scrollHeight-pad)<=v.clientHeight){
+      v.classList.add('fit-nopad');
+      v.style.setProperty('padding-bottom','0px','important');
+    } else { v.classList.remove('fit-nopad'); }
+  }
+  window.__fitClearance=fit;
+  var t=null;
+  function soon(){ clearTimeout(t); t=setTimeout(fit,120); }
+  document.addEventListener('click',function(){ setTimeout(fit,400); setTimeout(fit,1400); },true);
+  window.addEventListener('resize',soon);
+  window.addEventListener('orientationchange',soon);
+  setTimeout(fit,600); setTimeout(fit,1800); setTimeout(fit,3200);
+  setInterval(function(){
+    var v=document.querySelector('.menu-view.active');
+    if(!v) return;
+    var key=v.id+'|'+window.innerWidth+'x'+window.innerHeight;
+    if(key!==lastKey) fit();
+  },1200);
+})();

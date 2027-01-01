@@ -1231,8 +1231,10 @@ html.hash-branches .conn-status-dot{display:none!important}
 /* ── شريط «ثبّت التطبيق»: مساحة تحته بقدر ارتفاعه + مسافة، عشان ما يغطيش
    آخر محتوى في أي صفحة. بس لما الشريط ظاهر فعلًا (مش في المناسبات ولا وقت
    شيت الصنف، لأن الشريط نفسه مخفي هناك). (١ يناير) ── */
+/* (١ يناير، مراجعة مومو) كانت بتتحسب على body كمان — فبتتكرر مع الحاوية
+   اللي بتسكرول: body بيسكرول ٧٤px زيادة وسكرولبار تاني. مرة واحدة بس. */
 body:has(#appInstallWrap.is-on):not(:has(#view-catering.active)):not(.sheet-open){
-  padding-bottom:calc(var(--app-install-height,40px) + var(--app-install-bottom,20px) + 14px) !important;
+  padding-bottom:0 !important;
 }
 /* الصفحات اللي بتسكرول جوّه نفسها (الرئيسية/الفروع/السوشيال): الحاوية نفسها
    هي اللي بتاخد المساحة، مش body. */
@@ -1514,3 +1516,22 @@ html,body{overflow-x:clip}
   /* صف واحد بيتسكرول أفقي بدل صفين — الصف التاني كان بيقع تحت شريط «ثبّت التطبيق» */
   #page-menu #view-home .hb-chips{flex-wrap:nowrap!important}
 }
+
+/* ═══ (١ يناير ٢٠٢٧ — تلاتة إصلاحات من مراجعة مومو المستقلة) ═══
+   (١) الـ74px (مساحة شريط «ثبّت التطبيق») كانت بتتحسب مرتين: على body
+   وعلى الغلاف اللي بيسكرول. النتيجة: body بيسكرول ٧٤px زيادة وسكرولبار
+   تاني. الحل: تتحسب مرة واحدة بس — على جوه الغلاف اللي بيسكرول. */
+body{padding-bottom:0!important}
+/* (٢) صفحة الفروع: المحتوى بيدخل في الشاشة، فالـ74 كانت بتعمل سكرول فاضي
+   (scrollHeight 902 ضد clientHeight 834). صفر هنا. */
+#view-branches{padding-bottom:0!important}
+/* (٣) سهم الأقسام (٤٠px، absolute على يمين .hb-bar) كان قاعد فوق آخر شيب.
+   بنقصّ عرض منطقة السكرول بقدر السهم + فاصل، فآخر شيب يبقى ظاهر كامل. */
+#homeBar{padding-left:52px!important;padding-right:80px!important}
+/* السهم (٤٠px) بيتحط على حرف منطقة السكرول — فبيغطي الشيب اللي على الطرف.
+   بنزحقه برّه المنطقة في الحارات اللي حجزناها فوق، فما يغطيش أي شيب. */
+#hbMore[data-side="right"]{margin-left:44px!important}
+#hbMore[data-side="left"]{margin-left:-44px!important}
+
+/* الصفحات اللي محتواها داخل الشاشة أصلًا: مفيش مساحة زيادة، فمفيش سكرول فاضي. */
+.menu-view.fit-nopad{padding-bottom:0!important}
