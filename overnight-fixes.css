@@ -1090,14 +1090,14 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
 @media (min-width:1280px){
   /* عمود الرسمة بقى أوسع من عمود الكلام: الرسمة/الكروت تاخد المساحة بدل ما تسيب بياض (١ يناير) */
   :is(#pgSocial,#pgBranches) .pgsf-lay{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(24px,2.6vw,56px)}
-  :is(#pgSocial,#pgBranches) .pgsf{--cw:min(calc(100cqw * .68),calc((100vh - 200px) / 1.265),640px);--sx:calc(var(--cw) * .09)}
+  :is(#pgSocial,#pgBranches) .pgsf{--cw:min(calc(100cqw * .545),calc((100vh - 360px) / 1.265),640px);--sx:calc(var(--cw) * .09)}
   :is(#pgSocial,#pgBranches) .pgsf-title{font-size:clamp(32px,3vw,50px)}
   :is(#pgSocial,#pgBranches) .pgsf-sub{font-size:clamp(14px,1.1vw,17px)}
 }
 @media (min-width:1600px){
   :is(#pgSocial,#pgBranches) .pgsf-lay{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,2.4vw,64px)}
   #pgBranches .pgsf-art{width:calc(100% + 10vw);margin-inline-end:calc(-10vw)}
-  :is(#pgSocial,#pgBranches) .pgsf{--cw:min(calc(100cqw * .72),calc((100vh - 150px) / 1.265),720px);--sx:calc(var(--cw) * .08)}
+  :is(#pgSocial,#pgBranches) .pgsf{--cw:min(calc(100cqw * .58),calc((100vh - 320px) / 1.265),680px);--sx:calc(var(--cw) * .08)}
   :is(#pgSocial,#pgBranches) .pgsf-title{font-size:clamp(40px,2.9vw,56px)}
   :is(#pgSocial,#pgBranches) .pgsf-sub{font-size:clamp(15px,1.05vw,18px)}
   :is(#pgSocial,#pgBranches) .pgsf-chip{font-size:13px;padding:8px 15px}
@@ -1136,7 +1136,7 @@ picture.pic-avif{display:contents}
     gap:clamp(20px,2.4vw,44px);margin:0;align-items:stretch;flex:1 1 auto;min-height:0}
   :is(#pgSocial,#pgBranches) .pgsf-copy{align-self:center}
   :is(#pgSocial,#pgBranches) .pgsf-slot{container-type:size;min-height:0;display:flex;align-items:center;justify-content:center}
-  :is(#pgSocial,#pgBranches) .pgsf{--cw:min(calc(100cqw * .78),calc(100cqh * .79),620px);--sx:calc(var(--cw) * .085);margin:0 auto}
+  :is(#pgSocial,#pgBranches) .pgsf{--cw:min(calc(100cqw * .78),calc(100cqh * .68),620px);--sx:calc(var(--cw) * .085);margin:0 auto}
 }
 
 /* ── صفحات الأقسام: الفراغ الجانبي يتحوّل مسافة بين الكروت (٣١ ديسمبر) ──

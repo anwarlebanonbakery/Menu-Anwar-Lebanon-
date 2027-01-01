@@ -87,9 +87,10 @@ body{font-family:'Cairo',system-ui,sans-serif;color:#174648;display:flex;flex-di
 }
 /* (١ يناير) الآيباد الطولي: المحتوى كان متكدس فوق وفراغ كبير تحت. المحتوى بقى
    متوسّط رأسيًا والموبايل أصغر شوية. */
-@media (min-width:700px) and (max-width:900px){
+@media (min-width:700px) and (max-width:900px) and (orientation:portrait){
   .wrap{align-items:center;padding-top:0;padding-bottom:0}
-  .art{width:88%}
+  .slot{justify-content:center}
+  .art{width:110%}
 }
 svg{display:block;width:100%;height:auto;font-family:'IBM Plex Sans Arabic',sans-serif}
 @media (prefers-reduced-motion:reduce){.slot .pgsf-ring,.slot .pgsf-dot{animation:none}}
