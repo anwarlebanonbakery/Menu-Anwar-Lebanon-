@@ -1511,5 +1511,6 @@ html,body{overflow-x:clip}
 /* (١ يناير، Moo) الرئيسية على الشاشات الكبيرة: مساحة تحت المحتوى بقدر شريط
    «ثبّت التطبيق» — فالبرومو بينضغط والشيبس تطلع فوق الشريط بدل ما يتغطى. */
 @media (min-width:1200px){
-  #page-menu #view-home .home-menu{padding-bottom:56px!important}
+  /* صف واحد بيتسكرول أفقي بدل صفين — الصف التاني كان بيقع تحت شريط «ثبّت التطبيق» */
+  #page-menu #view-home .hb-chips{flex-wrap:nowrap!important}
 }
