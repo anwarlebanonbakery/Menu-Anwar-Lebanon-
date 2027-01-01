@@ -1683,3 +1683,25 @@ body{padding-bottom:0!important}
     bottom:calc(5 * var(--s))!important;inset-inline-end:calc(5 * var(--s))!important;
   }
 }
+
+/* ═══ صفحة الأقسام بنفس مقياس الآيباد العرضي ══════════════════════════
+   الحاوية كانت مسقوفة ١٢٠٠px، فكل حاجة جوه (تابات، جريد، كروت، أسعار)
+   واقفة بنفس الـpx على ١٩٢٠ زي ١١٨٠ → المحتوى بيبان صغير في نص الشاشة. */
+@media (min-width:1180px){
+  #page-menu #view-inner .section-tabs-bar{max-width:calc(1200 * var(--s))!important}
+  #page-menu #view-inner .section-tab{
+    height:calc(44 * var(--s))!important;font-size:calc(16 * var(--s))!important;
+    padding:0 calc(25 * var(--s))!important;border-radius:calc(12 * var(--s))!important;
+  }
+  #page-menu #view-inner .products-grid{
+    max-width:calc(1200 * var(--s))!important;
+    column-gap:calc(36 * var(--s))!important;row-gap:calc(39.5 * var(--s))!important;
+  }
+  #page-menu #view-inner .prod-card{
+    border-radius:calc(20 * var(--s))!important;
+    padding:calc(10 * var(--s)) calc(10 * var(--s)) 0!important;
+  }
+  #page-menu #view-inner .prod-body{height:calc(83 * var(--s))!important;padding:calc(11 * var(--s)) calc(15 * var(--s)) 0!important}
+  #page-menu #view-inner .prod-name{font-size:calc(16 * var(--s))!important}
+  #page-menu #view-inner .prod-price{font-size:calc(22 * var(--s))!important}
+}
