@@ -9,8 +9,9 @@ body{font-family:'Cairo',system-ui,sans-serif;color:#174648;display:flex;flex-di
 .pg-hero{position:relative;overflow:hidden;background:#174648}
 .pg-hero picture{display:block;width:100%;line-height:0;font-size:0}
 .pg-hero img{display:block;width:100%;height:auto}
-@media (min-width:761px) and (orientation:landscape){.pg-hero{height:16vh;min-height:104px}.pg-hero img{height:100%;object-fit:cover;object-position:center}}
-@media (min-width:700px) and (max-width:1200px) and (orientation:portrait){.pg-hero{height:clamp(200px,20vh,240px)}.pg-hero img{height:100%;object-fit:cover;object-position:center}}
+/* (١ يناير) صندوق الهيرو بياخد نسبة الرسمة بالظبط: ١٠:١ عريض و٢.٣٥:١ طولي — صفر قص */
+@media (min-width:761px) and (orientation:landscape){.pg-hero{height:auto;aspect-ratio:2400/240;min-height:0;max-height:none}.pg-hero img{height:100%;object-fit:cover;object-position:center}}
+@media (max-width:760px),(orientation:portrait){.pg-hero{height:auto;aspect-ratio:1600/679;min-height:0;max-height:none}.pg-hero img{height:100%;object-fit:cover;object-position:center}}
 .wrap{box-sizing:border-box;width:100%;max-width:1240px;margin:0 auto;padding:clamp(6px,1.2vw,18px) clamp(16px,4vw,44px) clamp(14px,2vw,26px);flex:1 1 auto;display:flex;align-items:center;overflow:visible}
 /* (١ يناير) الكلام كان بينزل ~٤٣px تحت الهيرو لأن .wrap بيوسّط المحتوى رأسيًا.
    على الموبايل بقى المحتوى يبدأ من فوق بمسافة ١٨px بس. */
