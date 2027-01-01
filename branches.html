@@ -1,5 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>فروع أنور لبنان</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<!-- (١ يناير) نفس فونتات صفحة تابعنا بالحرف: Cairo + Aref Ruqaa (العنوان) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cormorant+Garamond:wght@400;700&family=Cairo:wght@400;500;600;700;900&family=Tajawal:wght@400;500;700;800;900&family=Playfair+Display:wght@600;700&family=Figtree:wght@400;500;600&family=Aref+Ruqaa:wght@400;700&display=swap">
 <style>
 html,body{margin:0;background:#fff;overflow-x:hidden}
 body{font-family:'Cairo',system-ui,sans-serif;color:#174648;display:flex;flex-direction:column;min-height:100vh}
@@ -34,22 +36,28 @@ body{font-family:'Cairo',system-ui,sans-serif;color:#174648;display:flex;flex-di
 .chip.plain{cursor:default;background:transparent;border-style:dashed}
 /* ── دواير ونقط الخلفية (نفس حركة تابعنا) ورا الموبايل ── */
 .slot{position:relative;min-width:0;isolation:isolate;display:flex;align-items:center;justify-content:flex-start}
-.slot .ring{position:absolute;border-radius:50%;pointer-events:none;z-index:0;display:block}
-.slot .ring.a{left:50%;top:50%;width:112%;aspect-ratio:1;border:1px solid rgba(23,70,72,.16);transform:translate(-50%,-50%) rotate(-12deg)}
-.slot .ring.b{left:50%;top:50%;width:146%;height:76%;border:1px solid rgba(184,131,10,.45);animation:ringspin 90s linear infinite}
-@keyframes ringspin{from{transform:translate(-50%,-50%) rotate(-12deg)}to{transform:translate(-50%,-50%) rotate(348deg)}}
-.slot .dot{position:absolute;border-radius:50%;background:#D4A830;opacity:.5;box-shadow:0 0 10px 2px rgba(212,168,48,.35);pointer-events:none;z-index:0;animation:dotdrift 9s ease-in-out infinite alternate}
-@keyframes dotdrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(7px,-12px,0)}}
-.slot .dot.d2{animation-duration:11s;animation-delay:-2s;opacity:.4}
-.slot .dot.d3{animation-duration:13s;animation-delay:-4s;opacity:.35}
-.slot .dot.d4{animation-duration:8s;animation-delay:-1s;opacity:.45}
-.slot .dot.d5{animation-duration:12s;animation-delay:-5s;opacity:.4}
-.slot .dot.d6{animation-duration:10s;animation-delay:-3s;opacity:.35}
+/* (١ يناير) الحركة دي منقولة من صفحة تابعنا بالحرف: نفس الكلاسات pgsf-ring/pgsf-dot
+   ونفس الـkeyframes pgsf-spin/pgsf-drift ونفس الـ٨ نقط. الحاجة الوحيدة اللي اتغيّرت
+   هي مقاس الحلقة (١١٢٪/١٤٦٪ من خانة الموبايل) عشان تلف حوالين الموبايل المجسّم
+   بدل ما تلف حوالين كروت تابعنا. مفيش حركة على المحتوى نفسه. */
+.slot .pgsf-ring{position:absolute;border-radius:50%;pointer-events:none;z-index:0;display:block}
+.slot .pgsf-ring.a{left:50%;top:50%;width:112%;aspect-ratio:1;border:1px solid rgba(23,70,72,.16);transform:translate(-50%,-50%) rotate(-12deg)}
+.slot .pgsf-ring.b{left:50%;top:50%;width:146%;height:76%;border:1px solid rgba(184,131,10,.45);animation:pgsf-spin 90s linear infinite}
+@keyframes pgsf-spin{from{transform:translate(-50%,-50%) rotate(-12deg)}to{transform:translate(-50%,-50%) rotate(348deg)}}
+.slot .pgsf-dot{position:absolute;border-radius:50%;background:#D4A830;opacity:.5;box-shadow:0 0 10px 2px rgba(212,168,48,.35);pointer-events:none;z-index:0;animation:pgsf-drift 9s ease-in-out infinite alternate}
+@keyframes pgsf-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(7px,-12px,0)}}
+.slot .pgsf-dot.d2{animation-duration:11s;animation-delay:-2s;opacity:.4}
+.slot .pgsf-dot.d3{animation-duration:13s;animation-delay:-4s;opacity:.35}
+.slot .pgsf-dot.d4{animation-duration:8s;animation-delay:-1s;opacity:.45}
+.slot .pgsf-dot.d5{animation-duration:12s;animation-delay:-5s;opacity:.4}
+.slot .pgsf-dot.d6{animation-duration:10s;animation-delay:-3s;opacity:.35}
+.slot .pgsf-dot.d7{animation-duration:14s;animation-delay:-6s;opacity:.3}
+.slot .pgsf-dot.d8{animation-duration:9s;animation-delay:-2.5s;opacity:.45}
 .art{position:relative;z-index:1;flex:0 0 auto;width:128%;height:auto;aspect-ratio:1850/1220;max-width:none}
 .art svg{width:100%;height:100%}
 @media (max-width:900px){.art{width:100%;aspect-ratio:auto}}
 svg{display:block;width:100%;height:auto;font-family:'IBM Plex Sans Arabic',sans-serif}
-@media (prefers-reduced-motion:reduce){.slot .ring,.slot .dot{animation:none}}
+@media (prefers-reduced-motion:reduce){.slot .pgsf-ring,.slot .pgsf-dot{animation:none}}
 /* ── كارت الفرع بيفتح بأنيميشن من مكانه على الموبايل ── */
 .xw{position:fixed;inset:0;z-index:60;display:none}
 .xw.on{display:block}
@@ -108,13 +116,15 @@ dialog button{margin-top:16px;width:100%;padding:11px;border-radius:12px;border:
  </div>
 </div>
 <div class="slot">
- <span class="ring a" aria-hidden="true"></span><span class="ring b" aria-hidden="true"></span>
- <span class="dot d1" style="left:18%;top:22%;width:4px;height:4px" aria-hidden="true"></span>
- <span class="dot d2" style="left:72%;top:14%;width:3px;height:3px" aria-hidden="true"></span>
- <span class="dot d3" style="left:88%;top:52%;width:5px;height:5px" aria-hidden="true"></span>
- <span class="dot d4" style="left:30%;top:74%;width:3px;height:3px" aria-hidden="true"></span>
- <span class="dot d5" style="left:62%;top:86%;width:4px;height:4px" aria-hidden="true"></span>
- <span class="dot d6" style="left:10%;top:56%;width:3px;height:3px" aria-hidden="true"></span>
+ <span class="pgsf-ring a" aria-hidden="true"></span><span class="pgsf-ring b" aria-hidden="true"></span>
+ <span class="pgsf-dot d1" style="left:18%;top:22%;width:4px;height:4px" aria-hidden="true"></span>
+ <span class="pgsf-dot d2" style="left:72%;top:14%;width:3px;height:3px" aria-hidden="true"></span>
+ <span class="pgsf-dot d3" style="left:88%;top:52%;width:5px;height:5px" aria-hidden="true"></span>
+ <span class="pgsf-dot d4" style="left:30%;top:74%;width:3px;height:3px" aria-hidden="true"></span>
+ <span class="pgsf-dot d5" style="left:62%;top:86%;width:4px;height:4px" aria-hidden="true"></span>
+ <span class="pgsf-dot d6" style="left:46%;top:8%;width:3px;height:3px" aria-hidden="true"></span>
+ <span class="pgsf-dot d7" style="left:10%;top:56%;width:3px;height:3px" aria-hidden="true"></span>
+ <span class="pgsf-dot d8" style="left:82%;top:78%;width:4px;height:4px" aria-hidden="true"></span>
  <div class="art"><svg viewBox="460 290 1850 1220" preserveAspectRatio="xMidYMid meet" direction="rtl">
 <defs><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter><filter id="g" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
 <clipPath id="s"><path id="sp"/></clipPath></defs>
