@@ -1649,3 +1649,11 @@ body{padding-bottom:0!important}
   #homeGrid .hg-count{font-size:calc(13.5 * var(--s))!important}
   #homeGrid .hg-go{width:calc(34 * var(--s))!important;height:calc(34 * var(--s))!important}
 }
+
+/* تاني: العناصر اللي قواعدها الأقدم أعلى في التحديد (نفس المقاس من الآيباد) */
+@media (min-width:1180px){
+  .site-header{min-height:calc(45 * var(--s))!important}
+  #page-menu #view-home .hb-chip{font-size:calc(17 * var(--s))!important}
+  #page-menu #view-home #homeGrid .hg-card .price.hg-count{font-size:calc(13.5 * var(--s))!important}
+  #page-menu #view-home #homeGrid .hg-tag{font-size:calc(19 * var(--s))!important}
+}
