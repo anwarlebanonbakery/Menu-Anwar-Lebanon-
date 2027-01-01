@@ -160,11 +160,17 @@ html[lang="en"] .sbtn a{font-family:var(--fe);letter-spacing:.2px}
 /* موبايل صغير: صور الفروع بقت شريط بيتسحب، كل صورة ~75% من العرض، ونقط تحته */
 .dots{display:none}
 @media (max-width:560px){
-  .thumbs{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;
-    -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
-  .thumbs::-webkit-scrollbar{display:none}
-  .th{flex:0 0 75%;scroll-snap-align:center}
-  .dots{display:flex;justify-content:center;gap:6px;margin-top:9px}
+  /* (١ يناير) كان شريط بيتسحب بكروت ٧٥٪ من العرض (245px)، فكان بيبان كارت ونص
+     والعناوين بتتقص على الحرفين. بقى شبكة ٣ أعمدة متساوية، مفيش سكرول أفقي،
+     وكل عنوان جوه كارته. عرض الكارت على ٣٩٠ = (327 − ١٦) ÷ ٣ = 103.7px. */
+  .thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+    overflow:visible;scroll-snap-type:none;padding-bottom:0}
+  .th{flex:none;width:auto;min-width:0;scroll-snap-align:none}
+  .th .ph{height:64px}
+  .th .tt{flex-direction:column;align-items:flex-start;gap:2px;padding:5px 6px}
+  .th .tt b{font-size:12.5px;line-height:1.25}
+  .th .tt em{font-size:9px}
+  .dots{display:none!important}
   .dots i{width:6px;height:6px;border-radius:50%;background:#d9d4c6;transition:background .2s,transform .2s}
   .dots i.on{background:var(--gold);transform:scale(1.3)}
 }
