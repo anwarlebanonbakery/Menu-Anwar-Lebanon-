@@ -12,6 +12,9 @@ body{font-family:'Cairo',system-ui,sans-serif;color:#174648;display:flex;flex-di
 @media (min-width:761px) and (orientation:landscape){.pg-hero{height:16vh;min-height:104px}.pg-hero img{height:100%;object-fit:cover;object-position:center}}
 @media (min-width:700px) and (max-width:1200px) and (orientation:portrait){.pg-hero{height:clamp(200px,20vh,240px)}.pg-hero img{height:100%;object-fit:cover;object-position:center}}
 .wrap{box-sizing:border-box;width:100%;max-width:1240px;margin:0 auto;padding:clamp(6px,1.2vw,18px) clamp(16px,4vw,44px) clamp(14px,2vw,26px);flex:1 1 auto;display:flex;align-items:center;overflow:visible}
+/* (١ يناير) الكلام كان بينزل ~٤٣px تحت الهيرو لأن .wrap بيوسّط المحتوى رأسيًا.
+   على الموبايل بقى المحتوى يبدأ من فوق بمسافة ١٨px بس. */
+@media (max-width:900px){.wrap{align-items:flex-start;padding-top:18px}}
 /* (١ يناير) كان min-height 84vh بيسيب ~٣٤٠px فراغ فاضي فوق المحتوى وتحت
    (المحتوى متوسّط في صندوق أطول منه). الفراغ ده اتشال — الارتفاع بقى على قد المحتوى. */
 @media (min-width:901px){.wrap{min-height:0}}
@@ -31,9 +34,19 @@ body{font-family:'Cairo',system-ui,sans-serif;color:#174648;display:flex;flex-di
 .title em{color:#B8830A}
 .sub{font:500 clamp(13px,1.15vw,15.5px)/1.95 'Cairo',system-ui,sans-serif;color:#4a5b57;margin:0 0 18px;max-width:42ch}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:700 clamp(11px,1vw,12.5px)/1 'Cairo',system-ui,sans-serif;color:#174648;padding:7px 13px;border-radius:999px;border:1px solid rgba(184,131,10,.35);background:rgba(254,199,78,.10);white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s}
-.chip:hover,.chip:focus-visible{background:rgba(254,199,78,.28);border-color:rgba(184,131,10,.7);outline:0}
-.chip.plain{cursor:default;background:transparent;border-style:dashed}
+/* (١ يناير) الشرايط: حد ذهبي أغمق + تدرّج ذهبي/كريمي + ظل ناعم + أيقونة،
+   وشريط المواعيد بخلفية خضرا ممتلئة عشان يبان معلومة مش زرار. */
+.chip{display:inline-flex;align-items:center;gap:7px;font:700 clamp(11px,1vw,12.5px)/1 'Cairo',system-ui,sans-serif;color:#123c3d;padding:9px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  border:1px solid rgba(184,131,10,.55);
+  background:linear-gradient(180deg,#fffdf6 0%,#fdf2d6 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 3px 8px -3px rgba(23,70,72,.30),0 1px 2px rgba(23,70,72,.10);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease}
+.chip:hover,.chip:focus-visible{transform:translateY(-1px);border-color:#B8830A;background:linear-gradient(180deg,#fffef9 0%,#f9e6b0 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 7px 16px -6px rgba(23,70,72,.38),0 2px 4px rgba(23,70,72,.12);outline:0}
+.chip svg{width:13px;height:13px;flex:0 0 auto;stroke:#B8830A;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.chip.plain{cursor:default;color:#fff;border-color:#0e3637;background:linear-gradient(180deg,#1c5254 0%,#174648 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 10px -4px rgba(23,70,72,.5)}
+.chip.plain:hover{transform:none;border-color:#0e3637;background:linear-gradient(180deg,#1c5254 0%,#174648 100%)}
+.chip.plain svg{stroke:#F2C86A}
+@media (max-width:699px){.chip{padding:8px 12px}}
 /* ── دواير ونقط الخلفية (نفس حركة تابعنا) ورا الموبايل ── */
 .slot{position:relative;min-width:0;isolation:isolate;display:flex;align-items:center;justify-content:flex-start}
 /* (١ يناير) الحركة دي منقولة من صفحة تابعنا بالحرف: نفس الكلاسات pgsf-ring/pgsf-dot
@@ -53,7 +66,7 @@ body{font-family:'Cairo',system-ui,sans-serif;color:#174648;display:flex;flex-di
 .slot .pgsf-dot.d6{animation-duration:10s;animation-delay:-3s;opacity:.35}
 .slot .pgsf-dot.d7{animation-duration:14s;animation-delay:-6s;opacity:.3}
 .slot .pgsf-dot.d8{animation-duration:9s;animation-delay:-2.5s;opacity:.45}
-.art{position:relative;z-index:1;flex:0 0 auto;width:128%;height:auto;aspect-ratio:1850/1220;max-width:none}
+.art{position:relative;z-index:1;flex:0 0 auto;width:128%;height:auto;aspect-ratio:1850/1255;max-width:none}
 .art svg{width:100%;height:100%}
 @media (max-width:900px){.art{width:100%;aspect-ratio:auto}}
 svg{display:block;width:100%;height:auto;font-family:'IBM Plex Sans Arabic',sans-serif}
@@ -109,10 +122,10 @@ dialog button{margin-top:16px;width:100%;padding:11px;border-radius:12px;border:
  <h1 class="title"><span>فروعنا</span><em>قريبة منك</em></h1>
  <p class="sub">ثلاثة فروع في الفجيرة، ولكلٍّ منها عنوانه وساعات عمله ورقمٌ يجيبك على الواتساب. اختر الفرع الأقرب إليك، واعرف طريقه من هنا.</p>
  <div class="chips" id="chips">
-  <button class="chip" data-go="dibba">دبا الفجيرة</button>
-  <button class="chip" data-go="rifaa">الرفاعة</button>
-  <button class="chip" data-go="mirbah">مربح</button>
-  <span class="chip plain">يوميًا ٦ ص – ١٢ م</span>
+  <button class="chip" data-go="dibba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>دبا الفجيرة</button>
+  <button class="chip" data-go="rifaa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>الرفاعة</button>
+  <button class="chip" data-go="mirbah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>مربح</button>
+  <span class="chip plain"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>يوميًا ٦ ص – ١٢ م</span>
  </div>
 </div>
 <div class="slot">
@@ -125,7 +138,7 @@ dialog button{margin-top:16px;width:100%;padding:11px;border-radius:12px;border:
  <span class="pgsf-dot d6" style="left:46%;top:8%;width:3px;height:3px" aria-hidden="true"></span>
  <span class="pgsf-dot d7" style="left:10%;top:56%;width:3px;height:3px" aria-hidden="true"></span>
  <span class="pgsf-dot d8" style="left:82%;top:78%;width:4px;height:4px" aria-hidden="true"></span>
- <div class="art"><svg viewBox="460 290 1850 1220" preserveAspectRatio="xMidYMid meet" direction="rtl">
+ <div class="art"><svg viewBox="460 290 1850 1255" preserveAspectRatio="xMidYMid meet" direction="rtl">
 <defs><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter><filter id="g" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
 <clipPath id="s"><path id="sp"/></clipPath></defs>
 
