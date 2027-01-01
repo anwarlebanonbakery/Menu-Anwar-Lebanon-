@@ -1407,3 +1407,19 @@ body:has(#appInstallWrap.is-on):not(:has(#view-catering.active)):not(.sheet-open
    عنصر واخد 100vw مع شريط السكرول كان بيطلّع 15px سكرول أفقي.
    (تعديل الأقسام الصغيرة اتشال بقرار مومو — الجريد رجع زي ما كان بالحرف.) */
 html,body{overflow-x:clip}
+
+/* (١ يناير) صفحة تابعنا على الموبايل بس: تدخل كلها في شاشة واحدة زي صفحة الفروع.
+   العنوان والوصف أصغر شوية، المسافات أقل، والكروت أصغر — مفيش تغيير في الترتيب
+   ولا الألوان ولا الكروت نفسها. الديسكتوب والتابلت مش متلمسين. */
+@media (max-width:699px){
+  #pgSocial .pg-wrap{padding-top:8px!important}
+  #pgSocial .pgsf-eyebrow{margin-bottom:6px}
+  #pgSocial .pgsf-title{font-size:clamp(28px,8.2vw,34px);line-height:1.22;margin-bottom:8px}
+  #pgSocial .pgsf-sub{font-size:13px;line-height:1.7;margin:6px 0 10px}
+  #pgSocial .pgsf{--cw:min(calc(100cqw*.58),calc((100vh - 560px) / 1.615))}
+  /* المحتوى بقى ٦٢٣px، بس #pgSocial و#page-menu لسه عندهم min-height = الشاشة
+     فبيسيبوا ~٢٢٠px فراغ تحت وبيخلّوا الصفحة تتسكرول ١١٩px من غير محتوى. */
+  #pgSocial{min-height:0!important}
+  #page-menu{min-height:0!important}
+  #view-social{min-height:0!important}
+}
