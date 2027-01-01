@@ -1602,3 +1602,17 @@ body{padding-bottom:0!important}
    في الشكل، بس الصفحة بتتمدّد لآخر الشاشة. */
 #view-social #pgSocial{min-height:calc(100% - 74px);padding-bottom:74px;box-sizing:border-box}
 #view-social{padding-bottom:0!important}
+
+/* (١ يناير) شريط جملة الرئيسية كان بيعتصّر في الطولي (flex-shrink) فالإنجليزي
+   الأطول بيتقص: ارتفاعه ٢٥px والمحتوى ٩٦px. بقى ياخد ارتفاعه من محتواه في
+   اللغتين (flex:0 0 auto + min-height:auto) ومفيش قصّ على الارتفاع.
+   العربي ما بيتغيّرش لأن ارتفاعه أصلًا = أطول جملة. */
+@media (max-width:1179px){
+  html body #page-menu #view-home .home-promo-band{
+    flex:0 0 auto!important;
+    overflow:visible!important;
+  }
+  html body #page-menu #view-home .home-promo-band .hpb-stack,
+  html body #page-menu #view-home .home-promo-band .hpb-state,
+  html body #page-menu #view-home .home-promo-band .hpb-title{overflow:visible!important}
+}
