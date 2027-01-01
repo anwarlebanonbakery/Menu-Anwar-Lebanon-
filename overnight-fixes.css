@@ -1705,3 +1705,15 @@ body{padding-bottom:0!important}
   #page-menu #view-inner .prod-name{font-size:calc(16 * var(--s))!important}
   #page-menu #view-inner .prod-price{font-size:calc(22 * var(--s))!important}
 }
+
+/* سادس: هيدر القسم (العنوان + السطر) كان ١١٧px ثابت على كل عرض */
+@media (min-width:1180px){
+  #page-menu #view-inner .inner-header{
+    padding:calc(14 * var(--s)) calc(22 * var(--s))!important;
+    min-height:calc(117 * var(--s))!important;
+  }
+  #page-menu #view-inner .inner-title{font-size:calc(52 * var(--s))!important;margin-bottom:calc(10 * var(--s))!important}
+  #page-menu #view-inner .inner-header p,#page-menu #view-inner .inner-header span{font-size:calc(15 * var(--s))!important}
+  #page-menu #view-inner .section-tabs-bar{padding-top:calc(6 * var(--s))!important;padding-bottom:calc(6 * var(--s))!important}
+  #page-menu #view-inner .gallery-back-btn{width:calc(40 * var(--s))!important;height:calc(40 * var(--s))!important}
+}
