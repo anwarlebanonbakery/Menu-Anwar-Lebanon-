@@ -1657,3 +1657,10 @@ body{padding-bottom:0!important}
   #page-menu #view-home #homeGrid .hg-card .price.hg-count{font-size:calc(13.5 * var(--s))!important}
   #page-menu #view-home #homeGrid .hg-tag{font-size:calc(19 * var(--s))!important}
 }
+
+/* تالت: عرض الشيب كان مسقوف ٣٠٠px ثابت فالليبل بيتقص على ١٩٢٠ — السقف بقى متسايز */
+@media (min-width:1180px){
+  #page-menu #view-home .hb-chip{max-width:min(80vw, calc(300 * var(--s)))!important}
+  #page-menu #view-home .hb-chip .hb-lbl,
+  #page-menu #view-home .hb-chip span{font-size:calc(17 * var(--s))!important}
+}
