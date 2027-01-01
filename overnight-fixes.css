@@ -1488,7 +1488,7 @@ html,body{overflow-x:clip}
 }
 @media (min-width:700px) and (max-width:900px) and (orientation:portrait){
   /* الفروع عندها ١٠px جوه بلوك الكلام — بنفس القيمة هنا عشان السطور تطلع على نفس الخط */
-  #pgSocial .pgsf-copy{padding-top:4px!important}
+  #pgSocial .pgsf-copy{padding-top:0!important}
 }
 
 /* (١ يناير، Moo) تابعنا على الموبايل: ارتفاع الصفحة كان ٩١٨ على شاشة ٨٤٤ — مش من الكروت،
