@@ -3853,10 +3853,10 @@ function alignPageCopy() {
       const copy = doc.querySelector(copySel);
       const eb = doc.querySelector(ebSel);
       if (!hero || !copy || !eb) return;
-      copy.style.paddingTop = '0px';
+      copy.style.setProperty('padding-top', '0px', 'important');
       const actual = eb.getBoundingClientRect().top - hero.getBoundingClientRect().bottom;
       const want = Math.max(0, Math.round(gap - actual));
-      if (Math.abs((parseFloat(copy.style.paddingTop) || 0) - want) > 0.5) copy.style.paddingTop = want + 'px';
+      copy.style.setProperty('padding-top', want + 'px', 'important');
     } catch (e) {}
   };
   fix(document, '#pgSocial .pg-hero', '#pgSocial .pgsf-copy', '#pgSocial .pgsf-eyebrow');
