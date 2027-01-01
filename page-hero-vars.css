@@ -15,7 +15,7 @@
     --page-title-size:clamp(30px,4.4vw,40px);
     --page-sub-size:15px;
     --page-sub-lh:1.85;
-    --page-copy-nudge:10px;
+    --page-copy-nudge:0px;
   }
 }
 /* عرضي */
