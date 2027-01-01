@@ -1024,4 +1024,18 @@
     var t = e.target;
     if (t && t.closest && t.closest('a[href*="catering"],a[href*="occasions"],[data-page="catering"]')) loadOcc();
   }, true);
+  /* لو المستخدم فتح المناسبات قبل الـ٢.٥ ثانية، الإطار يتحمّل في نفس اللحظة
+     مش يستنى الـprefetch: بنراقب #view-catering لحد ما تتفعّل. */
+  (function watchView(){
+    var v = document.getElementById('view-catering');
+    if (!v) return;
+    function on(){ loadOcc(); }
+    if (v.classList.contains('active')) { on(); return; }
+    if ('MutationObserver' in window){
+      var mo = new MutationObserver(function(){
+        if (v.classList.contains('active')){ on(); mo.disconnect(); }
+      });
+      mo.observe(v, { attributes: true, attributeFilter: ['class', 'style'] });
+    }
+  })();
 })();
