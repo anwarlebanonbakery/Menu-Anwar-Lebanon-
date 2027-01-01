@@ -167,9 +167,10 @@ html[lang="en"] .sbtn a{font-family:var(--fe);letter-spacing:.2px}
     overflow:visible;scroll-snap-type:none;padding-bottom:0}
   .th{flex:none;width:auto;min-width:0;scroll-snap-align:none}
   .th .ph{height:64px}
-  .th .tt{flex-direction:column;align-items:flex-start;gap:2px;padding:5px 6px}
-  .th .tt b{font-size:12.5px;line-height:1.25}
-  .th .tt em{font-size:9px}
+  .th .tt{height:34px;display:flex;align-items:center;justify-content:center;padding:0 5px;gap:0}
+  .th .tt b,.th .tt em{display:none}
+  .th .tt::after{content:attr(data-short);font:700 12.5px/1.2 var(--fad);color:var(--green);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-align:center}
   .dots{display:none!important}
   .dots i{width:6px;height:6px;border-radius:50%;background:#d9d4c6;transition:background .2s,transform .2s}
   .dots i.on{background:var(--gold);transform:scale(1.3)}
@@ -384,8 +385,11 @@ function buildThumbs() {
   BR.forEach(b => {
     const el = document.createElement('button'); el.type = 'button'; el.className = 'th';
     const ph = photoOf(b);
+    /* (١ يناير) data-short: الاسم القصير للكارت الصغير — المنطقة لو موجودة
+       (الفرع الرئيسي → دبا)، وإلا اسم الفرع نفسه. الموبايل بيعرض ده بس. */
+    var shortNm = String(b.area || b.name || '').replace(/"/g, '&quot;');
     el.innerHTML = '<div class="ph">' + (ph ? '<img src="' + ph + '" alt="' + b.name + '">' : '') + '</div>' +
-      '<div class="tt"><b>' + b.name + '</b><em>' + (b.area || '') + '</em></div>';
+      '<div class="tt" data-short="' + shortNm + '"><b>' + b.name + '</b><em>' + (b.area || '') + '</em></div>';
     el.addEventListener('click', () => open(b.id));
     thumbs.appendChild(el);
   });
