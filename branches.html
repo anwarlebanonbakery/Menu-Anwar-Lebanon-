@@ -183,12 +183,6 @@ dialog .row b{color:#F2C078;font-weight:700;flex:0 0 auto;min-width:70px}
 dialog .row span{color:#e9e4dc}
 dialog button{margin-top:16px;width:100%;padding:11px;border-radius:12px;border:1px solid #ffffff26;background:#17171a;color:#fff;font:600 15px/1 'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
 
-/* ═══ (١ يناير ٢٠٢٧) رجوع كروت الفروع بأنيميشن بعد قفل شيت الفرع ═══
-   نفس @keyframes cardIn بالحرف ونفس المدة والمنحنى اللي في صفحة الصنف
-   (index.html: cardIn .5s ease). إضافة بس: مفيش أي قاعدة موجودة اتغيّرت. */
-@keyframes cardIn { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
-.card.return-in { animation: cardIn .5s ease both; }
-
 /* (١ يناير) نفس مشكلة تابعنا: حلقة .pgsf-ring.b الديكورية بتطلع ~٦٠px تحت
    آخر المحتوى، فبتعمل ارتفاع زيادة جوه الإطار وسكرول/قصّ. قصّها عند حدود
    السلت — الجزء اللي تحت الحد مش باين أصلًا، فالشكل ما بيتغيّرش. */
@@ -306,15 +300,39 @@ const rowsOf=b=>{
   return r.join('');
 };
 let lastFocus=null;
-const replayCards=()=>{document.querySelectorAll('.card').forEach(c=>{
-  c.classList.remove('return-in'); void c.getBoundingClientRect();
-  c.classList.add('return-in');
-  setTimeout(()=>c.classList.remove('return-in'),620);});};
-const closeXp=()=>{xp.classList.remove('in');xw.classList.remove('on');xp.style.transform='none';xp.style.width='0px';xp.style.height='0px';
-  setTimeout(()=>{xw.style.display='none';},420);
-  /* إعادة cardIn بعد ما البانل يخلص يرجع (٠.٥s) — مش وهو بيتحرك */
-  setTimeout(replayCards,520);
-  if(lastFocus&&lastFocus.focus)lastFocus.focus();};
+/* (١ يناير) القفل بقى عكس الفتح بالحرف: البانل بيرجع على الكارت المصدر
+   بنفس transform/scale ونفس cubic-bezier(.2,.85,.2,1) و٠.٥s. المقاس بيتصفّر
+   بعد ما الترانسشن تخلص بس (transitionend + سقف زمني)، مش في نفس الفريم —
+   ده اللي كان بيخلي البانل يختفي بدل ما يرجع. */
+let xpBack=null, xpClosing=false;
+const closeXp=()=>{
+  if(!xw.classList.contains('on')||xpClosing) return;
+  xpClosing=true;
+  xp.classList.remove('in');
+  /* .xw.on هو اللي بيخلي الـoverlay ظاهر (display). لو شلناه دلوقتي البانل
+     يختفي في فريم واحد والأنيميشن ما تبانش — فبنخفّف الخلفية بس، ونشيل
+     الكلاس بعد ما البانل يوصل الكارت. */
+  xbd.style.opacity='0';
+  let done=false;
+  const finish=()=>{
+    if(done) return; done=true; xpClosing=false;
+    xp.removeEventListener('transitionend',onEnd);
+    xp.style.transition='none';
+    xp.style.transform='none';
+    xp.style.width='0px'; xp.style.height='0px';
+    xw.classList.remove('on');
+    xw.style.display='none';
+    xbd.style.opacity='';
+  };
+  const onEnd=(ev)=>{ if(ev.target===xp && ev.propertyName==='transform') finish(); };
+  if(xpBack){
+    xp.style.transition='';
+    xp.addEventListener('transitionend',onEnd);
+    xp.style.transform='translate('+xpBack.dx+'px,'+xpBack.dy+'px) scale('+xpBack.sx+','+xpBack.sy+')';
+    setTimeout(finish,560);
+  } else { finish(); }
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+};
 const open=e=>{
   const k=e.dataset.k, b=BRSD[k]||{name:e.dataset.n};
   const g=e.closest('g'); const r=(g||e).getBoundingClientRect();
@@ -326,6 +344,7 @@ const open=e=>{
   xw.style.display='block';
   xp.style.width=W+'px'; xp.style.height=H+'px'; xp.style.left=L+'px'; xp.style.top=T+'px';
   const sx=Math.max(.12,r.width/W), sy=Math.max(.12,r.height/H);
+  xpBack={dx:r.left-L, dy:r.top-T, sx:sx, sy:sy};
   xp.style.transition='none'; xp.style.transform=`translate(${r.left-L}px,${r.top-T}px) scale(${sx},${sy})`;
   void xp.offsetWidth;
   xp.style.transition='';
