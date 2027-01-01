@@ -3886,3 +3886,5 @@ const branchesFrameEl = document.getElementById('branchesFrame');
 if (branchesFrameEl) branchesFrameEl.addEventListener('load', schedulePageCopy);
 setTimeout(schedulePageCopy, 1200);
 setTimeout(schedulePageCopy, 2600);
+/* الصفحة ممكن تتغيّر بعد كده (تاب/راوت) — فحص دوري رخيص بيخلي المحاذاة تلحق أي حالة */
+setInterval(schedulePageCopy, 2000);
