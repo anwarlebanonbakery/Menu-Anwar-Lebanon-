@@ -85,7 +85,7 @@ setInterval(updateKioskClock, 15000);
 })();
 
 /* ── تحميل الصور بشكل تدريجي (skeleton) ── */
-const EAGER_COUNT = 6; // images in the first screenful are not lazy-loaded
+const EAGER_COUNT = 8; // صور الصف الأول (وأول ٨) تتحمّل فورًا بدل lazy — أسرع ظهور على 1366/1440/1920 (مراجعة 2027-01-01)
 const CAT_FALLBACK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260' viewBox='0 0 400 260'%3E%3Crect width='400' height='260' fill='%23EAD9C5'/%3E%3Ccircle cx='200' cy='110' r='40' fill='%23D4A830' opacity='0.3'/%3E%3Ctext x='200' y='165' text-anchor='middle' font-family='sans-serif' font-size='13' fill='%23B07040'%3Eلا توجد صورة%3C/text%3E%3C/svg%3E";
 
 /* ── تصغير/ضغط الصور تلقائيًا عن طريق Cloudinary وقت العرض ──
@@ -541,9 +541,11 @@ function hgDishCard(p, cat, catIdx, prodIdx, i, withTag) {
 function hgCategoryCard(cat, catIdx, i) {
   const name = escapeHtml(cat.name || '');
   const lazy = i < EAGER_COUNT ? 'eager' : 'lazy';
+  /* أول ٤ كروت = الصف الأول الظاهر: أولوية تحميل عالية عشان مايفضلوش أقراص رمادية (مراجعة 2027-01-01) */
+  const prio = i < 4 ? ' fetchpriority="high"' : '';
   const heroId = 'cat-' + String(cat.id != null ? cat.id : catIdx);
   return `<div class="hg-card" style="--i:${i}" role="link" tabindex="0" data-cat-idx="${catIdx}" data-hero-id="${escapeHtml(heroId)}">
-    <div class="hg-media">${avifPic(catCardImage(cat), `<img class="hg-img"${catImgAttrs(cat)} alt="${name}" loading="${lazy}" decoding="async"/>`)}${hgGoHTML()}</div>
+    <div class="hg-media">${avifPic(catCardImage(cat), `<img class="hg-img"${catImgAttrs(cat)} alt="${name}" loading="${lazy}" decoding="async"${prio}/>`)}${hgGoHTML()}</div>
     <div class="info"><div class="name">${name}</div><div class="price hg-count">${countLabelHtml(cat)}</div></div>
   </div>`;
 }

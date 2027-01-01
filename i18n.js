@@ -134,7 +134,7 @@
     'مشروبات وتحلية': 'Drinks and desserts',
     'المكسرات': 'Nuts',
     'مكسرات محمّصة': 'Roasted nuts',
-    'نواشف': 'Dry goods',
+    'نواشف': 'Dry pastries',
     'نواشف وكعك للبيت': 'Dry goods and cake for the home',
     'مواد غذائية': 'Groceries',
     'مواد غذائية للبيت': 'Groceries for the home',
