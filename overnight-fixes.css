@@ -1637,13 +1637,7 @@ body{padding-bottom:0!important}
     padding:calc(13 * var(--s)) calc(14 * var(--s)) calc(1 * var(--s))!important;
     min-height:calc(117 * var(--s))!important;
   }
-  /* (٢ يناير) عنوان البانر رجع لمقاسه قبل باس الآيباد: ٥٨px سقف.
-     كان calc(58 * var(--s)) = ٧٠.٧٨px عند ١٤٤٠ و٩٤.٣٧px عند ١٩٢٠، والجملة
-     الأطول بقت ٨٧٢px والأربع جمل بتتبدّل بأنيميشن الفيد، فالسطر الضخم
-     بيبان مقصوص/متلخبط في اللقطة. السقف ٥٨px هو نفس مقاس الآيباد ونفس
-     المقاس اللي كان مقبول قبل الباس. باقي الشريط (padding/min-height)
-     لسه بيتقاس بالـ--s. */
-  #page-menu #view-home #homePromoBand .hpb-title{font-size:clamp(30px,5.6vw,58px)!important}
+  #page-menu #view-home #homePromoBand .hpb-title{font-size:calc(58 * var(--s))!important}
   #page-menu #view-home #homePromoBand .hpb-line{font-size:calc(14.5 * var(--s))!important}
   #view-home .hb-chip{
     height:calc(42 * var(--s))!important;font-size:calc(17 * var(--s))!important;
@@ -1735,22 +1729,3 @@ body{padding-bottom:0!important}
 @media (max-width:700px){
   #view-inner:not(.gallery-mode):not(.offers-mode) .inner-banner-wrap.pg-hero.has-wide{aspect-ratio:2200/934!important}
 }
-
-/* ═══ (٢ يناير) قاعدة: مفيش letter-spacing على أي نص عربي ══════════════════
-   Moo: «شيل الـletter-spacing من كل النصوص العربية كقاعدة».
-   المسح على الصفحة الحيّة عند ١٤٤٠ لقى النصوص العربية دي واخدة تباعد حروف
-   من قواعد قديمة: «في المزيد بالأسفل» ٠.٥px، «متوفر على طلبات» ٠.١٣px،
-   «مخبز وحلويات أنوار لبنان» ٠.١٢px، «الوصف» ١.٦١px، ولوحة التحكم
-   (h1 ٠.٢/-٠.٢٥px، nav-group-title ٠.٤px، brand .txt -٠.٢px).
-   التباعد بيكسر وصل الحروف العربية، فبيتقفل على الوضع العربي بس.
-   النصوص اللاتينية اللي ليها تباعد مقصود بتفضل زي ما هي (استثناءات تحت).
-   عناوين الفروع/المناسبات اتفحصت كمان: مفيش نص عربي فيها بتباعد. */
-html[lang="ar"] #view-home :is(p,h1,h2,h3,h4,h5,h6,span,a,button,div,small,label,li,strong,b,i),
-html[lang="ar"] #view-social :is(p,h1,h2,h3,h4,h5,h6,span,a,button,div,small,label,li,strong,b,i),
-html[lang="ar"] #view-inner :is(p,h1,h2,h3,h4,h5,h6,span,a,button,div,small,label,li,strong,b,i),
-html[lang="ar"] #adminOverlay :is(p,h1,h2,h3,h4,h5,h6,span,a,button,div,small,label,li,strong,b,i){
-  letter-spacing:normal!important;
-}
-/* استثناءات: نصوص لاتينية بتباعد مقصود تفضل زي ما هي */
-html[lang="ar"] .site-header .bt span{letter-spacing:2px!important}
-html[lang="ar"] .pgsf-eyebrow{letter-spacing:4.5792px!important}
