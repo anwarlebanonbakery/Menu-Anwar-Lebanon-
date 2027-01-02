@@ -10,7 +10,7 @@
    • لو فشلت (شبكة/كوتة/App Check) بترجع ok:false والبوت بيرجع للقواعد.
    ══════════════════════════════════════════════════════════════ */
 import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=13';
-import { buildKB, promptSlice, CURRENCY } from './bots-kb.js?v=2';
+import { buildKB, promptSlice, CURRENCY } from './bots-kb.js?v=3';
 
 function isEn() {
   try { return !!(window.AnwarI18n && window.AnwarI18n.lang === 'en'); } catch (e) { return false; }

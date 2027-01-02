@@ -18,7 +18,7 @@ export const CURRENCY = 'درهم';
 export const OWNER_FACTS = {
   hoursAr: 'من 6 صباحًا حتى 12 منتصف الليل، كل يوم',
   hoursEn: '6 AM to 12 midnight, every day',
-  noteAr: 'المواعيد دي من صاحب الموقع، مش مكتوبة في بيانات صفحة الفروع.',
+  noteAr: 'المواعيد من صاحب الموقع، وغير مكتوبة في بيانات صفحة الفروع.',
   noteEn: 'These hours come from the owner; the branch page data does not carry them.'
 };
 

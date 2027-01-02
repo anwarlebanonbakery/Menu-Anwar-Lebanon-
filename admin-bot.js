@@ -18,7 +18,7 @@
    ══════════════════════════════════════════════════════════════ */
 import { KB } from './admin-bot-knowledge.js?v=4';
 import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=14';
-import { buildKB, siteFactsText } from './bots-kb.js?v=1';
+import { buildKB, siteFactsText } from './bots-kb.js?v=3';
 
 (function () {
   'use strict';
@@ -43,7 +43,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     if (appMod) return Promise.resolve(appMod);
     var tags = [].slice.call(document.querySelectorAll('script[src]'));
     var tag = tags.filter(function (t) { return /(^|\/)firebase-app\.js(\?|$)/.test(t.getAttribute('src') || ''); })[0];
-    if (!tag) return Promise.reject(new Error('firebase-app.js مش موجود في الصفحة'));
+    if (!tag) return Promise.reject(new Error('firebase-app.js غير موجود في الصفحة'));
     return import(tag.src).then(function (m) { appMod = m; return m; });
   }
 
@@ -303,7 +303,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     var ALL_BRANCHES = /(كل فرع|كل الفروع|جميع الفروع|الفرعين|التلاته|الثلاثه|مع كل فرع)/;
     if (ctx.file && IMG_NOUN.test(nq) && ALL_BRANCHES.test(nq)) {
       var brAllB = ((((st.heroSettings || {}).pages) || {}).branches || {}).items || [];
-      if (!brAllB.length) return { kind: 'ask', text: 'مفيش فروع مسجلة.' };
+      if (!brAllB.length) return { kind: 'ask', text: 'لا توجد فروع مسجلة.' };
       return {
         kind: 'confirm',
         op: { type: 'branch.imageAll', file: ctx.file, count: brAllB.length },
@@ -327,24 +327,24 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
           kind: 'confirm',
           op: { type: 'branch.image', index: bIdxP, file: ctx.file },
           title: 'تغيير صورة ' + bNameP,
-          lines: ['الصورة الجديدة: ' + ctx.file.name, 'الصورة القديمة هتفضل محفوظة على كلاوديناري.']
+          lines: ['الصورة الجديدة: ' + ctx.file.name, 'ستبقى الصورة القديمة محفوظة على كلاوديناري.']
         };
       }
       /* الإجابة وصلت والملف اتشال مع الرسالة اللي فاتت: نثبّت الفرع ونطلب الصورة،
          بدل ما نرد بموضوع من اللوحة زي «شبكة الرئيسية». */
-      return { kind: 'ask', text: 'تمام — ' + bNameP + '. ارفع الصورة وبعدها اكتب «صورة ' + bNameP + '» أو ابعت الصورة مع الأمر على طول.' };
+      return { kind: 'ask', text: 'تمام — ' + bNameP + '. ارفع الصورة وبعدها اكتب «صورة ' + bNameP + '» أو أرسل الصورة مع الأمر مباشرة.' };
     }
     if (ctx.file && IMG_NOUN.test(nq)) {
       var brItemsF = ((((st.heroSettings || {}).pages) || {}).branches || {}).items || [];
       var bIdxF = branchIndexFromText(raw, st);
       if (/(فرع|فروع)/.test(nq) || bIdxF >= 0) {
-        if (bIdxF < 0) return { kind: 'ask', text: 'صورة أنهي فرع؟ عندنا: ' + (brItemsF.map(function (b) { return b.name; }).join('، ') || 'مفيش فروع مسجلة') + '.' };
+        if (bIdxF < 0) return { kind: 'ask', text: 'صورة أي فرع؟ لدينا: ' + (brItemsF.map(function (b) { return b.name; }).join('، ') || 'مفيش فروع مسجلة') + '.' };
         var bNameF = brItemsF[bIdxF].name || ('فرع ' + (bIdxF + 1));
         return {
           kind: 'confirm',
           op: { type: 'branch.image', index: bIdxF, file: ctx.file },
           title: 'تغيير صورة ' + bNameF,
-          lines: ['الصورة الجديدة: ' + ctx.file.name, 'الصورة القديمة هتفضل محفوظة على كلاوديناري.']
+          lines: ['الصورة الجديدة: ' + ctx.file.name, 'ستبقى الصورة القديمة محفوظة على كلاوديناري.']
         };
       }
       if (R.hero.test(nq)) {
@@ -352,7 +352,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
           kind: 'confirm',
           op: { type: 'hero.image', file: ctx.file },
           title: 'تغيير صورة الهيرو',
-          lines: ['الصورة الجديدة: ' + ctx.file.name, 'باقي إعدادات الهيرو (الارتفاع، التغطية، النص) هتفضل زي ما هي.']
+          lines: ['الصورة الجديدة: ' + ctx.file.name, 'بقية إعدادات الهيرو (الارتفاع، التغطية، النص) ستبقى كما هي.']
         };
       }
     }
@@ -388,7 +388,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     }
     if (R.backup.test(nq)) return { kind: 'backup' };
     if (R.count.test(nq)) {
-      return { kind: 'info', text: 'عندك ' + cats.length + ' قسم و' + prods.length + ' منتج. الصور والبيانات في مشروع فاير الخاص بالموقع.' };
+      return { kind: 'info', text: 'لديك ' + cats.length + ' قسم و' + prods.length + ' منتج. الصور والبيانات في مشروع فاير الخاص بالموقع.' };
     }
 
     /* صورة فرع: «غير صورة الفرع الرئيسي بالصورة دي» أو «بدّل صورة فرع مربح».
@@ -400,12 +400,12 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
         return { kind: 'ask', text: 'أي فرع؟ عندنا: ' + (brItems.map(function (b) { return b.name; }).join('، ') || 'مفيش فروع مسجلة') + '.' };
       }
       var bName = brItems[bIdx].name || ('فرع ' + (bIdx + 1));
-      if (!ctx.file) return { kind: 'needFile', text: 'ارفع صورة ' + bName + ' الأول (زرار الصورة جنب الكتابة)، وبعدها اكتب الأمر تاني.' };
+      if (!ctx.file) return { kind: 'needFile', text: 'ارفع صورة ' + bName + ' أولًا (زر الصورة بجوار الكتابة)، ثم اكتب الأمر مرة أخرى.' };
       return {
         kind: 'confirm',
         op: { type: 'branch.image', index: bIdx, file: ctx.file },
         title: 'تغيير صورة ' + bName,
-        lines: ['الصورة الجديدة: ' + ctx.file.name, 'الصورة القديمة هتفضل محفوظة على كلاوديناري.']
+        lines: ['الصورة الجديدة: ' + ctx.file.name, 'ستبقى الصورة القديمة محفوظة على كلاوديناري.']
       };
     }
 
@@ -419,7 +419,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
           : /(مواعيد|ساعات)/.test(nq) ? 'hours'
           : /(خريطه|خريطة|لوكيشن|map)/.test(nq) ? 'mapUrl' : 'address';
         var newVal = valueAfter(raw);
-        if (!newVal) return { kind: 'ask', text: 'القيمة الجديدة إيه؟ مثال: «غيّر تليفون فرع مربح لـ 0500000000».' };
+        if (!newVal) return { kind: 'ask', text: 'ما القيمة الجديدة؟ مثال: «غيّر تليفون فرع مربح لـ 0500000000».' };
         var ch = {}; ch[field] = newVal;
         return {
           kind: 'confirm',
@@ -432,7 +432,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
 
     /* صورة قسم: مش مدعومة في البوت — نقول ده صريح بدل ما نغيّر صنف بالغلط */
     if (R.image.test(nq) && /(قسم|القسم|تصنيف)/.test(nq)) {
-      return { kind: 'info', text: 'صور الأقسام مش مدعومة في البوت لسه — غيّرها من شاشة «الأقسام» ← افتح القسم ← صورة القسم. أنا بغيّر صور الأصناف وصور الفروع وصورة الهيرو.' };
+      return { kind: 'info', text: 'صور الأقسام غير مدعومة في البوت بعد — غيّرها من شاشة «الأقسام» ← افتح القسم ← صورة القسم. أنا أغيّر صور الأصناف وصور الفروع وصورة الهيرو.' };
     }
 
     /* صورة الهيرو */
@@ -442,7 +442,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
         kind: 'confirm',
         op: { type: 'hero.image', file: ctx.file },
         title: 'تغيير صورة الهيرو',
-        lines: ['الصورة الجديدة: ' + ctx.file.name, 'باقي إعدادات الهيرو (الارتفاع، التغطية، النص) هتفضل زي ما هي.']
+        lines: ['الصورة الجديدة: ' + ctx.file.name, 'بقية إعدادات الهيرو (الارتفاع، التغطية، النص) ستبقى كما هي.']
       };
     }
 
@@ -488,7 +488,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
           (head.length >= 3 && qWords.indexOf(head) !== -1));
         if (!strong) pImg = null;
       }
-      if (!pImg) return { kind: 'ask', text: 'مش لاقي الصنف ده بالاسم. اكتب اسمه زي ما هو في المنيو، مثال: «بدّل صورة المعمول». ولو المقصود صورة فرع اكتب «بدّل صورة فرع مربح».' };
+      if (!pImg) return { kind: 'ask', text: 'لم أجد صنفًا بهذا الاسم. اكتب اسمه كما هو في المنيو، مثال: «بدّل صورة المعمول». وإن كان المقصود صورة فرع فاكتب «بدّل صورة فرع مربح».' };
       if (!ctx.file) return { kind: 'needFile', text: 'تحتاج صورة. اضغط زر الصورة، اختر الصورة، ثم اكتب الأمر مرة أخرى.' };
       return {
         kind: 'confirm',
@@ -518,8 +518,8 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       };
       if (pickP.hit) return priceCard(pickP.hit);
       return askPick(pickP, priceCard, pickP.cands.length
-        ? 'فيه أكتر من صنف قريب من «' + String(nameOnly || pricePart).trim() + '». أنهي واحد؟'
-        : 'مفيش صنف بالاسم ده في القائمة.');
+        ? 'هناك أكثر من صنف قريب من «' + String(nameOnly || pricePart).trim() + '». أنهي واحد؟'
+        : 'لا يوجد صنف بهذا الاسم في القائمة.');
     }
 
     /* الاسم */
@@ -528,7 +528,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     if (R.name.test(nq) && /(فرع|فروع)/.test(nq)) {
       var brItemsN = ((((st.heroSettings || {}).pages) || {}).branches || {}).items || [];
       var bIdxN = branchIndexFromText(raw, st);
-      if (bIdxN < 0) return { kind: 'ask', text: 'اسم أنهي فرع؟ عندنا: ' + (brItemsN.map(function (b) { return b.name; }).join('، ') || 'مفيش فروع مسجلة') + '.' };
+      if (bIdxN < 0) return { kind: 'ask', text: 'اسم أي فرع؟ لدينا: ' + (brItemsN.map(function (b) { return b.name; }).join('، ') || 'مفيش فروع مسجلة') + '.' };
       var curN = brItemsN[bIdxN].name || '';
       var afterN = raw.split(/\s(?:ل|الي|إلى|لـ)\s*/).pop();
       var cleanN = String(afterN || '').replace(/^[-:ـ\s]+/, '').trim();
@@ -558,7 +558,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
         };
       };
       if (pickN.pool === 'exact' || pickN.pool === 'sub') {
-        if (!pickN.hit) return askPick(pickN, nameCardP, 'فيه أكتر من صنف قريب من «' + String(oldPart).trim() + '». أنهي واحد؟');
+        if (!pickN.hit) return askPick(pickN, nameCardP, 'هناك أكثر من صنف قريب من «' + String(oldPart).trim() + '». أنهي واحد؟');
         if (!clean || norm(clean) === norm(pickN.hit.name)) {
           return { kind: 'ask', text: 'مكتوبش الاسم الجديد. مثال: «غيّر اسم ' + pickN.hit.name + ' لـ اسم جديد».' };
         }
@@ -576,7 +576,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
           lines: ['الاسم الحالي: ' + catName.name, 'الاسم الجديد: ' + clean]
         };
       }
-      if (pickN.cands.length) return askPick(pickN, nameCardP, 'مفيش صنف بالاسم ده بالظبط. أنهي واحد؟');
+      if (pickN.cands.length) return askPick(pickN, nameCardP, 'لا يوجد صنف بهذا الاسم تحديدًا. أي واحد؟');
       return { kind: 'ask', text: 'لم أجد الاسم القديم. مثال: «غيّر اسم البقلاوة إلى بقلاوة بالفستق».' };
     }
 
@@ -594,7 +594,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
           lines: [pp.name || '', visible ? 'هيظهر على الموقع للزباين.' : 'هيختفي من الموقع، والبيانات بتفضل محفوظة.']
         };
       };
-      if (!pickV.hit && pickV.cands.length) return askPick(pickV, visCardP, 'فيه أكتر من حاجة قريبة من «' + visName + '». أنهي واحد؟');
+      if (!pickV.hit && pickV.cands.length) return askPick(pickV, visCardP, 'هناك أكثر من عنصر قريب من «' + visName + '». أنهي واحد؟');
       var pVis = pickV.hit;
       var cVis = pVis ? null : closest(cats, nq, function (c) { return c.name; });
       var visTarget = pVis ? { kind: 'product', obj: pVis } : (cVis ? { kind: 'category', obj: cVis } : null);
@@ -614,34 +614,34 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
        الاسم الناقص بيسأل، مش بيحذف حاجة قريبة منه. */
     if (R.delProd.test(nq)) {
       var delName = raw.replace(/^(امسح|احذف|أحذف|شيل|الغي|ألغي)\s+(صنف|منتج|المنتج|الصنف)\s*/, '').trim();
-      if (!delName) return { kind: 'ask', text: 'امسح أنهي صنف؟ اكتب: «امسح صنف <الاسم>».' };
+      if (!delName) return { kind: 'ask', text: 'أي صنف تريد حذفه؟ اكتب: «امسح صنف <الاسم>».' };
       var pickD = productPick(st, delName);
       var delCardP = function (pp) {
         return {
           kind: 'confirm',
           op: { type: 'product.delete', id: pp.id, name: pp.name },
           title: 'حذف صنف نهائيًا: ' + pp.name,
-          lines: ['القسم: ' + catNameOf(st, pp.categoryId), 'ده حذف من فاير، مش إخفاء — مفيش رجوع بعد الحفظ إلا من نسخة احتياطية.', 'لو عايز تخفيه بس، اكتب «خفي ' + pp.name + '».']
+          lines: ['القسم: ' + catNameOf(st, pp.categoryId), 'هذا حذف من فاير، وليس إخفاءً — لا رجوع بعد الحفظ إلا من نسخة احتياطية.', 'لإخفائه فقط، اكتب «خفي ' + pp.name + '».']
         };
       };
       if (pickD.hit && normName(pickD.hit.name) === normName(delName)) return delCardP(pickD.hit);
-      if (pickD.cands.length) return askPick(pickD, delCardP, 'مفيش صنف بالاسم ده بالظبط. أنهي واحد تقصد؟');
-      return { kind: 'ask', text: 'صنف «' + delName + '» مش موجود في القائمة.' };
+      if (pickD.cands.length) return askPick(pickD, delCardP, 'لا يوجد صنف بهذا الاسم تحديدًا. أي واحد تقصد؟');
+      return { kind: 'ask', text: 'صنف «' + delName + '» غير موجود في القائمة.' };
     }
 
     /* ── الإضافة محليًا ─────────────────────────────────────── */
     if (R.addProd.test(nq)) {
       var addRest = raw.replace(/^(ضيف|اضيف|أضيف|زود|ازود|أزود|حط|سجل)\s+(صنف|منتج|ايكم|item|product)\s*/, '').trim();
-      if (!addRest) return { kind: 'ask', text: 'اسم الصنف الجديد إيه؟ مثال: «ضيف صنف كنافة بالقشطة بسعر 20 في قسم حلويات».' };
+      if (!addRest) return { kind: 'ask', text: 'ما اسم الصنف الجديد؟ مثال: «ضيف صنف كنافة بالقشطة بسعر 20 في قسم حلويات».' };
       var addCat = null;
       var catSplit = addRest.split(/\s+(?:في|ب)\s*(?:قسم|القسم)\s+/);
       var headPart = catSplit[0];
       if (catSplit.length > 1) addCat = resolveCategory(st, catSplit.slice(1).join(' '));
       var addPriceM = headPart.match(/(\d+(?:[.,]\d+)?)/);
       var addName = headPart.replace(/\s*(?:بسعر|بـ|ب|سعر)\s*\d+(?:[.,]\d+)?.*$/, '').replace(/\s+(?:بسعر|بـ|ب|سعر)\s*$/, '').trim();
-      if (!addName) return { kind: 'ask', text: 'اسم الصنف الجديد إيه؟' };
+      if (!addName) return { kind: 'ask', text: 'ما اسم الصنف الجديد؟' };
       if (!addCat) {
-        return { kind: 'ask', text: 'الصنف «' + addName + '» يتحط في أنهي قسم؟ الأقسام: ' + (st.categories || []).filter(function (x) { return x.displayType !== 'offers'; }).slice(0, 8).map(function (x) { return x.name; }).join('، ') + '.' };
+        return { kind: 'ask', text: 'الصنف «' + addName + '» يُضاف إلى أي قسم؟ الأقسام: ' + (st.categories || []).filter(function (x) { return x.displayType !== 'offers'; }).slice(0, 8).map(function (x) { return x.name; }).join('، ') + '.' };
       }
       var addPrice = addPriceM ? addPriceM[1].replace(',', '.') : null;
       return {
@@ -666,16 +666,16 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
           lines: ['الوصف الحالي: ' + (pp.description || '—'), 'الوصف الجديد: ' + descVal]
         };
       };
-      if (!pickDs.hit && pickDs.cands.length) return askPick(pickDs, descCardP, 'فيه أكتر من صنف قريب من «' + descName + '». أنهي واحد؟');
-      if (!pickDs.hit) return { kind: 'ask', text: 'مفيش صنف بالاسم ده. مثال: «غيّر وصف البقلاوة لـ بقلاوة بالفستق الحلبي».' };
-      if (!descVal) return { kind: 'ask', text: 'الوصف الجديد إيه؟' };
+      if (!pickDs.hit && pickDs.cands.length) return askPick(pickDs, descCardP, 'هناك أكثر من صنف قريب من «' + descName + '». أنهي واحد؟');
+      if (!pickDs.hit) return { kind: 'ask', text: 'لا يوجد صنف بهذا الاسم. مثال: «غيّر وصف البقلاوة لـ بقلاوة بالفستق الحلبي».' };
+      if (!descVal) return { kind: 'ask', text: 'ما الوصف الجديد؟' };
       return descCardP(pickDs.hit);
     }
 
     /* ── الأقسام محليًا ─────────────────────────────────────── */
     if (R.catAdd.test(nq)) {
       var cNew = raw.replace(/^(ضيف|اضيف|أضيف|زود|ازود)\s+(قسم|تصنيف)\s*/, '').trim();
-      if (!cNew) return { kind: 'ask', text: 'اسم القسم الجديد إيه؟' };
+      if (!cNew) return { kind: 'ask', text: 'ما اسم القسم الجديد؟' };
       return {
         kind: 'confirm',
         op: { type: 'category.create', data: { name: cNew, visible: true, displayType: 'category', displayOrder: 9999, sections: [], imageUrl: '', bannerImageUrl: '', menuImageUrl: '' } },
@@ -686,13 +686,13 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     if (R.catDel.test(nq)) {
       var cDelName = raw.replace(/^(امسح|احذف|أحذف|الغي|ألغي)\s+(قسم|تصنيف)\s*/, '').trim();
       var cDel = cDelName ? resolveCategory(st, cDelName) : null;
-      if (!cDel) return { kind: 'ask', text: 'مش لاقي القسم ده. الأقسام: ' + (st.categories || []).slice(0, 8).map(function (x) { return x.name; }).join('، ') + '.' };
+      if (!cDel) return { kind: 'ask', text: 'لم أجد هذا القسم. الأقسام: ' + (st.categories || []).slice(0, 8).map(function (x) { return x.name; }).join('، ') + '.' };
       var nInCat = prods.filter(function (p) { return p.categoryId === cDel.id; }).length;
       return {
         kind: 'confirm',
         op: { type: 'category.delete', id: cDel.id, name: cDel.name },
         title: 'حذف قسم: ' + cDel.name,
-        lines: ['فيه ' + nInCat + ' صنف في القسم ده.', 'حذف القسم مش بيحذف الأصناف، بس بيسيبها من غير قسم ومش هتظهر في المنيو.', 'مفيش رجوع بعد الحفظ إلا من نسخة احتياطية.']
+        lines: ['فيه ' + nInCat + ' صنف في القسم ده.', 'حذف القسم لا يحذف الأصناف، لكنه يتركها بلا قسم ولن تظهر في المنيو.', 'لا رجوع بعد الحفظ إلا من نسخة احتياطية.']
       };
     }
     if (R.branch.test(nq) && !QUESTION.test(nq)) return { kind: 'plan', hint: 'branch' };
@@ -729,7 +729,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     }
 
     if (op.type === 'product.delete') {
-      return api.deleteProduct(op.id).then(function () { return 'الصنف اتمسح من فاير. مفيش رجوع بعد الحفظ إلا من نسخة احتياطية.'; });
+      return api.deleteProduct(op.id).then(function () { return 'حُذف الصنف من فاير. لا رجوع بعد الحفظ إلا من نسخة احتياطية.'; });
     }
 
     if (op.type === 'category.create') {
@@ -737,7 +737,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     }
 
     if (op.type === 'category.delete') {
-      return api.deleteCategory(op.id).then(function () { return 'القسم اتمسح. الأصناف اللي كانت فيه بقت من غير قسم — راجعها من شاشة الأصناف.'; });
+      return api.deleteCategory(op.id).then(function () { return 'حُذف القسم. الأصناف التي كانت فيه أصبحت بلا قسم — راجعها من شاشة الأصناف.'; });
     }
 
     if (op.type === 'branch.update') {
@@ -746,12 +746,12 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       nextHero.pages = nextHero.pages || {};
       nextHero.pages.branches = nextHero.pages.branches || {};
       var items = (nextHero.pages.branches.items || []).slice();
-      if (op.index < 0 || op.index >= items.length) return Promise.reject(new Error('الفرع مش موجود في البيانات'));
+      if (op.index < 0 || op.index >= items.length) return Promise.reject(new Error('الفرع غير موجود في البيانات'));
       /* حاجز أخير قبل الكتابة على بيانات حقيقية: ممنوع تغيير الاسم لقيمة
          مطابقة للاسم الحالي، وممنوع اسم فاضي. */
       if (op.changes && Object.prototype.hasOwnProperty.call(op.changes, 'name')) {
         var nn = String(op.changes.name || '').trim();
-        if (!nn) return Promise.reject(new Error('الاسم الجديد فاضي — مفيش حفظ.'));
+        if (!nn) return Promise.reject(new Error('الاسم الجديد فارغ — لا حفظ.'));
         if (norm(nn) === norm(items[op.index].name || '')) return Promise.reject(new Error('الاسم الجديد هو نفس الاسم الحالي — مفيش حفظ.'));
       }
       items[op.index] = Object.assign({}, items[op.index], op.changes);
@@ -769,7 +769,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
         itemsAll = itemsAll.map(function (b) { return Object.assign({}, b, { image: upAll.url }); });
         nextAll.pages.branches.items = itemsAll;
         return api.saveHeroSettings(nextAll);
-      }).then(function () { return 'صورة كل الفروع اتغيرت. الصور القديمة لسه موجودة على كلاوديناري.'; });
+      }).then(function () { return 'تغيّرت صورة كل الفروع. الصور القديمة لا تزال موجودة على كلاوديناري.'; });
     }
 
     if (op.type === 'branch.image') {
@@ -778,12 +778,12 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       nextHero2.pages = nextHero2.pages || {};
       nextHero2.pages.branches = nextHero2.pages.branches || {};
       var items2 = (nextHero2.pages.branches.items || []).slice();
-      if (op.index < 0 || op.index >= items2.length) return Promise.reject(new Error('الفرع مش موجود في البيانات'));
+      if (op.index < 0 || op.index >= items2.length) return Promise.reject(new Error('الفرع غير موجود في البيانات'));
       return api.uploadMenuImage(op.file).then(function (up) {
         items2[op.index] = Object.assign({}, items2[op.index], { image: up.url });
         nextHero2.pages.branches.items = items2;
         return api.saveHeroSettings(nextHero2);
-      }).then(function () { return 'صورة الفرع اتغيرت. الصورة القديمة لسه موجودة على كلاوديناري.'; });
+      }).then(function () { return 'تغيّرت صورة الفرع. الصورة القديمة لا تزال موجودة على كلاوديناري.'; });
     }
 
     if (op.type === 'hero.image') {
@@ -794,7 +794,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
         next.imageUrl = up.url;
         next.imagePublicId = up.publicId || '';
         return api.saveHeroSettings(next);
-      }).then(function () { return 'صورة الهيرو اتغيرت. باقي الإعدادات زي ما هي.'; });
+      }).then(function () { return 'تغيّرت صورة الهيرو. بقية الإعدادات كما هي.'; });
     }
 
     return Promise.reject(new Error('أمر غير معروف'));
@@ -822,7 +822,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       '<div class="anwar-abot-head">' +
         '<strong>بوت الأدمن</strong>' +
         '<span class="anwar-abot-hint">لا يحفظ إلا بعد تأكيدك</span>' +
-        '<button type="button" class="anwar-abot-close" aria-label="اقفل">×</button>' +
+        '<button type="button" class="anwar-abot-close" aria-label="إغلاق">×</button>' +
       '</div>' +
       '<div class="anwar-abot-usage"><span class="abot-usage-dot"></span><span class="abot-usage-txt">—</span><span class="abot-usage-bar"><i></i></span></div>' +
       '<div class="anwar-abot-log" role="log" aria-live="polite"></div>' +
@@ -942,7 +942,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
         msg(done || 'تم.', 'ok');
       }).catch(function (err) {
         ok.disabled = false; no.disabled = false;
-        ok.textContent = 'حاول تاني';
+        ok.textContent = 'حاول مرة أخرى';
         var reason = (err && (err.message || err.code)) || String(err);
         msg('ماحفظش: ' + reason, 'err');
       });
@@ -971,7 +971,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     h.className = 'anwar-abot-card-title';
     h.textContent = t.title;
     card.appendChild(h);
-    [['📍 فين', t.where], ['⚙️ بيعمل إيه', t.what], ['🌐 على الموقع', t.site]].forEach(function (r) {
+    [['📍 فين', t.where], ['⚙️ ماذا يفعل', t.what], ['🌐 على الموقع', t.site]].forEach(function (r) {
       if (!r[1]) return;
       var p = document.createElement('div');
       p.className = 'anwar-abot-card-line';
@@ -1022,7 +1022,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       els.usageBox.title = 'أسئلة جيميني على الطبقة المجانية — الموديل ' + u.limits.model +
         '\nالحد: ' + u.limits.rpm + ' سؤال/دقيقة و' + u.limits.rpd + ' سؤال/يوم و' +
         (u.limits.tpm / 1000) + ' ألف توكن/دقيقة' +
-        '\nالاستخدام النهاردة من المتصفح ده: ' + u.day + ' سؤال، ' + u.tokens + ' توكن' +
+        '\nالاستخدام اليوم من هذا المتصفح: ' + u.day + ' سؤال، ' + u.tokens + ' توكن' +
         '\nالحد اليومي بيتجدد بعد ' + resetIn();
     } catch (e) { log(e); }
   }
@@ -1039,7 +1039,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     try { facts = siteFactsText(buildKB(st || lastSt), 'ar'); } catch (e) {}
     return 'بيانات الموقع الحالية:\n' + facts +
       '\n\nكل إعدادات اللوحة:\n' + titles +
-      '\n\nأقرب إعدادات للسؤال ده:\n' + (body || '(مفيش تطابق قوي — استخدم قائمة الإعدادات كلها)');
+      '\n\nأقرب إعدادات للسؤال ده:\n' + (body || '(لا تطابق قوي — استخدم قائمة الإعدادات كاملة)');
   }
 
   function askAI(q) {
@@ -1055,7 +1055,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     var sys = 'أنت مساعد لوحة تحكم مخبز «أنوار لبنان» (الموقع ولوحة الإدارة). ' +
       'أجب بالعربية الفصحى في ثلاثة أسطر كحد أقصى، وأخبره أين يذهب بالضبط في اللوحة. ' +
       'استخدم فقط أسماء الشاشات والخانات الواردة في القائمة أدناه، ولا تخترع أسماء. ' +
-      'لو السؤال عن بيانات الموقع (فرع، سعر، صنف، مناسبات) استخدم «بيانات الموقع الحالية» الموجودة في السياق، ومتقولش رقم أو معلومة مش موجودة فيها. ' +
+      'لو السؤال عن بيانات الموقع (فرع، سعر، صنف، مناسبات) استخدم «بيانات الموقع الحالية» الموجودة في السياق، ولا تذكر رقمًا أو معلومة غير موجودة فيها. ' +
       'إذا لم يكن السؤال عن اللوحة أو الموقع أو المخبز، فقل إنك لست متأكدًا ولا تقترح شيئًا.';
 
     var aiTO = new Promise(function (res) { setTimeout(function () { res({ ok: false, error: 'timeout', detail: 'no answer in 14s' }); }, 14000); });
@@ -1085,22 +1085,22 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       }
       box.remove();
       if (r.limited === 'day') {
-        msg('خلص حد النهاردة: ' + LIMITS.rpd + ' سؤال في اليوم على الطبقة المجانية. بيتجدد بعد ' + resetIn() + '. أوامر التعديل زي ما هي شغالة عادي، وأي سؤال عن شاشة اكتب اسم الإعداد نفسه (مثال: «الهيرو»).', 'note');
+        msg('انتهى حد اليوم: ' + LIMITS.rpd + ' سؤال في اليوم على الطبقة المجانية. بيتجدد بعد ' + resetIn() + '. أوامر التعديل تعمل كالمعتاد، وأي سؤال عن شاشة اكتب اسم الإعداد نفسه (مثال: «الهيرو»).', 'note');
         return;
       }
       if (r.limited === 'minute') {
-        msg('على السريع كده: الحد ' + LIMITS.rpm + ' سؤال في الدقيقة. انتظر نصف دقيقة وحاول مرة أخرى.', 'note');
+        msg('تنبيه سريع: الحد ' + LIMITS.rpm + ' سؤال في الدقيقة. انتظر نصف دقيقة وحاول مرة أخرى.', 'note');
         return;
       }
       if (r.limited === 'quota') {
-        msg('جوجل قالت إن الحد اتعدّى دلوقتي. بيتجدد لوحده بعد شوية — أوامر التعديل شغالة في الوقت ده.', 'note');
+        msg('أفادت جوجل بأن الحد تجاوز الآن. يتجدد تلقائيًا بعد قليل — أوامر التعديل تعمل في هذه الأثناء.', 'note');
         return;
       }
       if (r.error === 'appcheck') {
-        msg('المتصفح مانع سكربت التحقق من Google (reCAPTCHA)، فمش قادر أوصل للموديل. اسمح للسكربتات من recaptcha.google.com وجرّب تاني — وأوامر التعديل المباشرة شغالة من غيره.', 'err');
+        msg('المتصفح يمنع سكربت التحقق من Google (reCAPTCHA)، لذا لا أستطيع الوصول إلى الموديل. اسمح للسكربتات من recaptcha.google.com وحاول مرة أخرى — وأوامر التعديل المباشرة تعمل بدونه.', 'err');
         return;
       }
-      msg('جيميني مش راضي يرد دلوقتي. أوامر التعديل شغالة عادي، ولو السؤال عن شاشة معينة اكتب اسم الإعداد (مثال: «صورة الهيرو»).', 'note');
+      msg('جيميني لا يستجيب الآن. أوامر التعديل تعمل كالمعتاد، وإن كان السؤال عن شاشة معينة فاكتب اسم الإعداد (مثال: «صورة الهيرو»).', 'note');
     }).catch(function (e) {
       box.remove();
       log(e);
@@ -1157,17 +1157,17 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       '- unknown {reply}',
       '',
       'قواعد صارمة:',
-      '1. اسم الصنف أو القسم أو الفرع لازم يكون موجودًا حرفيًا في القائمة في السياق. لو مش موجود استخدم action="ask" واسأل عن الاسم الصحيح.',
+      '1. اسم الصنف أو القسم أو الفرع لازم يكون موجودًا حرفيًا في القائمة في السياق. إن لم يكن موجودًا فاستخدم action="ask" واسأل عن الاسم الصحيح.',
       '2. لو الأمر ناقص قيمة أساسية (سعر جديد، اسم جديد، وصف) استخدم action="ask".',
       '3. ما تخترعش أسعارًا أو أسماء أصناف أو فروع.',
-      '4. reply دايمًا جملة عربية قصيرة توضح اللي فهمته.',
+      '4. reply دائمًا جملة عربية قصيرة توضح ما فهمته.',
       '5. لو الكلام سؤال عن اللوحة أو الموقع مش أمر تعديل، استخدم action="answer" واكتب الرد في reply.',
       '6. confidence من 0 إلى 1.',
       '7. لو الرسالة الحالية قصيرة أو إشارة — زي «خليها 55» أو «نفس الصنف بس 60» أو «لأ مش ده، قصدي …» — استخدم آخر أمر في المحادثة كمرجع، وطبّق الطلب على الصنف أو الفرع أو الخانة المذكورة فيه.',
-      '8. أي رسالة تعديل — حتى لو قصيرة أو تصحيح — لازم ترجّع action من أوامر التعديل. ممنوع ترجّع action="answer" وتقول للأدمن يروح يعملها بنفسه؛ ده بيضيّع الأمر.',
+      '8. أي رسالة تعديل — حتى لو قصيرة أو تصحيح — لازم ترجّع action من أوامر التعديل. ممنوع أن ترجّع action="answer" وتقول للأدمن إن ينفذها بنفسه؛ فهذا يضيّع الأمر.',
       '9. الفرع ممكن يتقال باسمه أو بمنطقته أو بأي اسم بديل مكتوب جنبه بين قوسين (يُقال أيضًا). «الرئيسي» و«رئيسي» و«دبا» كلهم الفرع الرئيسي — استخدم الفرع اللي اسمه أو منطقه في القائمة.',
       '10. اسم الصنف ممكن يتقال ناقص أو بزيادة أداة تعريف أو بترتيب مختلف («البقلاوة» = «بقلاوة»، «فطير» = «فطيرة»). طابقه بأقرب صنف في القائمة بدل ما تسأل عن الإملاء. لو في أكتر من صنف قريبين فعلاً، استخدم action="ask" واذكر الاسمين.',
-      '11. تغيير اسم فرع لازم يكون بقيمة مختلفة عن الاسم الحالي. لو المستخدم بيأكد على فرع مش بيغيّر اسمه، استخدم action="ask" واطلب الاسم الجديد.',
+      '11. تغيير اسم فرع لازم يكون بقيمة مختلفة عن الاسم الحالي. لو كان المستخدم يؤكد على فرع دون تغيير اسمه، استخدم action="ask" واطلب الاسم الجديد.',
       'أمثلة على الرسائل القصيرة بعد أمر:',
       '- بعد «تغيير سعر: فطير سادة» ثم «خليها 55» → {"action":"product.price","product":"فطير سادة","price":"55","reply":"تعديل سعر فطير سادة إلى 55"}',
       '- بعد أمر سعر ثم «لأ مش ده، قصدي بقلاوة بالفستق» → {"action":"product.price","product":"بقلاوة بالفستق","price":"","reply":"الصنف الصح: بقلاوة بالفستق"}',
@@ -1262,7 +1262,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     }
     pendingPick = null;
     if (pick.sugg && pick.sugg.length) {
-      return { kind: 'ask', text: lead + '\nأقرب حاجة في القائمة: ' + pick.sugg.map(function (p) { return p.name; }).join('، ') + '.' };
+      return { kind: 'ask', text: lead + '\nأقرب عنصر في القائمة: ' + pick.sugg.map(function (p) { return p.name; }).join('، ') + '.' };
     }
     return { kind: 'ask', text: lead };
   }
@@ -1282,18 +1282,18 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     var prods = allProducts(st);
 
     if (a === 'answer' || a === 'ask' || a === 'unknown') {
-      return { say: plan.reply || 'مش فاهم الأمر. جرّب صيغة أوضح.' };
+      return { say: plan.reply || 'لم أفهم الأمر. جرّب صيغة أوضح.' };
     }
     if (a === 'backup') return { title: 'نسخة احتياطية', lines: ['سيُنزّل ملف JSON يحتوي الأقسام والمنتجات والعروض والإعدادات.'], op: { type: 'backup' } };
     if (a === 'hero.image') {
-      if (!pendingFile) return { say: 'ارفع الصورة الأول (زرار الصورة جنب الكتابة) وبعدها اكتب الأمر تاني.' };
+      if (!pendingFile) return { say: 'ارفع الصورة أولًا (زر الصورة بجوار الكتابة) ثم اكتب الأمر مرة أخرى.' };
       return { title: 'تغيير صورة الهيرو', lines: ['الصورة: ' + pendingFile.name], op: { type: 'hero.image', file: pendingFile } };
     }
 
     if (a === 'product.create') {
       var c = resolveCategory(st, plan.category);
-      if (!plan.product) return { say: 'اسم الصنف الجديد إيه؟' };
-      if (!c) return { say: 'القسم مش واضح. الأقسام المتاحة: ' + (st.categories || []).filter(function (x) { return x.displayType !== 'offers'; }).map(function (x) { return x.name; }).join('، ') + '. الصنف يتحط في أنهي قسم؟' };
+      if (!plan.product) return { say: 'ما اسم الصنف الجديد؟' };
+      if (!c) return { say: 'القسم غير واضح. الأقسام المتاحة: ' + (st.categories || []).filter(function (x) { return x.displayType !== 'offers'; }).map(function (x) { return x.name; }).join('، ') + '. الصنف يتحط في أنهي قسم؟' };
       var priceVal = plan.price === '' || plan.price === undefined ? null : String(plan.price).replace(/[^0-9.]/g, '');
       return {
         title: 'إضافة صنف: ' + plan.product,
@@ -1305,19 +1305,19 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     if (a === 'product.delete') {
       var pdPick = productPick(st, plan.product);
       if (!pdPick.hit || normName(pdPick.hit.name) !== normName(plan.product)) {
-        return { say: 'مش هحذف من غير اسم كامل مطابق. ' + (pdPick.cands.length ? 'أقرب حاجة: ' + pdPick.cands.map(function (p, i) { return (i + 1) + ') ' + p.name; }).join(' — ') : 'مفيش صنف بالاسم ده.') };
+        return { say: 'لن أحذف دون اسم كامل مطابق. ' + (pdPick.cands.length ? 'أقرب عنصر: ' + pdPick.cands.map(function (p, i) { return (i + 1) + ') ' + p.name; }).join(' — ') : 'مفيش صنف بالاسم ده.') };
       }
       var pd = pdPick.hit;
-      if (!pd) return { say: 'مش لاقي الصنف ده. اكتب اسمه زي ما هو في المنيو.' };
+      if (!pd) return { say: 'لم أجد هذا الصنف. اكتب اسمه كما هو في المنيو.' };
       return {
         title: 'حذف صنف نهائيًا: ' + pd.name,
-        lines: ['القسم: ' + catNameOf(st, pd.categoryId), 'ده حذف من فاير، مش إخفاء — مفيش رجوع بعد الحفظ إلا من نسخة احتياطية.', 'لو عايز تخفيه بس، اكتب «خفي ' + pd.name + '».'],
+        lines: ['القسم: ' + catNameOf(st, pd.categoryId), 'هذا حذف من فاير، وليس إخفاءً — لا رجوع بعد الحفظ إلا من نسخة احتياطية.', 'لإخفائه فقط، اكتب «خفي ' + pd.name + '».'],
         op: { type: 'product.delete', id: pd.id, name: pd.name }
       };
     }
 
     if (a === 'category.create') {
-      if (!plan.category) return { say: 'اسم القسم الجديد إيه؟' };
+      if (!plan.category) return { say: 'ما اسم القسم الجديد؟' };
       return {
         title: 'إضافة قسم: ' + plan.category,
         lines: ['القسم هيظهر في المنيو فاضي لحد ما تضيف له أصناف.'],
@@ -1327,11 +1327,11 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
 
     if (a === 'category.delete') {
       var cd = resolveCategory(st, plan.category);
-      if (!cd) return { say: 'مش لاقي القسم ده. اكتب اسمه زي ما هو في اللوحة.' };
+      if (!cd) return { say: 'لم أجد هذا القسم. اكتب اسمه كما هو في اللوحة.' };
       var n = prods.filter(function (p) { return p.categoryId === cd.id; }).length;
       return {
         title: 'حذف قسم: ' + cd.name,
-        lines: ['فيه ' + n + ' صنف في القسم ده.', 'حذف القسم مش بيحذف الأصناف، بس بيسيبها من غير قسم ومش هتظهر في المنيو.', 'مفيش رجوع بعد الحفظ إلا من نسخة احتياطية.'],
+        lines: ['فيه ' + n + ' صنف في القسم ده.', 'حذف القسم لا يحذف الأصناف، لكنه يتركها بلا قسم ولن تظهر في المنيو.', 'لا رجوع بعد الحفظ إلا من نسخة احتياطية.'],
         op: { type: 'category.delete', id: cd.id, name: cd.name }
       };
     }
@@ -1339,30 +1339,30 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     if (a === 'branch.update' || a === 'branch.image') {
       var br = resolveBranch(st, plan.branch);
       var brItems = ((((st.heroSettings || {}).pages) || {}).branches || {}).items || [];
-      if (!br) return { say: 'مش لاقي الفرع ده. الفروع: ' + brItems.map(function (b) { return b.name; }).join('، ') };
+      if (!br) return { say: 'لم أجد هذا الفرع. الفروع: ' + brItems.map(function (b) { return b.name; }).join('، ') };
       if (a === 'branch.image') {
-        if (!pendingFile) return { say: 'ارفع صورة الفرع الأول (زرار الصورة جنب الكتابة) وبعدها اكتب الأمر تاني.' };
-        return { title: 'تغيير صورة ' + br.item.name, lines: ['الصورة: ' + pendingFile.name, 'الصورة القديمة هتفضل محفوظة على كلاوديناري.'], op: { type: 'branch.image', index: br.index, file: pendingFile } };
+        if (!pendingFile) return { say: 'ارفع صورة الفرع أولًا (زر الصورة بجوار الكتابة) ثم اكتب الأمر مرة أخرى.' };
+        return { title: 'تغيير صورة ' + br.item.name, lines: ['الصورة: ' + pendingFile.name, 'ستبقى الصورة القديمة محفوظة على كلاوديناري.'], op: { type: 'branch.image', index: br.index, file: pendingFile } };
       }
       var field = String(plan.field || '').trim();
       var allowed = { name: 1, phone: 1, address: 1, hours: 1, mapUrl: 1 };
-      if (!allowed[field]) return { say: 'أغيّر إيه في ' + br.item.name + '؟ (الاسم، التليفون، العنوان، المواعيد، أو رابط الخريطة)' };
+      if (!allowed[field]) return { say: 'ما الذي أغيّره في ' + br.item.name + '؟ (الاسم، التليفون، العنوان، المواعيد، أو رابط الخريطة)' };
       if (plan.value === undefined || plan.value === '') return { say: 'القيمة الجديدة إيه؟' };
       var newVal = String(plan.value).trim();
       /* حاجز أمان: تغيير الاسم لازم يكون اسم مختلف فعلاً. الأمر اللي مش
          بيغيّر حاجة بيتحوّل لسؤال، مش لحفظ بيكتب نفس القيمة. */
       if (field === 'name') {
-        if (!norm(newVal)) return { say: 'الاسم الجديد إيه؟' };
+        if (!norm(newVal)) return { say: 'ما الاسم الجديد؟' };
         if (norm(newVal) === norm(br.item.name || '')) {
           /* لو في صورة مرفوعة، الطلب غالبًا صورة فرع اتحوّل بالغلط لتغيير اسم */
           if (pendingFile) {
-            return { title: 'تغيير صورة ' + br.item.name, lines: ['الصورة: ' + pendingFile.name, 'الصورة القديمة هتفضل محفوظة على كلاوديناري.'], op: { type: 'branch.image', index: br.index, file: pendingFile } };
+            return { title: 'تغيير صورة ' + br.item.name, lines: ['الصورة: ' + pendingFile.name, 'ستبقى الصورة القديمة محفوظة على كلاوديناري.'], op: { type: 'branch.image', index: br.index, file: pendingFile } };
           }
-          return { say: 'الاسم الحالي هو «' + br.item.name + '» — اكتب الاسم الجديد اللي عايزه.' };
+          return { say: 'الاسم الحالي هو «' + br.item.name + '» — اكتب الاسم الجديد الذي تريده.' };
         }
       }
       var curVal = br.item[field] === undefined || br.item[field] === null ? '' : String(br.item[field]);
-      if (curVal && norm(newVal) === norm(curVal)) return { say: 'القيمة دي هي نفسها الموجودة في «' + br.item.name + '» — مفيش حاجة تتغيّر.' };
+      if (curVal && norm(newVal) === norm(curVal)) return { say: 'القيمة دي هي نفسها الموجودة في «' + br.item.name + '» — لا شيء يتغيّر.' };
       var changes = {};
       changes[field] = newVal;
       return {
@@ -1375,28 +1375,28 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     /* أوامر معروفة في البارسر بس الموديل رجّعها كمان */
     if (a === 'product.price' || a === 'product.name' || a === 'product.description' || a === 'product.hide' || a === 'product.show') {
       var ppPick = productPick(st, plan.product);
-      if (!ppPick.hit && ppPick.cands.length) return { say: 'فيه أكتر من صنف قريب من «' + plan.product + '»: ' + ppPick.cands.map(function (p, i) { return (i + 1) + ') ' + p.name; }).join(' — ') + '. اكتب الاسم كامل.' };
-      if (!ppPick.hit) return { say: 'مفيش صنف بالاسم ده في القائمة. اكتب الاسم زي ما هو في المنيو.' };
+      if (!ppPick.hit && ppPick.cands.length) return { say: 'هناك أكثر من صنف قريب من «' + plan.product + '»: ' + ppPick.cands.map(function (p, i) { return (i + 1) + ') ' + p.name; }).join(' — ') + '. اكتب الاسم كامل.' };
+      if (!ppPick.hit) return { say: 'لا يوجد صنف بهذا الاسم في القائمة. اكتب الاسم زي ما هو في المنيو.' };
       var pp = ppPick.hit;
-      if (!pp) return { say: 'مش لاقي الصنف ده. اكتب اسمه زي ما هو في المنيو.' };
+      if (!pp) return { say: 'لم أجد هذا الصنف. اكتب اسمه كما هو في المنيو.' };
       if (a === 'product.price') {
         var np = String(plan.price || '').replace(/[^0-9.]/g, '');
         if (!np) return { say: 'السعر الجديد كام؟' };
         return { title: 'تغيير سعر: ' + pp.name, lines: ['السعر الحالي: ' + money(pp.price), 'السعر الجديد: ' + money(np)], op: { type: 'product.update', id: pp.id, name: pp.name, changes: { price: np } } };
       }
       if (a === 'product.name') {
-        if (!plan.value) return { say: 'الاسم الجديد إيه؟' };
+        if (!plan.value) return { say: 'ما الاسم الجديد؟' };
         return { title: 'تغيير اسم: ' + pp.name, lines: ['الاسم الحالي: ' + pp.name, 'الاسم الجديد: ' + plan.value], op: { type: 'product.update', id: pp.id, name: pp.name, changes: { name: String(plan.value) } } };
       }
       if (a === 'product.description') {
-        if (!plan.description) return { say: 'الوصف الجديد إيه؟' };
+        if (!plan.description) return { say: 'ما الوصف الجديد؟' };
         return { title: 'تغيير وصف: ' + pp.name, lines: ['الوصف الحالي: ' + (pp.description || '—'), 'الوصف الجديد: ' + plan.description], op: { type: 'product.update', id: pp.id, name: pp.name, changes: { description: String(plan.description), descriptionAr: String(plan.description) } } };
       }
       var vis = a === 'product.show';
       return { title: (vis ? 'إظهار ' : 'إخفاء ') + pp.name, lines: [pp.name, vis ? 'هيظهر على الموقع.' : 'هيختفي من الموقع والبيانات بتفضل محفوظة.'], op: { type: 'product.update', id: pp.id, name: pp.name, changes: { visible: vis } } };
     }
 
-    return { say: plan.reply || 'مش فاهم الأمر. جرّب: «غيّر سعر البقلاوة لـ 45» أو «ضيف صنف جديد».' };
+    return { say: plan.reply || 'لم أفهم الأمر. جرّب: «غيّر سعر البقلاوة لـ 45» أو «ضيف صنف جديد».' };
   }
 
   function planWithAI(text, hint) {
@@ -1434,26 +1434,26 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       refreshUsage();
       box.remove();
       if (!r.ok || !r.text) {
-        if (r.limited === 'day') { msg('خلص حد النهاردة (' + LIMITS.rpd + ' سؤال). أوامر التعديل المباشرة زي «غيّر سعر …» شغالة من غير الموديل.', 'note'); return; }
-        if (r.limited === 'minute') { msg('الحد ' + LIMITS.rpm + ' سؤال في الدقيقة. استنى نصف دقيقة وجرّب تاني.', 'note'); return; }
+        if (r.limited === 'day') { msg('خلص حد النهاردة (' + LIMITS.rpd + ' سؤال). أوامر التعديل المباشرة مثل «غيّر سعر …» تعمل دون الموديل.', 'note'); return; }
+        if (r.limited === 'minute') { msg('الحد ' + LIMITS.rpm + ' سؤال في الدقيقة. انتظر نصف دقيقة وحاول مرة أخرى.', 'note'); return; }
         /* الفشل هنا فشل وصول للموديل، مش سوء فهم للكلام — لازم يبان كده. */
         if (r && r.error === 'appcheck') {
-          msg('المتصفح مانع سكربت التحقق من Google (reCAPTCHA)، فمش قادر أوصل للموديل.\nاسمح للسكربتات من recaptcha.google.com (أو اقفل حماية التتبع للموقع) وجرّب تاني.\nالأوامر المباشرة شغالة من غير الموديل: «غيّر سعر …» • «غيّر صورة الفرع الرئيسي» • «خفي …» • «ضيف صنف …».', 'err');
+          msg('المتصفح مانع سكربت التحقق من Google (reCAPTCHA)، فلا أستطيع الوصول إلى الموديل.\nاسمح للسكربتات من recaptcha.google.com (أو أوقف حماية التتبع للموقع) وحاول مرة أخرى.\nالأوامر المباشرة تعمل دون الموديل: «غيّر سعر …» • «غيّر صورة الفرع الرئيسي» • «خفي …» • «ضيف صنف …».', 'err');
           return;
         }
         if (r && r.error === 'payload-too-big') {
-          msg('الطلب أكبر من حد البروكسي (بيانات كتير في رسالة واحدة). جرّب تقصّر الكلام أو ابعت الأمر على مرتين — مفيش حاجة اتغيّرت.', 'err');
+          msg('الطلب أكبر من حد البروكسي (بيانات كثيرة في رسالة واحدة). جرّب تقصير الكلام أو أرسل الأمر على مرتين — لم يتغيّر شيء.', 'err');
           return;
         }
         var why = (r && (r.detail || r.error)) ? String(r.detail || r.error).slice(0, 200) : 'رد فاضي من الموديل';
         try { console.warn('[admin-bot] planner failed:', why); } catch (e) {}
-        msg('مش قادر أوصل للموديل دلوقتي (مش مشكلة في صيغة الأمر).\nالسبب: ' + why + '\nالأوامر المباشرة زي «غيّر سعر البقلاوة لـ 45» و«غيّر صورة الفرع الرئيسي» شغالة من غير الموديل.', 'err');
+        msg('لا أستطيع الوصول إلى الموديل الآن (ليست مشكلة في صيغة الأمر).\nالسبب: ' + why + '\nالأوامر المباشرة مثل «غيّر سعر البقلاوة لـ 45» و«غيّر صورة الفرع الرئيسي» تعمل دون الموديل.', 'err');
         return;
       }
       var plan = null;
       try { plan = JSON.parse(String(r.text).replace(/^```(json)?/i, '').replace(/```$/, '').trim()); } catch (e) { plan = null; }
       if (!plan || !plan.action) {
-        msg('مش فاهم الأمر ده. جرّب صيغة مباشرة: «غيّر سعر البقلاوة لـ 45».', 'note');
+        msg('لم أفهم هذا الأمر. جرّب صيغة مباشرة: «غيّر سعر البقلاوة لـ 45».', 'note');
         return;
       }
       pushHistory('user', text);
@@ -1466,11 +1466,11 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       if (built && built.op) {
         var tN = norm(text);
         if (built.op.type === 'product.create' && !/(ضيف|اضيف|أضيف|ازود|زود|حط|سجل|اضف|أضف|add)/.test(tN)) {
-          msg('مش هضيف صنف من غير أمر واضح. لو عايز تضيف: «ضيف صنف <الاسم> بسعر <رقم> في قسم <قسم>».', 'note');
+          msg('لن أضيف صنفًا دون أمر واضح. للإضافة: «ضيف صنف <الاسم> بسعر <رقم> في قسم <قسم>».', 'note');
           return;
         }
         if (built.op.type === 'product.delete' && !/(امسح|احذف|أحذف|شيل|الغي|ألغي|delete)/.test(tN)) {
-          msg('مش هحذف صنف من غير أمر واضح. لو عايز تحذف: «امسح صنف <الاسم>».', 'note');
+          msg('لن أحذف صنفًا دون أمر واضح. للحذف: «امسح صنف <الاسم>».', 'note');
           return;
         }
       }
@@ -1484,7 +1484,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
           if (localImg && localImg.kind === 'confirm' && localImg.op && /\.image$/.test(String(localImg.op.type))) {
             built = localImg;
           } else {
-            msg((localImg && localImg.text) ? localImg.text : 'عايز أغيّر صورة إيه؟ فرع، صنف، ولا صورة الهيرو؟', 'note');
+            msg((localImg && localImg.text) ? localImg.text : 'أي صورة تريد تغييرها؟ فرع، صنف، أم صورة الهيرو؟', 'note');
             return;
           }
         }
@@ -1494,7 +1494,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     }).catch(function (e) {
       box.remove();
       log(e);
-      msg('مش قادر أوصل للموديل دلوقتي (مش مشكلة في صيغة الأمر): ' + String((e && e.message) || e).slice(0, 160) + '\nالأوامر المباشرة زي «غيّر سعر البقلاوة لـ 45» شغالة من غير الموديل.', 'err');
+      msg('مش قادر أوصل للموديل دلوقتي (مش مشكلة في صيغة الأمر): ' + String((e && e.message) || e).slice(0, 160) + '\nالأوامر المباشرة مثل «غيّر سعر البقلاوة لـ 45» تعمل دون الموديل.', 'err');
     });
   }
 
@@ -1509,7 +1509,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
         var t = last ? (last.innerText || '') : '';
         if (!/بيفهم الأمر|جيميني يفكر|بيفكر/.test(t)) return;
         try { last.remove(); } catch (e) {}
-        msg('الموديل اتأخر في الرد، ومش هسيبك مستني: جرّب صيغة مباشرة زي «غيّر سعر البقلاوة لـ 45» أو «خفي البقلاوة»، أو ابعت السؤال تاني بعد نص دقيقة. مفيش حاجة اتغيّرت.', 'err');
+        msg('تأخر الموديل في الرد، ولن أتركك منتظرًا: جرّب صيغة مباشرة مثل «غيّر سعر البقلاوة لـ 45» أو «خفي البقلاوة»، أو أرسل السؤال مرة أخرى بعد نصف دقيقة. لم يتغيّر شيء.', 'err');
       } catch (e) {}
     }, 20000);
     if (pendingFile) msg('📎 ' + pendingFile.name, 'note');
@@ -1531,7 +1531,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
           pendingPick = null;
           if (made) { confirmCard(made); return; }
         }
-        msg('الرقم مش من القائمة. اكتب رقم من 1 لـ ' + pendingPick.list.length + '، أو الاسم كامل.', 'note');
+        msg('الرقم ليس من القائمة. اكتب رقمًا من 1 إلى ' + pendingPick.list.length + '، أو الاسم كامل.', 'note');
         return;
       }
       var ctx = { st: st, file: pendingFile, pending: pendingAsk };

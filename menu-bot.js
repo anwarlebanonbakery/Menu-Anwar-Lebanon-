@@ -299,7 +299,7 @@
   var OUT_OF_SCOPE = /(سياسه|سياسة|ماتش|مباراه|مباراة|طقس|weather|دولار|dollar|ذهب|دهب|gold|بنزين|رييس|رئيس|انتخابات|نكته|نكتة|joke|قهوه سوده|موضوع تاني|كوره|كورة|football)/;
     if (OUT_OF_SCOPE.test(nq)) {
       return {
-        text: 'أنا مساعد منيو ' + SITE_NAME + ' — ما أقدرش أجاوب على ده. أسألني عن صنف أو سعر أو قسم أو فرع.',
+        text: 'أنا مساعد منيو ' + SITE_NAME + ' — لا أستطيع الإجابة عن ذلك. اسألني عن صنف أو سعر أو قسم أو فرع.',
         chips: startChips(st)
       };
     }
@@ -329,7 +329,7 @@
           if (prodsE.length) {
             session.lastCat = catHitE;
             return {
-              text: (catHitE.name || 'القسم') + ' فيه ' + prodsE.length + ' صنف:\n' + prodsE.slice(0, 10).map(function (x) { return productLine(x.p); }).join('\n'),
+              text: (catHitE.name || 'القسم') + ' يحتوي على ' + prodsE.length + ' صنف:\n' + prodsE.slice(0, 10).map(function (x) { return productLine(x.p); }).join('\n'),
               chips: [{ label: 'افتح القسم', act: { type: 'category', id: catHitE.id } }]
             };
           }
@@ -579,7 +579,7 @@
       if (!sugg.length && pool.length === 1 && st.counts && st.counts[pool[0].id]) {
         session.lastCat = pool[0];
         return {
-          text: 'قسم ' + pool[0].name + ' فيه ' + st.counts[pool[0].id] + ' صنف، لكن أسماءها وأسعارها غير مسجلة عندي، لذلك لا أستطيع أن أرشح لك منها. هل تريد أن أعرض لك قسمًا آخر؟',
+          text: 'قسم ' + pool[0].name + ' يحتوي على ' + st.counts[pool[0].id] + ' صنف، لكن أسماءها وأسعارها غير مسجلة لدي، لذلك لا أستطيع أن أرشح لك منها. هل تريد أن أعرض لك قسمًا آخر؟',
           chips: [{ label: 'افتح القسم', act: { type: 'category', id: pool[0].id } }, { label: 'الأقسام', act: { type: 'ask', text: 'الأقسام' } }]
         };
       }
@@ -644,7 +644,7 @@
       if (!prods.length && rawN) {
         session.lastCat = catHit;
         return {
-          text: 'قسم ' + catHit.name + ' فيه ' + rawN + ' صنف، لكن أسماءها وأسعارها غير مسجلة عندي في المنيو، لذلك لا أستطيع إعطاءك التفاصيل. يمكنك مشاهدتها من الصفحة.',
+          text: 'قسم ' + catHit.name + ' يحتوي على ' + rawN + ' صنف، لكن أسماءها وأسعارها غير مسجلة لدي في المنيو، لذلك لا أستطيع إعطاءك التفاصيل. يمكنك مشاهدتها من الصفحة.',
           chips: [{ label: 'افتح القسم', act: { type: 'category', id: catHit.id } }]
         };
       }
@@ -652,9 +652,9 @@
         session.lastCat = catHit;
         var shown = prods.slice(0, 10);
         session.lastItem = shown[0] || null;
-        var head = (catHit.name || 'القسم') + ' فيه ' + prods.length + ' صنف:';
+        var head = (catHit.name || 'القسم') + ' يحتوي على ' + prods.length + ' صنف:';
         var body = shown.map(function (x) { return productLine(x.p); }).join('\n');
-        var more = prods.length > shown.length ? '\nوفيه ' + (prods.length - shown.length) + ' أيضًا في القسم.' : '';
+        var more = prods.length > shown.length ? '\nويضم ' + (prods.length - shown.length) + ' أيضًا في القسم.' : '';
         return { text: head + '\n' + body + more, chips: [{ label: 'افتح القسم', act: { type: 'category', id: catHit.id } }] };
       }
     }
@@ -971,7 +971,7 @@
           return;
         }
         var lim = (r.usage && r.usage.limits) || {};
-        if (r.limited === 'day') return useRules(T('خلص حد النهاردة (' + lim.rpd + ' سؤال في اليوم على الطبقة المجانية). بيتجدد بعد ' + ai.resetIn() + '. هجاوبك من المنيو على طول.', 'That is today\'s free limit of ' + lim.rpd + ' questions. It resets in ' + ai.resetIn() + '.'));
+        if (r.limited === 'day') return useRules(T('انتهى حد اليوم (' + lim.rpd + ' سؤال في اليوم على الطبقة المجانية). يتجدد بعد ' + ai.resetIn() + '. سأجيبك من المنيو مباشرة.', 'That is today\'s free limit of ' + lim.rpd + ' questions. It resets in ' + ai.resetIn() + '.'));
         if (r.limited === 'minute') return useRules(T('على وجه السرعة: الحد ' + lim.rpm + ' سؤال في الدقيقة. انتظر نصف دقيقة وحاول مرة أخرى — وسأجيبك الآن من المنيو.', 'One at a time: the limit is ' + lim.rpm + ' questions a minute. Give it half a minute and try again.'));
         if (r.limited === 'quota') return useRules(T('الخدمة الذكية مشغولة حاليًا، وسأجيبك من المنيو.', 'The smart service is busy right now.'));
         return useRules(null);
