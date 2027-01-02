@@ -1358,14 +1358,10 @@ function applyLang(){
   } catch(e){}
 }
 document.addEventListener("anwar:lang", function(){ applyLang(); });
-/* سهم الرجوع: كان مفيش له أي هاندلر — دلوقتي بيرجّع للصفحة الرئيسية (ولو جوه الإطار بيرجّع التاب كله) */
-(function(){
-  var backEl = document.querySelector('.pg-hero .inner-back-btn');
-  if (!backEl) return;
-  function goHome(){ try { if (window.self !== window.top) { window.top.location.href = './'; return; } } catch(e){} location.href = './'; }
-  backEl.addEventListener('click', goHome);
-  backEl.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); goHome(); } });
-})();
+/* (٢ يناير) اتشال من هنا هاندلر الرجوع القديم اللي كان بيعمل window.top.location.href='./'
+   → ريلود كامل للمستند وبيطلّع الموقع من الفل سكرين. الهاندلر الوحيد الباقي هو اللي تحت
+   (آخر الملف) وبيقفل على parent.document.querySelector('[data-v="home"]').click()
+   فبيرجّع للرئيسية من غير أي تحميل جديد. */
 /* i18n.js بيشتغل على DOMContentLoaded، فبنعيد التطبيق بعده عشان الدخول بـ ?lang=en أو باختيار محفوظ */
 document.addEventListener("DOMContentLoaded", function(){ applyLang(); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(refitPacks, 80); setTimeout(refitPacks, 600); });
