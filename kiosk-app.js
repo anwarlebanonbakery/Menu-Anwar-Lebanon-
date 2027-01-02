@@ -243,6 +243,13 @@ function catHeaderImage(cat, width) {
   return catBannerArUrl(cat);
 }
 
+const CAT_WIDE = ['cakes', 'oriental', 'feteer', 'pizza'];
+function catHeaderWide(cat) {
+  if (catArtIsEn()) return '';
+  const slug = repoCatSlug(cat);
+  return (slug && CAT_WIDE.indexOf(slug) !== -1) ? avifUrl(`img/cat/${slug}-2200x934-wide.webp`) : '';
+}
+
 /* ── Skeleton: كروت رمادية بنفس مقاسات الكروت الحقيقية لحد ما البيانات توصل ── */
 function showGridSkeleton(el, count, opts) {
   if (!el) return;
@@ -1058,6 +1065,11 @@ function openCategory(catId) {
   const bannerImg = document.getElementById('inner-banner');
   bannerImg.classList.remove('img-loaded');
   bannerImg.src = catHeaderImage(cat, 900);
+  const wideUrl = catHeaderWide(cat);
+  const bannerWide = document.getElementById('inner-banner-wide');
+  if (bannerWide) bannerWide.srcset = wideUrl;
+  const bannerWrap = bannerImg.closest('.inner-banner-wrap');
+  if (bannerWrap) bannerWrap.classList.toggle('has-wide', !!wideUrl);
   /* بديل عربي لو صورة الهيرو الإنجليزية ناقصة — ممنوع يظهر مربّع "الصورة غير متاحة" */
   bannerImg.dataset.fbAr = catBannerArUrl(cat);
   delete bannerImg.dataset.fbArUsed;

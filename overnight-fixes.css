@@ -1717,3 +1717,15 @@ body{padding-bottom:0!important}
   #page-menu #view-inner .section-tabs-bar{padding-top:calc(6 * var(--s))!important;padding-bottom:calc(6 * var(--s))!important}
   #page-menu #view-inner .gallery-back-btn{width:calc(40 * var(--s))!important;height:calc(40 * var(--s))!important}
 }
+
+/* ══ ٢ يناير) بانر القسم: الصندوق ياخد نسبة الملف اللي جواه بالظبط ══ */
+.inner-banner-pic{display:contents}
+#view-inner:not(.gallery-mode):not(.offers-mode) .inner-banner-wrap.pg-hero.has-wide{
+  height:auto!important;min-height:0!important;max-height:none!important;
+}
+@media (min-width:701px){
+  #view-inner:not(.gallery-mode):not(.offers-mode) .inner-banner-wrap.pg-hero.has-wide{aspect-ratio:4/1!important}
+}
+@media (max-width:700px){
+  #view-inner:not(.gallery-mode):not(.offers-mode) .inner-banner-wrap.pg-hero.has-wide{aspect-ratio:2200/934!important}
+}
