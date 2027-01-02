@@ -329,7 +329,7 @@
           if (prodsE.length) {
             session.lastCat = catHitE;
             return {
-              text: (catHitE.name || 'القسم') + ' يحتوي على ' + prodsE.length + ' صنف:\n' + prodsE.slice(0, 10).map(function (x) { return productLine(x.p); }).join('\n'),
+              text: (catHitE.name || 'القسم') + ' — ' + prodsE.length + ' صنفًا:\n' + prodsE.slice(0, 10).map(function (x) { return productLine(x.p); }).join('\n'),
               chips: [{ label: 'افتح القسم', act: { type: 'category', id: catHitE.id } }]
             };
           }
@@ -652,7 +652,7 @@
         session.lastCat = catHit;
         var shown = prods.slice(0, 10);
         session.lastItem = shown[0] || null;
-        var head = (catHit.name || 'القسم') + ' يحتوي على ' + prods.length + ' صنف:';
+        var head = (catHit.name || 'القسم') + ' — ' + prods.length + ' صنفًا:';
         var body = shown.map(function (x) { return productLine(x.p); }).join('\n');
         var more = prods.length > shown.length ? '\nويضم ' + (prods.length - shown.length) + ' أيضًا في القسم.' : '';
         return { text: head + '\n' + body + more, chips: [{ label: 'افتح القسم', act: { type: 'category', id: catHit.id } }] };
